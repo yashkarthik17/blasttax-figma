@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Resolution Switching</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.20s; }
+    .d4 { animation-delay: 0.30s; }
+    .d5 { animation-delay: 0.40s; }
+    .d6 { animation-delay: 0.50s; }
+    .d7 { animation-delay: 0.60s; }
+    .d8 { animation-delay: 0.70s; }
+    .d9 { animation-delay: 0.80s; }
+
+    .switch-card {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .switch-card:hover {
+      border-color: rgba(0, 61, 165, 0.2);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .switch-card.expanded {
+      border-color: #0A1628;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .switch-header {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .switch-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .switch-card.expanded .switch-body {
+      max-height: 400px;
+    }
+
+    .switch-body-inner {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--color-border-light);
+      padding-top: 14px;
+    }
+
+    .switch-arrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .chevron-icon {
+      transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+      color: var(--color-placeholder);
+      font-size: 12px;
+    }
+    .switch-card.expanded .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .step-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+    .step-mini-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #EBF0FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: #0A1628;
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="phone-status-bar">
+    <span>9:41</span>
+    <div class="phone-status-icons">
+      <i class="fa-solid fa-signal" style="font-size:12px"></i>
+      <i class="fa-solid fa-wifi" style="font-size:12px"></i>
+      <i class="fa-solid fa-battery-full" style="font-size:12px"></i>
+    </div>
+  </div>
+
+  <div class="screen">
+    <!-- Header -->
+    <div class="screen-header">
+      <button class="btn-icon"><i class="fa-solid fa-arrow-left"></i></button>
+      <span class="screen-header-title">Change Resolution</span>
+    </div>
+
+    <div class="screen-content" style="padding-bottom: 20px;">
+      <!-- Title -->
+      <div class="stagger-item d1" style="margin-bottom: 4px;">
+        <h1 style="font-size: 1.25rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">Switching Your Resolution Path</h1>
+      </div>
+      <div class="stagger-item d2" style="margin-bottom: 22px;">
+        <p style="font-size: 0.8125rem; color: var(--color-muted);">Sometimes circumstances change and a different resolution makes sense</p>
+      </div>
+
+      <!-- Switch Cards -->
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+
+        <!-- 1. IA to OIC -->
+        <div class="switch-card stagger-item d3" onclick="toggleSwitch(this)">
+          <div class="switch-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #EBF0FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-arrows-rotate" style="font-size: 16px; color: #0A1628;"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                <span class="switch-arrow-badge" style="background: #EBF0FF; color: #0A1628;">IA</span>
+                <i class="fa-solid fa-arrow-right" style="font-size: 10px; color: var(--color-placeholder);"></i>
+                <span class="switch-arrow-badge" style="background: #F5F0FF; color: #7C3AED;">OIC</span>
+              </div>
+              <p style="font-size: 0.75rem; color: var(--color-muted);">Must terminate IA first</p>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon"></i>
+          </div>
+          <div class="switch-body">
+            <div class="switch-body-inner">
+              <p style="font-size: 0.75rem; color: var(--color-muted); margin-bottom: 12px;">TC 971 AC 043/063 must close before TC 480 posts</p>
+              <div class="step-mini">
+                <div class="step-mini-dot">1</div>
+                <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Call IRS to terminate current IA</p>
+              </div>
+              <div class="step-mini">
+                <div class="step-mini-dot">2</div>
+                <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Wait for IA closure to process</p>
+              </div>
+              <div class="step-mini">
+                <div class="step-mini-dot">3</div>
+                <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">File Form 656 (OIC application)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. IA to CNC -->
+        <div class="switch-card stagger-item d4" onclick="toggleSwitch(this)">
+          <div class="switch-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #EBF0FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-arrows-rotate" style="font-size: 16px; color: #0D9488;"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                <span class="switch-arrow-badge" style="background: #EBF0FF; color: #0A1628;">IA</span>
+                <i class="fa-solid fa-arrow-right" style="font-size: 10px; color: var(--color-placeholder);"></i>
+                <span class="switch-arrow-badge" style="background: #F0FDFA; color: #0D9488;">CNC</span>
+              </div>
+              <p style="font-size: 0.75rem; color: var(--color-muted);">If you can no longer afford payments</p>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon"></i>
+          </div>
+          <div class="switch-body">
+            <div class="switch-body-inner">
+              <p style="font-size: 0.75rem; color: var(--color-muted); margin-bottom: 12px;">Demonstrate $0 monthly disposable income (MDI)</p>
+              <div class="step-mini">
+                <div class="step-mini-dot">1</div>
+                <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Call IRS, explain financial hardship</p>
+              </div>
+              <div class="step-mini">
+                <div class="step-mini-dot">2</div>
+                <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Submit Form 433-F with financials</p>
+              </div>
+              <div class="step-mini">
+                <div class="step-mini-dot">3</div>
+                <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Request CNC status</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. CNC to IA -->
+        <div class="switch-card stagger-item d5" onclick="toggleSwitch(this)">
+          <div class="switch-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #F0FDFA; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-arrows-rotate" style="font-size: 16px; color: #0A1628;"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                <span class="switch-arrow-badge" style="background: #F0FDFA; color: #0D9488;">CNC</span>
+                <i class="fa-solid fa-arrow-right" style="font-size: 10px; color: var(--color-placeholder);"></i>
+                <span class="switch-arrow-badge" style="background: #EBF0FF; color: #0A1628;">IA</span>
+              </div>
+              <p style="font-size: 0.75rem; color: var(--color-muted);">If your financial situation improves</p>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon"></i>
+          </div>
+          <div class="switch-body">
+            <div class="switch-body-inner">
+              <p style="font-size: 0.75rem; color: var(--color-muted); margin-bottom: 12px;">Better to self-initiate than wait for IRS to revoke</p>
+              <div style="padding: 10px 12px; background: #E6F9EE; border-radius: 10px; display: flex; gap: 8px; align-items: flex-start;">
+                <i class="fa-solid fa-lightbulb" style="color: #00A651; font-size: 13px; margin-top: 2px;"></i>
+                <p style="font-size: 0.75rem; color: #065F46; font-weight: 500;">Proactively setting up an IA shows good faith and avoids enforcement</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. OIC Rejected to IA -->
+        <div class="switch-card stagger-item d6" onclick="toggleSwitch(this)">
+          <div class="switch-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #FFF0F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-arrows-rotate" style="font-size: 16px; color: #E63946;"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                <span class="switch-arrow-badge" style="background: #FFF0F1; color: #E63946;">OIC Rejected</span>
+                <i class="fa-solid fa-arrow-right" style="font-size: 10px; color: var(--color-placeholder);"></i>
+                <span class="switch-arrow-badge" style="background: #EBF0FF; color: #0A1628;">IA</span>
+              </div>
+              <p style="font-size: 0.75rem; color: var(--color-muted);">IA is always available, no waiting period</p>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon"></i>
+          </div>
+          <div class="switch-body">
+            <div class="switch-body-inner">
+              <p style="font-size: 0.75rem; color: var(--color-muted); margin-bottom: 12px;">If offer denied, you can immediately set up an installment agreement</p>
+              <div style="padding: 10px 12px; background: #E6F9EE; border-radius: 10px; display: flex; gap: 8px; align-items: flex-start;">
+                <i class="fa-solid fa-circle-check" style="color: #00A651; font-size: 13px; margin-top: 2px;"></i>
+                <p style="font-size: 0.75rem; color: #065F46; font-weight: 500;">No waiting period required between OIC rejection and IA setup</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Any to CDP -->
+        <div class="switch-card stagger-item d7" onclick="toggleSwitch(this)">
+          <div class="switch-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #FEF3C7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-gavel" style="font-size: 16px; color: #D97706;"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+                <span class="switch-arrow-badge" style="background: var(--color-surface-alt); color: var(--color-muted);">Any</span>
+                <i class="fa-solid fa-arrow-right" style="font-size: 10px; color: var(--color-placeholder);"></i>
+                <span class="switch-arrow-badge" style="background: #FEF3C7; color: #D97706;">CDP</span>
+              </div>
+              <p style="font-size: 0.75rem; color: var(--color-muted);">If you receive a collection notice</p>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon"></i>
+          </div>
+          <div class="switch-body">
+            <div class="switch-body-inner">
+              <p style="font-size: 0.75rem; color: var(--color-muted); margin-bottom: 12px;">30-day window to file Form 12153</p>
+              <div class="step-mini">
+                <div class="step-mini-dot">1</div>
+                <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Receive collection notice (levy/lien)</p>
+              </div>
+              <div class="step-mini">
+                <div class="step-mini-dot">2</div>
+                <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">File Form 12153 within 30 days</p>
+              </div>
+              <div class="step-mini">
+                <div class="step-mini-dot">3</div>
+                <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Propose alternative resolution at hearing</p>
+              </div>
+              <div style="padding: 10px 12px; background: #FFFBEB; border: 1px solid rgba(245,166,35,0.2); border-radius: 10px; margin-top: 10px; display: flex; gap: 8px; align-items: flex-start;">
+                <i class="fa-solid fa-clock" style="color: #D97706; font-size: 13px; margin-top: 2px;"></i>
+                <p style="font-size: 0.75rem; color: #92400E; font-weight: 500;">30-day deadline is strict — do not miss it</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Warning Card -->
+      <div class="stagger-item d8" style="margin-top: 18px; margin-bottom: 20px;">
+        <div style="padding: 14px 16px; background: #FFF0F1; border: 1px solid rgba(230,57,70,0.15); border-radius: 14px; display: flex; align-items: flex-start; gap: 10px;">
+          <i class="fa-solid fa-exclamation-triangle" style="color: #E63946; font-size: 14px; margin-top: 2px;"></i>
+          <div>
+            <p style="font-size: 0.8125rem; font-weight: 700; color: #991B1B; margin-bottom: 2px;">Prior Defaults Matter</p>
+            <p style="font-size: 0.75rem; color: #B91C1C;">Prior defaults (TC 971 AC 073) = extra scrutiny on new applications</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="stagger-item d9">
+        <button class="btn btn-primary" style="width: 100%;">
+          <i class="fa-solid fa-comments"></i>
+          Talk to Expert About Options
+        </button>
+      </div>
+      <div style="margin-top: 12px; text-align: center;">
+        <a href="#" style="font-size: 0.8125rem; font-weight: 600; color: var(--color-muted);">
+          <i class="fa-solid fa-arrow-left" style="font-size: 10px; margin-right: 4px;"></i>
+          Back to Results
+        </a>
+      </div>
+    </div>
+  </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>
+
+<script>
+  function toggleSwitch(card) {
+    const wasExpanded = card.classList.contains('expanded');
+    document.querySelectorAll('.switch-card').forEach(c => c.classList.remove('expanded'));
+    if (!wasExpanded) {
+      card.classList.add('expanded');
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+  }
+</script>
+
+</body>
+</html>

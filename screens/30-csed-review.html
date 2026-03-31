@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - CSED Review</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.15s; }
+    .d3 { animation-delay: 0.25s; }
+    .d4 { animation-delay: 0.35s; }
+    .d5 { animation-delay: 0.45s; }
+    .d6 { animation-delay: 0.55s; }
+    .d7 { animation-delay: 0.65s; }
+    .d8 { animation-delay: 0.75s; }
+    .d9 { animation-delay: 0.85s; }
+    .d10 { animation-delay: 0.95s; }
+    .d11 { animation-delay: 1.05s; }
+
+    .timeline-bar-fill {
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .timeline-bar-fill.animate {
+      width: var(--target-width);
+    }
+
+    .tolling-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 11px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .tolling-row:last-child {
+      border-bottom: none;
+    }
+
+    .field-input-sm {
+      padding: 6px 8px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-foreground);
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .field-input-sm:focus {
+      border-color: var(--brand-blue);
+      background: white;
+    }
+
+    .field-select-sm {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%238585A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      padding-right: 24px;
+    }
+
+    .tolling-section {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .add-tolling-btn {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      background: var(--brand-blue-light);
+      color: var(--brand-blue);
+      border: none;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.2s ease;
+      margin-top: 6px;
+    }
+
+    .add-tolling-btn:hover {
+      background: #dbe4ff;
+    }
+
+    .adjusted-csed {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #F5F3FF;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    .remaining-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header" style="padding:14px 20px 12px;">
+        <div onclick="window.location.href='28-income-expenses.html'" style="width:36px; height:36px; border-radius:12px; background:#F8FAFC; border:1px solid #E2E8F0; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s ease; flex-shrink:0;">
+          <i class="fas fa-arrow-left" style="font-size:14px; color:#64748B;"></i>
+        </div>
+        <div style="flex:1; font-size:0.95rem; font-weight:800; color:#0A1628; text-align:center;">CSED Review</div>
+        <div style="width:36px; flex-shrink:0;"></div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 32px; gap: 14px;">
+
+        <!-- Heading -->
+        <div class="stagger-item d1" style="text-align:center; padding: 4px 0 8px;">
+          <div style="display:inline-flex; align-items:center; gap:5px; padding:4px 12px; background:#EFF4FF; border-radius:9999px; font-size:0.65rem; font-weight:700; color:#0A1628; margin-bottom:10px;">
+            <i class="fas fa-clock" style="font-size:9px;"></i> COLLECTION TIMELINE
+          </div>
+          <h1 style="font-size:1.35rem; font-weight:800; color:#0A1628; line-height:1.2; letter-spacing:-0.01em;">
+            When does your tax debt expire?
+          </h1>
+        </div>
+
+        <!-- Info Card -->
+        <div class="stagger-item d2" style="background: white; border:1px solid rgba(10,22,40,0.1); border-radius:16px; padding:16px; display:flex; gap:12px;">
+          <div style="width:36px; height:36px; border-radius:10px; background:white; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+            <i class="fas fa-info-circle" style="font-size:16px; color:#0A1628;"></i>
+          </div>
+          <div>
+            <div style="font-size:0.82rem; font-weight:700; color:#0A1628; margin-bottom:4px;">What is CSED?</div>
+            <div style="font-size:0.72rem; color:#64748B; line-height:1.6;">
+              The IRS has <strong style="color:#0A1628;">10 years</strong> from the date of assessment to collect a tax debt. After the Collection Statute Expiration Date (CSED), the debt is legally uncollectible.
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Label -->
+        <div class="stagger-item d3" style="font-size:0.7rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; padding:0 4px; margin-top:4px;">
+          Your Tax Year Timeline
+        </div>
+
+        <!-- Timeline Bar: 2021 -->
+        <div class="stagger-item d4" style="background:white; border:1px solid #E2E8F0; border-radius:16px; padding:16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="width:32px; height:32px; border-radius:10px; background:#EFF4FF; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-calendar-check" style="font-size:13px; color:#0A1628;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:700; color:#0A1628;">Tax Year 2021</div>
+                <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Assessed: April 18, 2022</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:3px;">
+              <span class="remaining-badge" style="background:#EFF4FF; color:#0A1628;">
+                <i class="fas fa-hourglass-half" style="font-size:8px;"></i> 72 mo / 2,189 days
+              </span>
+            </div>
+          </div>
+          <div style="height:8px; background:#F1F5F9; border-radius:9999px; overflow:hidden;">
+            <div class="timeline-bar-fill" style="height:100%; background: #0A1628; border-radius:9999px; --target-width:40%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:6px;">
+            <span style="font-size:0.62rem; color:#CBD5E1; font-weight:500;">Assessed Apr 18, 2022</span>
+            <span style="font-size:0.62rem; color:#0A1628; font-weight:600;">Expires Apr 18, 2032</span>
+          </div>
+
+          <!-- Tolling Events for 2021 -->
+          <div class="tolling-section">
+            <div style="font-size:0.65rem; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">
+              <i class="fas fa-pause-circle" style="font-size:9px;"></i> Tolling Events
+            </div>
+            <div style="font-size:0.68rem; color:#94A3B8; margin-bottom:6px;">No tolling events recorded</div>
+            <button class="add-tolling-btn" onclick="addTollingEvent(this, '2021')">
+              <i class="fas fa-plus" style="font-size:8px;"></i> Add Tolling Event
+            </button>
+          </div>
+
+          <div class="adjusted-csed">
+            <i class="fas fa-calendar-day" style="font-size:10px; color:#7C3AED;"></i>
+            <div>
+              <span style="font-size:0.68rem; font-weight:700; color:#7C3AED;">Adjusted CSED:</span>
+              <span style="font-size:0.68rem; font-weight:700; color:#0A1628;"> April 18, 2032</span>
+              <span style="font-size:0.62rem; color:#94A3B8;"> (no tolling)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Bar: 2022 (Nearest!) -->
+        <div class="stagger-item d5" style="background:white; border:2px solid #2563EB; border-radius:16px; padding:16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); position:relative;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="width:32px; height:32px; border-radius:10px; background:#EFF4FF; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-calendar-check" style="font-size:13px; color:#2563EB;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:700; color:#0A1628;">Tax Year 2022</div>
+                <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Assessed: April 18, 2023</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:3px;">
+              <div style="display:inline-flex; align-items:center; gap:3px; padding:3px 8px; background:#0A1628; border-radius:9999px; font-size:0.58rem; font-weight:800; color:white; text-transform:uppercase; letter-spacing:0.04em;">
+                <i class="fas fa-bolt" style="font-size:7px;"></i> Nearest Expiration
+              </div>
+              <span class="remaining-badge" style="background:#EFF4FF; color:#2563EB;">
+                <i class="fas fa-hourglass-half" style="font-size:8px;"></i> 84 mo / 2,554 days
+              </span>
+            </div>
+          </div>
+          <div style="height:8px; background:#F1F5F9; border-radius:9999px; overflow:hidden;">
+            <div class="timeline-bar-fill" style="height:100%; background: #2563EB; border-radius:9999px; --target-width:30%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:6px;">
+            <span style="font-size:0.62rem; color:#CBD5E1; font-weight:500;">Assessed Apr 18, 2023</span>
+            <span style="font-size:0.62rem; color:#2563EB; font-weight:600;">Expires Apr 18, 2033</span>
+          </div>
+
+          <!-- Tolling Events for 2022 -->
+          <div class="tolling-section">
+            <div style="font-size:0.65rem; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">
+              <i class="fas fa-pause-circle" style="font-size:9px;"></i> Tolling Events
+            </div>
+            <div style="font-size:0.68rem; color:#94A3B8; margin-bottom:6px;">No tolling events recorded</div>
+            <button class="add-tolling-btn" onclick="addTollingEvent(this, '2022')">
+              <i class="fas fa-plus" style="font-size:8px;"></i> Add Tolling Event
+            </button>
+          </div>
+
+          <div class="adjusted-csed">
+            <i class="fas fa-calendar-day" style="font-size:10px; color:#7C3AED;"></i>
+            <div>
+              <span style="font-size:0.68rem; font-weight:700; color:#7C3AED;">Adjusted CSED:</span>
+              <span style="font-size:0.68rem; font-weight:700; color:#0A1628;"> April 18, 2033</span>
+              <span style="font-size:0.62rem; color:#94A3B8;"> (no tolling)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Bar: 2023 -->
+        <div class="stagger-item d6" style="background:white; border:1px solid #E2E8F0; border-radius:16px; padding:16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="width:32px; height:32px; border-radius:10px; background:#E6F9EE; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-calendar-check" style="font-size:13px; color:#00A651;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:700; color:#0A1628;">Tax Year 2023</div>
+                <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Assessed: April 15, 2024</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:3px;">
+              <span class="remaining-badge" style="background:#E6F9EE; color:#00A651;">
+                <i class="fas fa-hourglass-half" style="font-size:8px;"></i> 96 mo / 2,921 days
+              </span>
+            </div>
+          </div>
+          <div style="height:8px; background:#F1F5F9; border-radius:9999px; overflow:hidden;">
+            <div class="timeline-bar-fill" style="height:100%; background: #00A651; border-radius:9999px; --target-width:20%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:6px;">
+            <span style="font-size:0.62rem; color:#CBD5E1; font-weight:500;">Assessed Apr 15, 2024</span>
+            <span style="font-size:0.62rem; color:#00A651; font-weight:600;">Expires Apr 15, 2034</span>
+          </div>
+
+          <!-- Tolling Events for 2023 -->
+          <div class="tolling-section">
+            <div style="font-size:0.65rem; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">
+              <i class="fas fa-pause-circle" style="font-size:9px;"></i> Tolling Events
+            </div>
+            <div style="font-size:0.68rem; color:#94A3B8; margin-bottom:6px;">No tolling events recorded</div>
+            <button class="add-tolling-btn" onclick="addTollingEvent(this, '2023')">
+              <i class="fas fa-plus" style="font-size:8px;"></i> Add Tolling Event
+            </button>
+          </div>
+
+          <div class="adjusted-csed">
+            <i class="fas fa-calendar-day" style="font-size:10px; color:#7C3AED;"></i>
+            <div>
+              <span style="font-size:0.68rem; font-weight:700; color:#7C3AED;">Adjusted CSED:</span>
+              <span style="font-size:0.68rem; font-weight:700; color:#0A1628;"> April 15, 2034</span>
+              <span style="font-size:0.62rem; color:#94A3B8;"> (no tolling)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tolling Events Warning -->
+        <div class="stagger-item d7" style="display:flex; gap:10px; padding:14px 16px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:14px;">
+          <i class="fas fa-triangle-exclamation" style="font-size:14px; color:#D97706; flex-shrink:0; margin-top:2px;"></i>
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:#92400E; margin-bottom:3px;">Tolling Events Extend Your CSED</div>
+            <div style="font-size:0.72rem; color:#92400E; line-height:1.55;">
+              Filing an OIC <strong>pauses the CSED clock + adds 30 days</strong> after rejection. CDP hearing requests, bankruptcy filings, time abroad (6+ months), and military combat zone service also toll the statute.
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Card -->
+        <div class="stagger-item d8" style="background: #0A1628; border-radius:18px; padding:20px; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:-15px; right:-15px; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,0.06);"></div>
+          <div style="position:absolute; bottom:-20px; left:-10px; width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,0.04);"></div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <div style="width:32px; height:32px; border-radius:10px; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-chart-line" style="font-size:14px; color:white;"></i>
+            </div>
+            <div style="font-size:0.82rem; font-weight:700; color:white;">Summary</div>
+          </div>
+          <div style="font-size:1.1rem; font-weight:800; color:white; margin-bottom:6px; line-height:1.3;">
+            Your debts expire between Apr 2032 &ndash; Apr 2034
+          </div>
+          <div style="font-size:0.72rem; color:rgba(255,255,255,0.75); line-height:1.5; margin-bottom:10px;">
+            The nearest CSED is April 18, 2032 (Tax Year 2021, 72 months remaining). Strategic planning around these dates can maximize your resolution options.
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 100px; padding: 8px 10px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+              <div style="font-size: 0.62rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.04em;">Earliest</div>
+              <div style="font-size: 0.82rem; font-weight: 800; color: white;">Apr 18, 2032</div>
+              <div style="font-size: 0.62rem; color: rgba(255,255,255,0.6);">72 months</div>
+            </div>
+            <div style="flex: 1; min-width: 100px; padding: 8px 10px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+              <div style="font-size: 0.62rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.04em;">Latest</div>
+              <div style="font-size: 0.82rem; font-weight: 800; color: white;">Apr 15, 2034</div>
+              <div style="font-size: 0.62rem; color: rgba(255,255,255,0.6);">96 months</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continue Button -->
+        <div class="stagger-item d9" style="margin-top:4px;">
+          <button class="btn btn-primary" onclick="window.location.href='41-final-verification.html'" style="font-size:0.9rem; padding:16px 28px;">
+            Continue
+            <i class="fas fa-arrow-right" style="font-size:13px;"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.querySelectorAll('.timeline-bar-fill').forEach((bar, i) => {
+          setTimeout(() => bar.classList.add('animate'), i * 300);
+        });
+      }, 600);
+    });
+
+    // Add tolling event UI
+    function addTollingEvent(btn, year) {
+      const container = btn.parentElement;
+      // Remove the "No tolling events" text if present
+      const noEvents = container.querySelector('div[style*="color:#94A3B8"]');
+      if (noEvents && noEvents.textContent.includes('No tolling')) {
+        noEvents.remove();
+      }
+
+      const eventDiv = document.createElement('div');
+      eventDiv.style.cssText = 'margin-bottom:8px; padding:8px; background:var(--color-surface-alt); border-radius:8px;';
+      eventDiv.innerHTML = `
+        <div style="display:flex; gap:6px; margin-bottom:6px;">
+          <select class="field-input-sm field-select-sm" style="flex:1; font-size:10px;">
+            <option>OIC pending</option>
+            <option>IA request</option>
+            <option>CDP hearing</option>
+            <option>Bankruptcy</option>
+            <option>Abroad (6+ mo)</option>
+            <option>Military combat</option>
+            <option>Innocent spouse</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <div style="flex:1;">
+            <div style="font-size:9px; font-weight:600; color:#94A3B8; text-transform:uppercase; margin-bottom:2px;">Start</div>
+            <input type="date" class="field-input-sm" style="width:100%; font-size:10px;">
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:9px; font-weight:600; color:#94A3B8; text-transform:uppercase; margin-bottom:2px;">End</div>
+            <input type="date" class="field-input-sm" style="width:100%; font-size:10px;">
+          </div>
+          <div style="flex:0.6;">
+            <div style="font-size:9px; font-weight:600; color:#94A3B8; text-transform:uppercase; margin-bottom:2px;">+Days</div>
+            <input type="number" class="field-input-sm" placeholder="30" value="30" style="width:100%; font-size:10px; text-align:center;">
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+          <span style="font-size:10px; color:#7C3AED; font-weight:600;">Total tolling: 0 days</span>
+          <button onclick="this.closest('div[style*=margin-bottom]').remove()" style="background:none; border:none; font-size:10px; color:#E63946; font-weight:600; cursor:pointer; font-family:var(--font-sans);">Remove</button>
+        </div>
+      `;
+      container.insertBefore(eventDiv, btn);
+    }
+  </script>
+</body>
+</html>

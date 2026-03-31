@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Personal Information</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+
+    .info-field {
+      background: white;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .info-field:hover {
+      border-color: rgba(10,22,40,0.2);
+      background: #F8FAFC;
+    }
+    .info-field:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header stagger-item d1">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Filing 2025</span>
+        <div style="font-size:0.75rem; font-weight:600; color:#94A3B8;">Step 1/6</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="stagger-item d1" style="padding:0 20px 8px;">
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill" style="width:16.6%;"></div>
+        </div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom:40px; gap:18px;">
+
+        <!-- Title -->
+        <div class="stagger-item d2" style="padding-top:4px;">
+          <h1 style="font-size:1.4rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; margin-bottom:6px;">Personal Information</h1>
+          <p style="font-size:0.85rem; color:#94A3B8; font-weight:400; line-height:1.5;">Let's confirm your details</p>
+        </div>
+
+        <!-- Pre-filled info card -->
+        <div class="stagger-item d3" style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; background:#EFF4FF; border:1px solid rgba(10,22,40,0.1); border-radius:9999px; font-size:0.72rem; font-weight:600; color:#0A1628; align-self:flex-start;">
+          <i class="fas fa-sparkles" style="font-size:10px;"></i>
+          Pre-filled from your profile
+        </div>
+
+        <!-- Form Fields -->
+        <div style="display:flex; flex-direction:column; gap:12px;">
+
+          <!-- Full Name -->
+          <div class="info-field stagger-item d4">
+            <div>
+              <div style="font-size:0.7rem; font-weight:600; color:#94A3B8; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:3px;">Full Name</div>
+              <div style="font-size:0.92rem; font-weight:600; color:#0A1628;">Jane Doe</div>
+            </div>
+            <i class="fas fa-pen" style="font-size:12px; color:#CBD5E1;"></i>
+          </div>
+
+          <!-- SSN -->
+          <div class="info-field stagger-item d5">
+            <div>
+              <div style="font-size:0.7rem; font-weight:600; color:#94A3B8; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:3px;">Social Security Number</div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="font-size:0.92rem; font-weight:600; color:#0A1628; letter-spacing:0.05em;">&#8226;&#8226;&#8226;-&#8226;&#8226;-1234</span>
+                <i class="fas fa-lock" style="font-size:10px; color:#00A651;"></i>
+              </div>
+            </div>
+            <i class="fas fa-pen" style="font-size:12px; color:#CBD5E1;"></i>
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="info-field stagger-item d6">
+            <div>
+              <div style="font-size:0.7rem; font-weight:600; color:#94A3B8; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:3px;">Date of Birth</div>
+              <div style="font-size:0.92rem; font-weight:600; color:#0A1628;">January 15, 1985</div>
+            </div>
+            <i class="fas fa-pen" style="font-size:12px; color:#CBD5E1;"></i>
+          </div>
+
+          <!-- Filing Status -->
+          <div class="info-field stagger-item d7">
+            <div>
+              <div style="font-size:0.7rem; font-weight:600; color:#94A3B8; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:3px;">Filing Status</div>
+              <div style="font-size:0.92rem; font-weight:600; color:#0A1628;">Single</div>
+            </div>
+            <i class="fas fa-pen" style="font-size:12px; color:#CBD5E1;"></i>
+          </div>
+
+          <!-- Address -->
+          <div class="info-field stagger-item d8">
+            <div>
+              <div style="font-size:0.7rem; font-weight:600; color:#94A3B8; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:3px;">Mailing Address</div>
+              <div style="font-size:0.88rem; font-weight:600; color:#0A1628; line-height:1.4;">
+                123 Main Street<br>
+                <span style="font-size:0.82rem;">Los Angeles, CA 90001</span>
+              </div>
+            </div>
+            <i class="fas fa-pen" style="font-size:12px; color:#CBD5E1;"></i>
+          </div>
+
+        </div>
+
+        <!-- Reassurance -->
+        <div class="stagger-item d9" style="display:flex; align-items:center; gap:8px; padding:10px 14px; background:#ECFDF5; border-radius:12px;">
+          <i class="fas fa-shield-check" style="font-size:14px; color:#00A651;"></i>
+          <span style="font-size:0.8rem; color:#065F46; font-weight:500;">Everything look correct?</span>
+        </div>
+
+        <!-- Continue Button -->
+        <div class="stagger-item d9" style="padding-top:4px;">
+          <button class="btn btn-primary" style="font-size:0.95rem; font-weight:700; padding:16px 28px;">
+            Continue
+            <i class="fas fa-arrow-right" style="font-size:14px;"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'"><i class="fas fa-house"></i><span>Home</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'"><i class="fas fa-headset"></i><span>Expert</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'"><i class="fas fa-scale-balanced"></i><span>Resolve</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'"><i class="fas fa-folder"></i><span>Cases</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'"><i class="fas fa-user"></i><span>Account</span></button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Change Email</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+
+    .step-view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .step-view.active {
+      display: flex;
+    }
+
+    .code-input {
+      width: 44px;
+      height: 52px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #0A1628;
+      background: #F8FAFC;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .code-input:focus {
+      border-color: #0A1628;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header stagger-item d1">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Change Email</span>
+        <div style="width:40px;"></div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom:24px; gap:16px;">
+
+        <!-- Step 1: Enter New Email -->
+        <div id="step1" class="step-view active">
+
+          <!-- Current Email Display -->
+          <div class="stagger-item d2" style="padding:16px; background:white; border:1px solid #F1F5F9; border-radius:14px;">
+            <div style="font-size:0.72rem; font-weight:600; color:#94A3B8; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Current Email</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <i class="fas fa-envelope" style="font-size:14px; color:#64748B;"></i>
+              <span style="font-size:0.9rem; font-weight:600; color:#0A1628;">jane.doe@email.com</span>
+            </div>
+          </div>
+
+          <!-- New Email Input -->
+          <div class="stagger-item d3">
+            <label style="display:block; font-size:0.75rem; font-weight:600; color:#64748B; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.05em;">New Email Address</label>
+            <input id="newEmail" type="email" placeholder="Enter your new email" class="input" style="border-radius:12px;">
+          </div>
+
+          <!-- Info Note -->
+          <div class="stagger-item d4" style="display:flex; align-items:flex-start; gap:10px; padding:12px 14px; background:#EFF4FF; border-radius:12px;">
+            <i class="fas fa-circle-info" style="font-size:14px; color:#2563EB; margin-top:2px;"></i>
+            <span style="font-size:0.78rem; color:#4338CA; line-height:1.5;">We'll send a verification code to your new email address to confirm the change.</span>
+          </div>
+
+          <!-- Password Confirmation -->
+          <div class="stagger-item d5">
+            <label style="display:block; font-size:0.75rem; font-weight:600; color:#64748B; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.05em;">Confirm Password</label>
+            <div style="position:relative;">
+              <input id="password" type="password" placeholder="Enter your password" class="input" style="border-radius:12px; padding-right:44px;">
+              <button onclick="togglePassword()" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; padding:4px;">
+                <i id="eyeIcon" class="fas fa-eye-slash" style="font-size:14px; color:#CBD5E1;"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Update Email Button -->
+          <div class="stagger-item d6" style="padding-top:8px;">
+            <button class="btn btn-primary" onclick="showStep(2)" style="font-size:0.9rem; font-weight:700; padding:16px 28px;">
+              Update Email
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Step 2: Verification Code -->
+        <div id="step2" class="step-view">
+
+          <div style="text-align:center; padding:16px 0;">
+            <div style="width:64px; height:64px; border-radius:20px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+              <i class="fas fa-envelope-open-text" style="font-size:26px; color:#2563EB;"></i>
+            </div>
+            <div style="font-size:1.1rem; font-weight:800; color:#0A1628; margin-bottom:6px;">Check Your Email</div>
+            <div style="font-size:0.82rem; color:#94A3B8; line-height:1.5;">We sent a 6-digit code to<br><strong style="color:#0A1628;" id="displayEmail">newemail@email.com</strong></div>
+          </div>
+
+          <!-- 6-Digit Code Input -->
+          <div style="display:flex; justify-content:center; gap:8px; padding:8px 0;">
+            <input class="code-input" type="text" maxlength="1" oninput="moveToNext(this, 1)" data-index="0">
+            <input class="code-input" type="text" maxlength="1" oninput="moveToNext(this, 2)" data-index="1">
+            <input class="code-input" type="text" maxlength="1" oninput="moveToNext(this, 3)" data-index="2">
+            <input class="code-input" type="text" maxlength="1" oninput="moveToNext(this, 4)" data-index="3">
+            <input class="code-input" type="text" maxlength="1" oninput="moveToNext(this, 5)" data-index="4">
+            <input class="code-input" type="text" maxlength="1" oninput="verifyCode()" data-index="5">
+          </div>
+
+          <!-- Resend -->
+          <div style="text-align:center; padding:8px 0;">
+            <span style="font-size:0.78rem; color:#94A3B8;">Didn't receive it? </span>
+            <button style="font-size:0.78rem; font-weight:600; color:#2563EB; background:none; border:none; cursor:pointer; font-family:inherit;">Resend Code</button>
+          </div>
+
+          <!-- Verify Button -->
+          <div style="padding-top:8px;">
+            <button class="btn btn-primary" onclick="showStep(3)" style="font-size:0.9rem; font-weight:700; padding:16px 28px;">
+              Verify Email
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Step 3: Success -->
+        <div id="step3" class="step-view">
+
+          <div style="text-align:center; padding:40px 0;">
+            <div style="width:80px; height:80px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; box-shadow:0 8px 24px rgba(0,166,81,0.25);">
+              <i class="fas fa-check" style="font-size:36px; color:white;"></i>
+            </div>
+            <div style="font-size:1.25rem; font-weight:800; color:#0A1628; margin-bottom:8px;">Email Updated!</div>
+            <div style="font-size:0.88rem; color:#64748B; line-height:1.6;">Your email has been changed to<br><strong style="color:#0A1628;" id="successEmail">newemail@email.com</strong></div>
+          </div>
+
+          <!-- Reassurance -->
+          <div style="display:flex; align-items:center; gap:8px; padding:12px 16px; background:#ECFDF5; border-radius:12px;">
+            <i class="fas fa-shield-halved" style="font-size:14px; color:#10B981;"></i>
+            <span style="font-size:0.78rem; color:#065F46;">All your data and cases remain secure</span>
+          </div>
+
+          <!-- Back to Account -->
+          <div style="padding-top:16px;">
+            <button class="btn btn-primary" onclick="window.location.href='15-account.html'" style="font-size:0.9rem; font-weight:700; padding:16px 28px;">
+              Back to Account
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showStep(step) {
+      document.querySelectorAll('.step-view').forEach(el => el.classList.remove('active'));
+      document.getElementById('step' + step).classList.add('active');
+
+      if (step === 2) {
+        const email = document.getElementById('newEmail').value || 'newemail@email.com';
+        document.getElementById('displayEmail').textContent = email;
+        // Focus first code input
+        setTimeout(() => document.querySelector('.code-input').focus(), 300);
+      }
+      if (step === 3) {
+        const email = document.getElementById('newEmail').value || 'newemail@email.com';
+        document.getElementById('successEmail').textContent = email;
+      }
+    }
+
+    function togglePassword() {
+      const pw = document.getElementById('password');
+      const icon = document.getElementById('eyeIcon');
+      if (pw.type === 'password') {
+        pw.type = 'text';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      } else {
+        pw.type = 'password';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      }
+    }
+
+    function moveToNext(current, nextIndex) {
+      if (current.value.length === 1) {
+        const inputs = document.querySelectorAll('.code-input');
+        if (nextIndex < inputs.length) {
+          inputs[nextIndex].focus();
+        }
+      }
+    }
+
+    function verifyCode() {
+      // Auto-verify when all 6 digits are entered
+      const inputs = document.querySelectorAll('.code-input');
+      let code = '';
+      inputs.forEach(input => code += input.value);
+      if (code.length === 6) {
+        showStep(3);
+      }
+    }
+  </script>
+</body>
+</html>

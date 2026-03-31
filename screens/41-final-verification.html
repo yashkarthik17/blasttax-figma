@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Final Verification</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border-light);
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item.animate-in {
+      animation: slideIn 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .check-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .check-circle.success {
+      background: var(--color-success-light);
+      color: var(--color-success);
+    }
+
+    .check-circle.pending {
+      background: var(--color-surface-alt);
+      color: var(--color-placeholder);
+      border: 2px solid var(--color-border);
+    }
+
+    .stat-card {
+      flex: 1;
+      background: white;
+      border: 1px solid #F3F4F6;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-foreground);
+      letter-spacing: -0.01em;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .confirm-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid #F3F4F6;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .confirm-checkbox.checked {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+    }
+
+    .confirm-check-box {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--color-border);
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      margin-top: 1px;
+    }
+
+    .confirm-checkbox.checked .confirm-check-box {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue);
+    }
+
+    .confirm-checkbox.checked .confirm-check-box::after {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 11px;
+      color: white;
+    }
+
+    .run-btn {
+      background: #00A651;
+      color: white;
+      border: none;
+      border-radius: 9999px;
+      padding: 18px 32px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .run-btn:hover {
+      
+      transform: translateY(-2px);
+    }
+
+    .run-btn:active {
+      transform: scale(0.97);
+    }
+
+    .run-btn.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      50% { transform: translateY(-3px) rotate(15deg); opacity: 1; }
+    }
+
+    .sparkle-icon {
+      animation: sparkleFloat 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Progress Bar -->
+      <div style="padding: 0 20px;">
+        <div class="progress-bar-wrapper" style="margin-top: 4px;">
+          <div class="progress-bar-fill" style="width: 90%;"></div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="padding-top: 20px;">
+        <!-- Heading -->
+        <div style="margin-bottom: 8px; opacity: 0; animation: fadeInUp 0.5s 0.2s ease forwards;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+            <h1 style="font-size: 1.4rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">Almost there!</h1>
+            <span style="font-size: 20px;" class="sparkle-icon">&#10024;</span>
+          </div>
+          <p style="font-size: 13px; color: var(--color-muted-light); line-height: 1.5;">Let's do a final check before running your analysis</p>
+        </div>
+
+        <!-- Verification Checklist -->
+        <div style="background: white; border: 1px solid #F3F4F6; border-radius: 16px; padding: 4px 16px; margin-bottom: 14px; opacity: 0; animation: fadeInUp 0.5s 0.4s ease forwards;">
+          <div class="check-item" id="ci1">
+            <div class="check-circle success"><i class="fa-solid fa-check"></i></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">All required tax returns filed</div>
+            </div>
+          </div>
+          <div class="check-item" id="ci2">
+            <div class="check-circle success"><i class="fa-solid fa-check"></i></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Personal information verified</div>
+            </div>
+          </div>
+          <div class="check-item" id="ci3">
+            <div class="check-circle success"><i class="fa-solid fa-check"></i></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">3 tax years with $47,250 total debt entered</div>
+            </div>
+          </div>
+          <div class="check-item" id="ci4">
+            <div class="check-circle success"><i class="fa-solid fa-check"></i></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Financial profile complete (assets, income, expenses)</div>
+            </div>
+          </div>
+          <div class="check-item" id="ci5">
+            <div class="check-circle success"><i class="fa-solid fa-check"></i></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Transcript data reviewed</div>
+            </div>
+          </div>
+          <div class="check-item" id="ci6">
+            <div class="check-circle success"><i class="fa-solid fa-check"></i></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Household information provided</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div style="display: flex; gap: 8px; margin-bottom: 14px; opacity: 0; animation: fadeInUp 0.5s 0.8s ease forwards;">
+          <div class="stat-card">
+            <div class="stat-value" style="color: var(--brand-red);">$47,250</div>
+            <div class="stat-label">Total Debt</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">$2,850</div>
+            <div class="stat-label">MDI</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">$12,400</div>
+            <div class="stat-label">Assets</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Years</div>
+          </div>
+        </div>
+
+        <!-- Confirm Checkbox -->
+        <div class="confirm-checkbox" id="confirmBox" onclick="toggleConfirm()" style="margin-bottom: 14px; opacity: 0; animation: fadeInUp 0.5s 1.0s ease forwards;">
+          <div class="confirm-check-box"></div>
+          <div style="flex: 1;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground); line-height: 1.5;">I confirm all information is accurate to the best of my knowledge</div>
+          </div>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1; min-height: 12px;"></div>
+
+        <!-- Run Analysis CTA -->
+        <div style="padding: 8px 0 8px; opacity: 0; animation: fadeInUp 0.5s 1.2s ease forwards;">
+          <button class="run-btn disabled" id="runBtn" onclick="window.location.href='42-analysis-processing.html'">
+            <span class="sparkle-icon">&#10024;</span>
+            Run Analysis
+          </button>
+        </div>
+
+        <!-- Ghost link -->
+        <div style="text-align: center; padding: 8px 0 16px; opacity: 0; animation: fadeInUp 0.5s 1.3s ease forwards;">
+          <button onclick="window.location.href='30-csed-review.html'" style="background: none; border: none; font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--color-muted); cursor: pointer;">
+            <i class="fa-solid fa-arrow-left" style="font-size: 11px; margin-right: 4px;"></i>
+            Back to Edit
+          </button>
+        </div>
+
+        <!-- Reassurance -->
+        <div style="text-align: center; padding-bottom: 16px; opacity: 0; animation: fadeInUp 0.5s 1.4s ease forwards;">
+          <div style="font-size: 11px; color: var(--color-placeholder); display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <i class="fa-solid fa-clock" style="font-size: 10px;"></i>
+            Analysis typically takes 30-60 seconds
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Stagger check item animations
+    const items = document.querySelectorAll('.check-item');
+    items.forEach((item, index) => {
+      setTimeout(() => {
+        item.classList.add('animate-in');
+      }, 500 + (index * 120));
+    });
+
+    // Confirm checkbox toggle
+    function toggleConfirm() {
+      const box = document.getElementById('confirmBox');
+      box.classList.toggle('checked');
+      const btn = document.getElementById('runBtn');
+      if (box.classList.contains('checked')) {
+        btn.classList.remove('disabled');
+      } else {
+        btn.classList.add('disabled');
+      }
+    }
+  </script>
+</body>
+</html>

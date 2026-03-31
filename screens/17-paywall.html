@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Upgrade</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+    .d10 { animation-delay: 0.9s; }
+
+    .plan-card {
+      background: white;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 18px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .plan-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .plan-card:active {
+      transform: scale(0.98);
+    }
+
+    .plan-card.recommended {
+      border: 2px solid transparent;
+      background: white;
+
+
+      box-shadow: none;
+    }
+    .plan-card.recommended:hover {
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .plan-card.current {
+      background: #F8FAFC;
+      border-color: #E2E8F0;
+    }
+
+    .feature-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .pro-glow {
+
+    }
+    @keyframes proGlow {
+      0%, 100% { box-shadow: none; }
+      50% { box-shadow: none; }
+    }
+
+    .compare-toggle {
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .compare-toggle:hover {
+      color: #0A1628;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame" style="background:#F1F5F9;">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span style="color:white;">9:41</span>
+      <div class="phone-status-icons" style="color:white;">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Semi-transparent overlay effect -->
+    <div class="screen" style="background:#FFFFFF;">
+
+      <div class="screen-content" style="padding-bottom:40px; gap:16px; padding-top:8px;">
+
+        <!-- Close button -->
+        <div class="stagger-item d1" style="display:flex; justify-content:flex-end;">
+          <button class="btn-icon" onclick="history.back()" style="width:36px; height:36px; border-radius:50%; background:rgba(10,22,40,0.06);">
+            <i class="fas fa-xmark" style="font-size:16px; color:#64748B;"></i>
+          </button>
+        </div>
+
+        <!-- Header -->
+        <div class="stagger-item d2" style="text-align:center; padding:0 10px;">
+          <div style="width:56px; height:56px; border-radius:18px; background:#0A1628; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; box-shadow:none;">
+            <i class="fas fa-crown" style="font-size:22px; color:white;"></i>
+          </div>
+          <h1 style="font-size:1.5rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; margin-bottom:6px;">Unlock Full Access</h1>
+          <p style="font-size:0.84rem; color:#94A3B8; font-weight:400; line-height:1.5;">Choose the plan that fits your needs</p>
+        </div>
+
+        <!-- Plans -->
+        <div style="display:flex; flex-direction:column; gap:12px;">
+
+          <!-- Free Plan -->
+          <div class="plan-card current stagger-item d3">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <div>
+                <span style="font-size:0.95rem; font-weight:700; color:#0A1628;">Free</span>
+                <span style="font-size:0.82rem; font-weight:400; color:#94A3B8; margin-left:4px;">$0</span>
+              </div>
+              <span style="padding:3px 10px; background:#E2E8F0; border-radius:9999px; font-size:0.65rem; font-weight:600; color:#64748B;">Current Plan</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:3px;">
+              <div class="feature-check">
+                <i class="fas fa-check" style="font-size:10px; color:#00A651;"></i>
+                <span style="font-size:0.78rem; color:#64748B;">Basic tax screening</span>
+              </div>
+              <div class="feature-check">
+                <i class="fas fa-check" style="font-size:10px; color:#00A651;"></i>
+                <span style="font-size:0.78rem; color:#64748B;">1 resolution analysis</span>
+              </div>
+              <div class="feature-check">
+                <i class="fas fa-check" style="font-size:10px; color:#00A651;"></i>
+                <span style="font-size:0.78rem; color:#64748B;">Learn articles</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Starter Plan -->
+          <div class="plan-card stagger-item d4">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <div>
+                <span style="font-size:0.95rem; font-weight:700; color:#0A1628;">Starter</span>
+              </div>
+              <div>
+                <span style="font-size:1.25rem; font-weight:800; color:#0A1628;">$19</span>
+                <span style="font-size:0.78rem; color:#94A3B8; font-weight:400;">/mo</span>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:3px;">
+              <div class="feature-check">
+                <i class="fas fa-check" style="font-size:10px; color:#00A651;"></i>
+                <span style="font-size:0.78rem; color:#64748B;">Full resolution analysis</span>
+              </div>
+              <div class="feature-check">
+                <i class="fas fa-check" style="font-size:10px; color:#00A651;"></i>
+                <span style="font-size:0.78rem; color:#64748B;">IRS form preparation</span>
+              </div>
+              <div class="feature-check">
+                <i class="fas fa-check" style="font-size:10px; color:#00A651;"></i>
+                <span style="font-size:0.78rem; color:#64748B;">AI chat assistant</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pro Plan (Recommended) -->
+          <div class="plan-card recommended pro-glow stagger-item d5" style="padding:20px;">
+            <!-- Most Popular Badge -->
+            <div style="position:absolute; top:0; right:16px;">
+              <div style="padding:4px 12px; background:#0A1628; border-radius:0 0 10px 10px; font-size:0.65rem; font-weight:700; color:white; text-transform:uppercase; letter-spacing:0.04em;">Most Popular</div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; margin-top:4px;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="font-size:1.05rem; font-weight:800; color:#0A1628;">Pro</span>
+                <span style="padding:3px 8px; background:#EFF4FF; border-radius:9999px; font-size:0.6rem; font-weight:700; color:#0A1628; text-transform:uppercase; letter-spacing:0.04em;">Recommended</span>
+              </div>
+              <div>
+                <span style="font-size:1.4rem; font-weight:900; color:#0A1628;">$49</span>
+                <span style="font-size:0.78rem; color:#94A3B8; font-weight:400;">/mo</span>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <div class="feature-check">
+                <i class="fas fa-check-circle" style="font-size:12px; color:#0A1628;"></i>
+                <span style="font-size:0.8rem; color:#0A1628; font-weight:500;">Everything in Starter</span>
+              </div>
+              <div class="feature-check">
+                <i class="fas fa-check-circle" style="font-size:12px; color:#0A1628;"></i>
+                <span style="font-size:0.8rem; color:#0A1628; font-weight:500;">Expert consultation included</span>
+              </div>
+              <div class="feature-check">
+                <i class="fas fa-check-circle" style="font-size:12px; color:#0A1628;"></i>
+                <span style="font-size:0.8rem; color:#0A1628; font-weight:500;">IRS representation</span>
+              </div>
+              <div class="feature-check">
+                <i class="fas fa-check-circle" style="font-size:12px; color:#0A1628;"></i>
+                <span style="font-size:0.8rem; color:#0A1628; font-weight:500;">Priority support</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Enterprise Plan -->
+          <div class="plan-card stagger-item d6">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <div>
+                <span style="font-size:0.95rem; font-weight:700; color:#0A1628;">Enterprise</span>
+              </div>
+              <span style="font-size:0.88rem; font-weight:600; color:#7C3AED;">Custom</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:3px;">
+              <div class="feature-check">
+                <i class="fas fa-check" style="font-size:10px; color:#00A651;"></i>
+                <span style="font-size:0.78rem; color:#64748B;">For tax professionals</span>
+              </div>
+              <div class="feature-check">
+                <i class="fas fa-check" style="font-size:10px; color:#00A651;"></i>
+                <span style="font-size:0.78rem; color:#64748B;">Multi-client management</span>
+              </div>
+              <div class="feature-check">
+                <i class="fas fa-check" style="font-size:10px; color:#00A651;"></i>
+                <span style="font-size:0.78rem; color:#64748B;">Custom integrations & API</span>
+              </div>
+            </div>
+            <div style="margin-top:10px;">
+              <a href="#" style="font-size:0.8rem; font-weight:600; color:#7C3AED;">Contact Sales <i class="fas fa-arrow-right" style="font-size:10px;"></i></a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="stagger-item d7" style="display:flex; flex-direction:column; gap:10px; padding-top:6px;">
+          <button class="btn btn-primary" style="font-size:0.95rem; font-weight:700; padding:16px 28px; background:#00A651;">
+            <i class="fas fa-bolt" style="font-size:14px;"></i>
+            Start Pro Trial — 7 days free
+          </button>
+        </div>
+
+        <!-- Compare all features -->
+        <div class="stagger-item d8" style="text-align:center;">
+          <a href="#" class="compare-toggle" style="font-size:0.82rem; font-weight:600; color:#94A3B8; display:inline-flex; align-items:center; gap:5px;">
+            Compare all features
+            <i class="fas fa-chevron-down" style="font-size:10px;"></i>
+          </a>
+        </div>
+
+        <!-- Reassurance -->
+        <div class="stagger-item d9" style="display:flex; align-items:center; justify-content:center; gap:6px; padding:4px 0;">
+          <i class="fas fa-shield-check" style="font-size:11px; color:#00A651;"></i>
+          <span style="font-size:0.72rem; color:#94A3B8; font-weight:500;">No commitment, cancel anytime</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>

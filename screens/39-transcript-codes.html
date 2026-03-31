@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Transcript Codes</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.20s; }
+    .d4 { animation-delay: 0.28s; }
+    .d5 { animation-delay: 0.36s; }
+    .d6 { animation-delay: 0.44s; }
+    .d7 { animation-delay: 0.52s; }
+    .d8 { animation-delay: 0.60s; }
+    .d9 { animation-delay: 0.68s; }
+    .d10 { animation-delay: 0.76s; }
+
+    /* Filter chips */
+    .filter-chip {
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+      border: 1px solid #F3F4F6;
+      background: white;
+      color: #64748B;
+      white-space: nowrap;
+    }
+    .filter-chip.active {
+      background: #0A1628;
+      color: white;
+      border-color: #0A1628;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .filter-chip:not(.active):hover {
+      border-color: #0A1628;
+      color: #0A1628;
+      background: #EFF4FF;
+    }
+
+    /* Code item expand */
+    .code-item {
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .code-item:hover {
+      background: #F8FAFC;
+    }
+    .code-detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), padding 0.3s ease;
+    }
+    .code-detail.open {
+      max-height: 120px;
+      padding-top: 10px;
+    }
+    .code-chevron {
+      transition: transform 0.3s ease;
+    }
+    .code-chevron.open {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen" style="padding-bottom:0;">
+      <!-- Header -->
+      <div class="screen-header" style="padding:14px 20px 12px;">
+        <div onclick="history.back()" style="width:36px; height:36px; border-radius:12px; background:#F8FAFC; border:1px solid #F3F4F6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s ease; flex-shrink:0;">
+          <i class="fas fa-arrow-left" style="font-size:14px; color:#64748B;"></i>
+        </div>
+        <div style="flex:1; font-size:0.95rem; font-weight:800; color:#0A1628; text-align:center;">Transcript Codes</div>
+        <div style="width:36px; flex-shrink:0;"></div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 90px; gap: 14px;">
+
+        <!-- Filter Chips -->
+        <div class="stagger-item d1" style="display:flex; gap:8px; overflow-x:auto; padding:2px 0; -ms-overflow-style:none; scrollbar-width:none;">
+          <div class="filter-chip active" onclick="filterCodes('all', this)">All</div>
+          <div class="filter-chip" onclick="filterCodes('assessment', this)">Assessments</div>
+          <div class="filter-chip" onclick="filterCodes('payment', this)">Payments</div>
+          <div class="filter-chip" onclick="filterCodes('status', this)">Status</div>
+        </div>
+
+        <!-- Code List Container -->
+        <div style="background:white; border:1px solid #F3F4F6; border-radius:18px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+
+          <!-- TC 150 -->
+          <div class="code-item stagger-item d2" data-type="status" onclick="toggleCodeDetail(this)" style="padding:14px 16px; border-bottom:1px solid #F1F5F9;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:34px; height:34px; border-radius:10px; background:#ECFDF5; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-check-circle" style="font-size:14px; color:#10B981;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                  <span style="font-size:0.72rem; font-weight:800; color:#0A1628; background:#EFF4FF; padding:2px 7px; border-radius:6px;">TC 150</span>
+                  <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">Return Filed</span>
+                </div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Apr 15, 2022</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div style="display:inline-flex; align-items:center; gap:3px; padding:3px 8px; background:#ECFDF5; border-radius:6px;">
+                  <i class="fas fa-check" style="font-size:8px; color:#10B981;"></i>
+                  <span style="font-size:0.65rem; font-weight:600; color:#10B981;">Filed</span>
+                </div>
+                <i class="fas fa-chevron-down code-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+            </div>
+            <div class="code-detail">
+              <div style="font-size:0.72rem; color:#64748B; line-height:1.6; padding-left:46px;">
+                Your 2021 tax return was received and processed by the IRS. This establishes the CSED start date for this tax year.
+              </div>
+            </div>
+          </div>
+
+          <!-- TC 806 -->
+          <div class="code-item stagger-item d3" data-type="payment" onclick="toggleCodeDetail(this)" style="padding:14px 16px; border-bottom:1px solid #F1F5F9;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:34px; height:34px; border-radius:10px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-dollar-sign" style="font-size:14px; color:#0A1628;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                  <span style="font-size:0.72rem; font-weight:800; color:#0A1628; background:#EFF4FF; padding:2px 7px; border-radius:6px;">TC 806</span>
+                  <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">W-2 Withholding</span>
+                </div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Apr 15, 2022</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:0.82rem; font-weight:800; color:#10B981;">-$6,240</span>
+                <i class="fas fa-chevron-down code-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+            </div>
+            <div class="code-detail">
+              <div style="font-size:0.72rem; color:#64748B; line-height:1.6; padding-left:46px;">
+                Credit applied from W-2 income tax withholding. This amount was withheld by your employer throughout the tax year.
+              </div>
+            </div>
+          </div>
+
+          <!-- TC 290 -->
+          <div class="code-item stagger-item d4" data-type="assessment" onclick="toggleCodeDetail(this)" style="padding:14px 16px; border-bottom:1px solid #F1F5F9;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:34px; height:34px; border-radius:10px; background:#FFFBEB; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-triangle-exclamation" style="font-size:14px; color:#D97706;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                  <span style="font-size:0.72rem; font-weight:800; color:#D97706; background:#FFFBEB; padding:2px 7px; border-radius:6px;">TC 290</span>
+                  <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">Additional Assessment</span>
+                </div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Jul 12, 2022</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:0.82rem; font-weight:800; color:#D97706;">$3,800</span>
+                <i class="fas fa-chevron-down code-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+            </div>
+            <div class="code-detail">
+              <div style="font-size:0.72rem; color:#64748B; line-height:1.6; padding-left:46px;">
+                Additional tax assessed after examination or audit adjustment. This amount was added to your original balance due.
+              </div>
+            </div>
+          </div>
+
+          <!-- TC 300 -->
+          <div class="code-item stagger-item d5" data-type="assessment" onclick="toggleCodeDetail(this)" style="padding:14px 16px; border-bottom:1px solid #F1F5F9;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:34px; height:34px; border-radius:10px; background:#FEF2F2; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-plus-circle" style="font-size:14px; color:#EF4444;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                  <span style="font-size:0.72rem; font-weight:800; color:#EF4444; background:#FEF2F2; padding:2px 7px; border-radius:6px;">TC 300</span>
+                  <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">Additional Tax</span>
+                </div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Aug 03, 2022</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:0.82rem; font-weight:800; color:#EF4444;">$12,500</span>
+                <i class="fas fa-chevron-down code-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+            </div>
+            <div class="code-detail">
+              <div style="font-size:0.72rem; color:#64748B; line-height:1.6; padding-left:46px;">
+                Additional tax assessed by the IRS, typically from an audit or underreported income. This is a significant assessment on your account.
+              </div>
+            </div>
+          </div>
+
+          <!-- TC 170 -->
+          <div class="code-item stagger-item d6" data-type="assessment" onclick="toggleCodeDetail(this)" style="padding:14px 16px; border-bottom:1px solid #F1F5F9;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:34px; height:34px; border-radius:10px; background:#FEF2F2; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-exclamation-circle" style="font-size:14px; color:#EF4444;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                  <span style="font-size:0.72rem; font-weight:800; color:#EF4444; background:#FEF2F2; padding:2px 7px; border-radius:6px;">TC 170</span>
+                  <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">Failure to File Penalty</span>
+                </div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Aug 03, 2022</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div style="display:inline-flex; align-items:center; gap:3px; padding:3px 8px; background:#FEF2F2; border-radius:6px;">
+                  <i class="fas fa-exclamation" style="font-size:7px; color:#EF4444;"></i>
+                  <span style="font-size:0.62rem; font-weight:700; color:#EF4444;">Penalty</span>
+                </div>
+                <span style="font-size:0.82rem; font-weight:800; color:#EF4444;">$3,200</span>
+                <i class="fas fa-chevron-down code-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+            </div>
+            <div class="code-detail">
+              <div style="font-size:0.72rem; color:#64748B; line-height:1.6; padding-left:46px;">
+                Penalty for failing to file your tax return on time. Accrues at 5% per month up to 25% of unpaid tax. May be eligible for First-Time Abatement.
+              </div>
+            </div>
+          </div>
+
+          <!-- TC 276 -->
+          <div class="code-item stagger-item d7" data-type="assessment" onclick="toggleCodeDetail(this)" style="padding:14px 16px; border-bottom:1px solid #F1F5F9;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:34px; height:34px; border-radius:10px; background:#FEF2F2; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-exclamation-circle" style="font-size:14px; color:#EF4444;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                  <span style="font-size:0.72rem; font-weight:800; color:#EF4444; background:#FEF2F2; padding:2px 7px; border-radius:6px;">TC 276</span>
+                  <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">Failure to Pay Penalty</span>
+                </div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Sep 15, 2022</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:0.82rem; font-weight:800; color:#EF4444;">$2,100</span>
+                <i class="fas fa-chevron-down code-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+            </div>
+            <div class="code-detail">
+              <div style="font-size:0.72rem; color:#64748B; line-height:1.6; padding-left:46px;">
+                Penalty for not paying your tax balance by the due date. Accrues at 0.5% per month. Rate increases to 1% if IRS issues a levy notice.
+              </div>
+            </div>
+          </div>
+
+          <!-- TC 360 -->
+          <div class="code-item stagger-item d8" data-type="assessment" onclick="toggleCodeDetail(this)" style="padding:14px 16px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:34px; height:34px; border-radius:10px; background:#FFFBEB; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-percent" style="font-size:12px; color:#D97706;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                  <span style="font-size:0.72rem; font-weight:800; color:#D97706; background:#FFFBEB; padding:2px 7px; border-radius:6px;">TC 360</span>
+                  <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">Interest</span>
+                </div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Dec 31, 2022</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:0.82rem; font-weight:800; color:#D97706;">$1,890</span>
+                <i class="fas fa-chevron-down code-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+            </div>
+            <div class="code-detail">
+              <div style="font-size:0.72rem; color:#64748B; line-height:1.6; padding-left:46px;">
+                Interest accrued on your unpaid tax balance. The IRS charges interest at the federal short-term rate plus 3%, compounded daily.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Summary Footer -->
+        <div class="stagger-item d9" style="display:flex; align-items:center; justify-content:center; gap:16px; padding:12px 16px; background:white; border:1px solid #F3F4F6; border-radius:14px; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+          <div style="display:flex; align-items:center; gap:5px;">
+            <div style="width:8px; height:8px; border-radius:2px; background:#EF4444;"></div>
+            <span style="font-size:0.7rem; font-weight:600; color:#64748B;">6 assessments</span>
+          </div>
+          <div style="width:1px; height:16px; background:#E2E8F0;"></div>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <div style="width:8px; height:8px; border-radius:2px; background:#D97706;"></div>
+            <span style="font-size:0.7rem; font-weight:600; color:#64748B;">2 penalties</span>
+          </div>
+          <div style="width:1px; height:16px; background:#E2E8F0;"></div>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <div style="width:8px; height:8px; border-radius:2px; background:#10B981;"></div>
+            <span style="font-size:0.7rem; font-weight:600; color:#64748B;">1 credit</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fa-solid fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function toggleCodeDetail(el) {
+      const detail = el.querySelector('.code-detail');
+      const chevron = el.querySelector('.code-chevron');
+      const isOpen = detail.classList.contains('open');
+
+      // Close all others
+      document.querySelectorAll('.code-detail.open').forEach(d => {
+        d.classList.remove('open');
+        d.closest('.code-item').querySelector('.code-chevron').classList.remove('open');
+      });
+
+      if (!isOpen) {
+        detail.classList.add('open');
+        chevron.classList.add('open');
+      }
+    }
+
+    function filterCodes(type, chipEl) {
+      // Update active chip
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      chipEl.classList.add('active');
+
+      // Filter items
+      document.querySelectorAll('.code-item').forEach(item => {
+        if (type === 'all') {
+          item.style.display = '';
+        } else {
+          item.style.display = item.dataset.type === type ? '' : 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

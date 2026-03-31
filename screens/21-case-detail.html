@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Case #1042</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: { 'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)' },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    /* Stagger entrance animations */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+    .d10 { animation-delay: 0.9s; }
+    .d11 { animation-delay: 1.0s; }
+    .d12 { animation-delay: 1.1s; }
+
+    /* Pulse animation for active step */
+    @keyframes activePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37,99,235,0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(37,99,235,0); }
+    }
+    .active-pulse {
+      animation: activePulse 2s ease-in-out infinite;
+    }
+
+    /* Rotating sync icon */
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+    .spin-icon {
+      animation: spinSlow 2s linear infinite;
+    }
+
+    /* Savings badge pop */
+    @keyframes badgePop {
+      0% { transform: scale(0); }
+      60% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .savings-badge {
+      animation: badgePop 0.5s 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    /* Tab underline slide */
+    .tab-btn {
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+      padding: 10px 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #94A3B8;
+      background: none;
+      border: none;
+      font-family: inherit;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-btn.active {
+      color: #0A1628;
+      font-weight: 700;
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: #0A1628;
+      border-radius: 9999px;
+      animation: tabSlideIn 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    @keyframes tabSlideIn {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* Tab content transitions */
+    .tab-content {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .tab-content.active {
+      display: block;
+      animation: tabContentIn 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes tabContentIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Alert banner transitions */
+    .alert-banner {
+      transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+      overflow: hidden;
+    }
+    .alert-banner.hidden {
+      display: none;
+    }
+
+    /* Timeline step animation */
+    .timeline-step {
+      opacity: 0;
+      transform: translateX(-10px);
+      animation: timelineStepIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes timelineStepIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Document row hover */
+    .doc-row {
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .doc-row:hover {
+      background: #F8FAFC;
+    }
+
+    /* Action buttons */
+    .action-btn {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .action-btn:hover {
+      transform: translateY(-2px);
+    }
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Alert badge bounce */
+    @keyframes alertBadgeBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    .alert-badge {
+      animation: alertBadgeBounce 2s ease-in-out infinite;
+    }
+
+    /* Progress bar fill animation */
+    @keyframes progressFill {
+      from { width: 0; }
+    }
+    .progress-animate {
+      animation: progressFill 1.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    /* Glow effect for active items */
+    @keyframes subtleGlow {
+      0%, 100% { box-shadow: none; }
+      50% { box-shadow: none; }
+    }
+    .subtle-glow {
+      /* glow disabled */
+    }
+
+    /* Demo controls */
+    .demo-btn {
+      padding: 4px 8px;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: #94A3B8;
+      background: #F8FAFC;
+      border: 1px solid #F1F5F9;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .demo-btn:hover {
+      background: #EFF4FF;
+      color: #0A1628;
+      border-color: #0A1628;
+    }
+    .demo-btn.active-demo {
+      background: #0A1628;
+      color: white;
+      border-color: #0A1628;
+    }
+
+    /* Note card styles */
+    .note-card {
+      transition: all 0.25s ease;
+    }
+    .note-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    /* Shimmer effect for loading states */
+    @keyframes shimmerSlide {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* Countdown bar */
+    .countdown-bar {
+      position: relative;
+      overflow: hidden;
+    }
+    .countdown-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: transparent;
+      background-size: 200% 100%;
+      animation: shimmerSlide 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen" style="">
+
+      <!-- Header -->
+      <div class="screen-header" style="padding:14px 20px 12px;">
+        <div onclick="window.location.href='20-cases-list.html'" style="width:36px; height:36px; border-radius:12px; background:#F8FAFC; border:1px solid #F1F5F9; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s ease; flex-shrink:0;">
+          <i class="fas fa-arrow-left" style="font-size:14px; color:#64748B;"></i>
+        </div>
+        <div style="flex:1; font-size:0.95rem; font-weight:800; color:#0A1628; text-align:center;">Case #1042</div>
+        <div style="width:36px; height:36px; border-radius:12px; background:#F8FAFC; border:1px solid #F1F5F9; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s ease; flex-shrink:0;">
+          <i class="fas fa-share-nodes" style="font-size:14px; color:#64748B;"></i>
+        </div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 0; gap: 0;">
+
+        <!-- Status Badge Strip -->
+        <div class="stagger-item d1" style="display:flex; align-items:center; gap:8px; padding:10px 16px; background:#ECFDF5; border-radius:14px; border:1px solid rgba(0,166,81,0.12); margin-bottom:14px;">
+          <div style="width:8px; height:8px; border-radius:50%; background:#00A651;"></div>
+          <span style="font-size:0.82rem; font-weight:700; color:#065F46;">Active</span>
+          <span style="font-size:0.82rem; color:#64748B; font-weight:500;"> &mdash; Offer in Compromise</span>
+        </div>
+
+        <!-- ============== ALERT BANNERS ============== -->
+        <!-- OIC Status (default) -->
+        <div id="alert-oic-status" class="alert-banner stagger-item d2" style="margin-bottom:14px;">
+          <div style="padding:12px 14px; background:#EFF4FF; border-radius:14px; border:1px solid rgba(37,99,235,0.15);">
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:28px; height:28px; border-radius:8px; background:rgba(37,99,235,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <i class="fas fa-clock" style="font-size:12px; color:#2563EB;"></i>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:0.78rem; font-weight:700; color:#1E40AF; margin-bottom:3px;">Awaiting Examiner Assignment</div>
+                <div style="font-size:0.7rem; color:#3B82F6; line-height:1.4;">24-month deadline: Apr 2028</div>
+              </div>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button onclick="switchTab('timeline')" style="flex:1; padding:8px 12px; background:#0A1628; color:white; border:none; border-radius:10px; font-size:0.72rem; font-weight:700; font-family:inherit; cursor:pointer; transition:all 0.2s ease;">
+                <i class="fas fa-timeline" style="font-size:9px; margin-right:4px;"></i> View Timeline
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- IA Default Alert (hidden) -->
+        <div id="alert-ia-default" class="alert-banner hidden" style="margin-bottom:14px;">
+          <div style="padding:12px 14px; background:#FFFBEB; border-radius:14px; border:1px solid rgba(245,166,35,0.25);">
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:28px; height:28px; border-radius:8px; background:rgba(217,119,6,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <i class="fas fa-exclamation-triangle" style="font-size:12px; color:#D97706;"></i>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:0.78rem; font-weight:700; color:#92400E; margin-bottom:3px;">CP523 Notice &mdash; 18 days to cure</div>
+                <div style="font-size:0.7rem; color:#B45309; line-height:1.4;">Missed payment detected. Agreement at risk of default.</div>
+              </div>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button style="flex:1; padding:8px 12px; background:#00A651; color:white; border:none; border-radius:10px; font-size:0.72rem; font-weight:700; font-family:inherit; cursor:pointer;">
+                <i class="fas fa-credit-card" style="font-size:9px; margin-right:4px;"></i> Make Payment
+              </button>
+              <button style="flex:1; padding:8px 12px; background:white; color:#0A1628; border:1.5px solid #E2E8F0; border-radius:10px; font-size:0.72rem; font-weight:700; font-family:inherit; cursor:pointer;">
+                <i class="fas fa-phone" style="font-size:9px; margin-right:4px;"></i> Call IRS
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- OIC Rejection Alert (hidden) -->
+        <div id="alert-oic-rejection" class="alert-banner hidden" style="margin-bottom:14px;">
+          <div style="padding:12px 14px; background:#FEF2F2; border-radius:14px; border:1px solid rgba(230,57,70,0.2);">
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:28px; height:28px; border-radius:8px; background:rgba(230,57,70,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <i class="fas fa-times-circle" style="font-size:12px; color:#E63946;"></i>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:0.78rem; font-weight:700; color:#991B1B; margin-bottom:3px;">Letter 3572 &mdash; 15 days to appeal</div>
+                <div style="font-size:0.7rem; color:#DC2626; line-height:1.4;">OIC rejected. Appeal deadline approaching.</div>
+              </div>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button style="flex:1; padding:8px 12px; background:#E63946; color:white; border:none; border-radius:10px; font-size:0.72rem; font-weight:700; font-family:inherit; cursor:pointer;">
+                <i class="fas fa-file-signature" style="font-size:9px; margin-right:4px;"></i> File Form 13711
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CNC Removal Alert (hidden) -->
+        <div id="alert-cnc-removal" class="alert-banner hidden" style="margin-bottom:14px;">
+          <div style="padding:12px 14px; background:#FFFBEB; border-radius:14px; border:1px solid rgba(245,166,35,0.25);">
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:28px; height:28px; border-radius:8px; background:rgba(217,119,6,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <i class="fas fa-exclamation-triangle" style="font-size:12px; color:#D97706;"></i>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:0.78rem; font-weight:700; color:#92400E; margin-bottom:3px;">Income change detected &mdash; update required</div>
+                <div style="font-size:0.7rem; color:#B45309; line-height:1.4;">IRS flagged income increase. CNC status at risk.</div>
+              </div>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button style="flex:1; padding:8px 12px; background:#D97706; color:white; border:none; border-radius:10px; font-size:0.72rem; font-weight:700; font-family:inherit; cursor:pointer;">
+                <i class="fas fa-file-invoice-dollar" style="font-size:9px; margin-right:4px;"></i> Update Financials
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Penalty Denial Alert (hidden) -->
+        <div id="alert-penalty-denial" class="alert-banner hidden" style="margin-bottom:14px;">
+          <div style="padding:12px 14px; background:#FFFBEB; border-radius:14px; border:1px solid rgba(245,166,35,0.25);">
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:28px; height:28px; border-radius:8px; background:rgba(217,119,6,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <i class="fas fa-ban" style="font-size:12px; color:#D97706;"></i>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:0.78rem; font-weight:700; color:#92400E; margin-bottom:3px;">FTA denied &mdash; Reasonable Cause next step</div>
+                <div style="font-size:0.7rem; color:#B45309; line-height:1.4;">First-Time Abatement not available. RC request recommended.</div>
+              </div>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <button style="flex:1; padding:8px 12px; background:#7C3AED; color:white; border:none; border-radius:10px; font-size:0.72rem; font-weight:700; font-family:inherit; cursor:pointer;">
+                <i class="fas fa-paper-plane" style="font-size:9px; margin-right:4px;"></i> Submit RC
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============== HERO STATS ROW ============== -->
+        <div class="stagger-item d3" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:16px;">
+          <!-- Original Debt -->
+          <div style="background:white; border-radius:16px; padding:14px 10px; border:1px solid #F1F5F9; text-align:center;">
+            <div style="font-size:0.6rem; font-weight:600; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px;">Original Debt</div>
+            <div style="font-size:1.05rem; font-weight:800; color:#94A3B8; letter-spacing:-0.01em;">$47,250</div>
+          </div>
+          <!-- Offer Amount -->
+          <div style="background:#ECFDF5; border-radius:16px; padding:14px 10px; border:1px solid rgba(0,166,81,0.15); text-align:center;">
+            <div style="font-size:0.6rem; font-weight:600; color:#065F46; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px;">Offer Amount</div>
+            <div style="font-size:1.2rem; font-weight:900; color:#00A651; letter-spacing:-0.02em;">$8,500</div>
+          </div>
+          <!-- Savings -->
+          <div style="background:white; border-radius:16px; padding:14px 10px; border:1px solid #F1F5F9; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <div style="font-size:0.6rem; font-weight:600; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px;">Savings</div>
+            <div class="savings-badge" style="display:inline-flex; padding:4px 12px; background:#00A651; border-radius:9999px; font-size:1rem; font-weight:800; color:white; box-shadow: none;">82%</div>
+          </div>
+        </div>
+
+        <!-- ============== UNDECIDED STATE (hidden by default) ============== -->
+        <div id="undecidedState" style="display:none; margin-bottom:14px;">
+          <div style="padding:16px; background:white; border-radius:18px; border:2px solid #F59E0B; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+            <!-- Amber badge -->
+            <div style="display:inline-flex; align-items:center; gap:6px; padding:4px 12px; background:#FFFBEB; border:1px solid rgba(245,166,35,0.3); border-radius:9999px; font-size:11px; font-weight:700; color:#92400E; margin-bottom:10px;">
+              <i class="fas fa-exclamation-circle" style="font-size:10px; color:#D97706;"></i>
+              Resolution Not Yet Chosen
+            </div>
+            <!-- Subtitle -->
+            <div style="font-size:0.72rem; color:#94A3B8; margin-bottom:10px;">Analysis completed Mar 15, 2026</div>
+            <!-- Summary -->
+            <div style="font-size:0.82rem; font-weight:600; color:#0A1628; line-height:1.5; margin-bottom:14px;">
+              You qualify for <span style="font-weight:800; color:#0A1628;">8 resolution types</span>. Top recommendation: <span style="font-weight:800; color:#00A651;">OIC ($8,500)</span>
+            </div>
+            <!-- CTA -->
+            <button onclick="location.href='43-resolution-plan.html'" style="width:100%; padding:12px 16px; background:#00A651; color:white; border:none; border-radius:12px; font-size:0.82rem; font-weight:700; font-family:inherit; cursor:pointer; margin-bottom:8px; box-shadow: none;">
+              <i class="fas fa-check-circle" style="font-size:11px; margin-right:6px;"></i>Choose Your Resolution
+            </button>
+            <!-- Link -->
+            <div style="text-align:center;">
+              <a href="29-results.html" style="font-size:0.72rem; font-weight:600; color:#0A1628; text-decoration:none;">View Full Results <i class="fas fa-arrow-right" style="font-size:9px; margin-left:2px;"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============== TAB BAR (sticky) ============== -->
+        <div class="stagger-item d4" style="position:sticky; top:52px; z-index:15; background:white; margin:0 -20px; padding:0 20px; border-bottom:1px solid #E2E8F0;">
+          <div style="display:flex; gap:0; justify-content:space-between;">
+            <button class="tab-btn active" data-tab="timeline" onclick="switchTab('timeline')" style="flex:1; text-align:center;">
+              <i class="fas fa-timeline" style="font-size:10px; margin-right:4px;"></i>Timeline
+            </button>
+            <button class="tab-btn" data-tab="documents" onclick="switchTab('documents')" style="flex:1; text-align:center;">
+              <i class="fas fa-file-lines" style="font-size:10px; margin-right:4px;"></i>Documents
+            </button>
+            <button class="tab-btn" data-tab="notes" onclick="switchTab('notes')" style="flex:1; text-align:center;">
+              <i class="fas fa-sticky-note" style="font-size:10px; margin-right:4px;"></i>Notes
+            </button>
+            <button class="tab-btn" data-tab="alerts" onclick="switchTab('alerts')" style="flex:1; text-align:center; position:relative;">
+              <i class="fas fa-bell" style="font-size:10px; margin-right:4px;"></i>Alerts
+              <span class="alert-badge" style="position:absolute; top:4px; right:8px; width:16px; height:16px; background:#E63946; border-radius:50%; font-size:0.55rem; font-weight:800; color:white; display:flex; align-items:center; justify-content:center; border:2px solid #F8FAFC;">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ============== TAB CONTENT AREA ============== -->
+        <div style="padding-top:16px; padding-bottom:160px;">
+
+          <!-- ================== TAB 1: TIMELINE ================== -->
+          <div id="tab-timeline" class="tab-content active">
+
+            <!-- OIC Timeline (default) -->
+            <div id="timeline-oic">
+              <div style="font-size:0.7rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">OIC Lifecycle</div>
+              <div style="background:white; border-radius:18px; padding:20px 16px; border:1px solid #F1F5F9; box-shadow: none;">
+
+                <!-- Step 1: Analysis Complete -->
+                <div class="timeline-step" style="display:flex; gap:12px; animation-delay:0.05s;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+                    </div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">Analysis Complete</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 3, 2026</div>
+                  </div>
+                </div>
+
+                <!-- Step 2: Documents Prepared -->
+                <div class="timeline-step" style="display:flex; gap:12px; animation-delay:0.1s;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+                    </div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">Documents Prepared</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 8, 2026</div>
+                  </div>
+                </div>
+
+                <!-- Step 3: OIC Submitted -->
+                <div class="timeline-step" style="display:flex; gap:12px; animation-delay:0.15s;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+                    </div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">OIC Submitted (Day 0)</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 12, 2026</div>
+                  </div>
+                </div>
+
+                <!-- Step 4: Processability Review -->
+                <div class="timeline-step" style="display:flex; gap:12px; animation-delay:0.2s;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+                    </div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">Processability Review Passed</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 28</div>
+                  </div>
+                </div>
+
+                <!-- Step 5: TC 480 Posted -->
+                <div class="timeline-step" style="display:flex; gap:12px; animation-delay:0.25s;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+                    </div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">TC 480 Posted &mdash; CSED Now Tolled</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 28</div>
+                  </div>
+                </div>
+
+                <!-- Step 6: Letter 3756 Received -->
+                <div class="timeline-step" style="display:flex; gap:12px; animation-delay:0.3s;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+                    </div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">Letter 3756 Received</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Apr 5 (24-month clock started)</div>
+                  </div>
+                </div>
+
+                <!-- Step 7: Routed to COIC -->
+                <div class="timeline-step" style="display:flex; gap:12px; animation-delay:0.35s;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+                    </div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">Routed to COIC (Brookhaven)</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Apr 20</div>
+                  </div>
+                </div>
+
+                <!-- Step 8: Examiner Assignment (ACTIVE) -->
+                <div class="timeline-step" style="display:flex; gap:12px; animation-delay:0.4s;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div class="active-pulse" style="width:26px; height:26px; border-radius:50%; background:#2563EB; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-sync-alt spin-icon" style="font-size:9px; color:white;"></i>
+                    </div>
+                    <div style="width:2px; flex:1; background:linear-gradient(to bottom,#2563EB,#F1F5F9); margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#2563EB;">Examiner Assignment</div>
+                    <div style="font-size:0.68rem; color:#3B82F6; margin-top:1px;">Letter 4450 expected</div>
+                    <div style="margin-top:5px; padding:5px 9px; background:#EFF4FF; border-radius:8px; font-size:0.65rem; color:#0A1628; font-weight:600; display:inline-block;">
+                      <i class="fas fa-circle" style="font-size:5px; margin-right:3px; color:#2563EB; vertical-align:middle;"></i> ACTIVE
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 9: Investigation Phase -->
+                <div class="timeline-step" style="display:flex; gap:12px; animation-delay:0.45s;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#F1F5F9; border:2px solid #D5D5E0; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-hourglass-half" style="font-size:9px; color:#CBD5E1;"></i>
+                    </div>
+                    <div style="width:2px; flex:1; background:#E2E8F0; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:600; color:#94A3B8;">Investigation Phase</div>
+                    <div style="font-size:0.68rem; color:#CBD5E1; margin-top:1px;">Mo 3-12</div>
+                  </div>
+                </div>
+
+                <!-- Step 10: Decision Expected -->
+                <div class="timeline-step" style="display:flex; gap:12px; animation-delay:0.5s;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#F1F5F9; border:2px solid #D5D5E0; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-hourglass-half" style="font-size:9px; color:#CBD5E1;"></i>
+                    </div>
+                    <div style="width:2px; flex:1; background:#E2E8F0; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:600; color:#94A3B8;">Decision Expected</div>
+                    <div style="font-size:0.68rem; color:#CBD5E1; margin-top:1px;">Mo 6-18</div>
+                  </div>
+                </div>
+
+                <!-- Step 11: Resolution -->
+                <div class="timeline-step" style="display:flex; gap:12px; animation-delay:0.55s;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#F1F5F9; border:2px solid #D5D5E0; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-flag-checkered" style="font-size:9px; color:#CBD5E1;"></i>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size:0.8rem; font-weight:600; color:#94A3B8;">Resolution</div>
+                    <div style="font-size:0.68rem; color:#CBD5E1; margin-top:1px;">Pending</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- During Review Card -->
+              <div style="margin-top:14px; background:white; border-radius:16px; padding:16px; border:1px solid #F1F5F9; box-shadow: none;">
+                <div style="font-size:0.75rem; font-weight:700; color:#0A1628; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+                  <i class="fas fa-shield-halved" style="font-size:11px; color:#2563EB;"></i> During Review
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="display:flex; align-items:flex-start; gap:8px;">
+                    <span style="font-size:0.72rem; flex-shrink:0;">&#9888;&#65039;</span>
+                    <span style="font-size:0.72rem; color:#64748B; line-height:1.4;">Stay current on all filings</span>
+                  </div>
+                  <div style="display:flex; align-items:flex-start; gap:8px;">
+                    <span style="font-size:0.72rem; flex-shrink:0;">&#9888;&#65039;</span>
+                    <span style="font-size:0.72rem; color:#64748B; line-height:1.4;">Continue periodic payments (not refunded if rejected)</span>
+                  </div>
+                  <div style="display:flex; align-items:flex-start; gap:8px;">
+                    <span style="font-size:0.72rem; flex-shrink:0;">&#9888;&#65039;</span>
+                    <span style="font-size:0.72rem; color:#64748B; line-height:1.4;">Respond to IRS requests within deadlines</span>
+                  </div>
+                  <div style="display:flex; align-items:flex-start; gap:8px;">
+                    <span style="font-size:0.72rem; flex-shrink:0; color:#00A651;">&#10003;</span>
+                    <span style="font-size:0.72rem; color:#065F46; line-height:1.4; font-weight:600;">No levy while TC 480 active</span>
+                  </div>
+                  <div style="display:flex; align-items:flex-start; gap:8px;">
+                    <span style="font-size:0.72rem; flex-shrink:0;">&#9888;&#65039;</span>
+                    <span style="font-size:0.72rem; color:#64748B; line-height:1.4;">Refunds will be offset (TC 826)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- IA Timeline (hidden) -->
+            <div id="timeline-ia" style="display:none;">
+              <div style="font-size:0.7rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Installment Agreement Lifecycle</div>
+              <div style="background:white; border-radius:18px; padding:20px 16px; border:1px solid #F1F5F9; box-shadow: none;">
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">Application Submitted</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 15</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">TC 971 AC 043 Posted (Pending)</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 18</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">Levy Protection Active (IRC &sect; 6331(k))</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 18</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">Approved &mdash; TC 971 AC 063</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 25</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div class="active-pulse" style="width:26px; height:26px; border-radius:50%; background:#2563EB; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-sync-alt spin-icon" style="font-size:9px; color:white;"></i>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size:0.8rem; font-weight:700; color:#2563EB;">First Payment Due</div>
+                    <div style="font-size:0.68rem; color:#3B82F6; margin-top:1px;">Apr 28</div>
+                    <div style="margin-top:5px; padding:5px 9px; background:#EFF4FF; border-radius:8px; font-size:0.65rem; color:#0A1628; font-weight:600; display:inline-block;">
+                      <i class="fas fa-circle" style="font-size:5px; margin-right:3px; color:#2563EB; vertical-align:middle;"></i> ACTIVE
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- IA Details Card -->
+              <div style="margin-top:14px; background:white; border-radius:16px; padding:16px; border:1px solid #F1F5F9; box-shadow: none;">
+                <div style="font-size:0.75rem; font-weight:700; color:#0A1628; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
+                  <i class="fas fa-credit-card" style="font-size:11px; color:#00A651;"></i> Payment Details
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div style="padding:10px; background:#F8FAFC; border-radius:10px;">
+                    <div style="font-size:0.6rem; color:#94A3B8; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">Monthly</div>
+                    <div style="font-size:0.95rem; font-weight:800; color:#00A651; margin-top:2px;">$657/mo</div>
+                  </div>
+                  <div style="padding:10px; background:#F8FAFC; border-radius:10px;">
+                    <div style="font-size:0.6rem; color:#94A3B8; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">Method</div>
+                    <div style="font-size:0.82rem; font-weight:700; color:#0A1628; margin-top:2px;">Direct Debit</div>
+                  </div>
+                  <div style="padding:10px; background:#F8FAFC; border-radius:10px;">
+                    <div style="font-size:0.6rem; color:#94A3B8; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">Due Date</div>
+                    <div style="font-size:0.82rem; font-weight:700; color:#0A1628; margin-top:2px;">28th of month</div>
+                  </div>
+                  <div style="padding:10px; background:#F8FAFC; border-radius:10px;">
+                    <div style="font-size:0.6rem; color:#94A3B8; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;">Progress</div>
+                    <div style="font-size:0.82rem; font-weight:700; color:#0A1628; margin-top:2px;">1/72 payments</div>
+                  </div>
+                </div>
+                <div style="margin-top:10px; padding:8px 12px; background:#E6F9EE; border-radius:10px; font-size:0.7rem; color:#065F46; font-weight:600;">
+                  <i class="fas fa-arrow-down" style="font-size:8px; margin-right:4px;"></i> FTP reduced to 0.25%
+                </div>
+              </div>
+
+              <!-- NFTL Status -->
+              <div style="margin-top:10px; background:white; border-radius:16px; padding:14px; border:1px solid #F1F5F9;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <div style="width:28px; height:28px; border-radius:8px; background:#E6F9EE; display:flex; align-items:center; justify-content:center;">
+                    <i class="fas fa-shield-halved" style="font-size:11px; color:#00A651;"></i>
+                  </div>
+                  <div>
+                    <div style="font-size:0.78rem; font-weight:700; color:#065F46;">No lien filed</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Under $25K + DDIA qualifies</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Compliance Card -->
+              <div style="margin-top:10px; background:white; border-radius:16px; padding:14px; border:1px solid #F1F5F9;">
+                <div style="font-size:0.75rem; font-weight:700; color:#0A1628; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                  <i class="fas fa-clipboard-check" style="font-size:11px; color:#2563EB;"></i> Compliance Requirements
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-check-circle" style="font-size:10px; color:#00A651;"></i>
+                    <span style="font-size:0.72rem; color:#64748B;">File all future returns on time</span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-check-circle" style="font-size:10px; color:#00A651;"></i>
+                    <span style="font-size:0.72rem; color:#64748B;">Make all scheduled payments</span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-check-circle" style="font-size:10px; color:#00A651;"></i>
+                    <span style="font-size:0.72rem; color:#64748B;">No new tax debt during term</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CNC Timeline (hidden) -->
+            <div id="timeline-cnc" style="display:none;">
+              <div style="font-size:0.7rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Currently Not Collectible Lifecycle</div>
+              <div style="background:white; border-radius:18px; padding:20px 16px; border:1px solid #F1F5F9; box-shadow: none;">
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">CNC Request Made</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 15</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">IRS Reviewed Financials</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 22</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">TC 530 Posted (CC 03: Hardship)</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 25</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">Letter 4223 Mailed</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 28</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#F1F5F9; border:2px solid #D5D5E0; display:flex; align-items:center; justify-content:center;">
+                      <i class="fas fa-hourglass-half" style="font-size:9px; color:#CBD5E1;"></i>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size:0.8rem; font-weight:600; color:#94A3B8;">Next Annual Review</div>
+                    <div style="font-size:0.68rem; color:#CBD5E1; margin-top:1px;">Mar 2027</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CSED Countdown Bar -->
+              <div style="margin-top:14px; background:white; border-radius:16px; padding:16px; border:1px solid #F1F5F9; box-shadow: none;">
+                <div style="font-size:0.75rem; font-weight:700; color:#0A1628; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+                  <i class="fas fa-hourglass-end" style="font-size:11px; color:#7C3AED;"></i> CSED Countdown
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span style="font-size:0.72rem; font-weight:600; color:#64748B;">2 years 6 months remaining</span>
+                  <span style="font-size:0.68rem; color:#94A3B8;">Sep 2028</span>
+                </div>
+                <div class="countdown-bar" style="height:8px; background:#F1F5F9; border-radius:9999px; overflow:hidden;">
+                  <div class="progress-animate" style="width:75%; height:100%; background:#7C3AED; border-radius:9999px;"></div>
+                </div>
+                <div style="font-size:0.65rem; color:#94A3B8; margin-top:6px;">75% of CSED elapsed &mdash; debt expires if uncollected</div>
+              </div>
+
+              <!-- Active Effects -->
+              <div style="margin-top:10px; background:white; border-radius:16px; padding:14px; border:1px solid #F1F5F9;">
+                <div style="font-size:0.75rem; font-weight:700; color:#0A1628; margin-bottom:10px; display:flex; align-items:center; gap:6px;">
+                  <i class="fas fa-bolt" style="font-size:11px; color:#F59E0B;"></i> Active Effects
+                </div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-check-circle" style="font-size:10px; color:#00A651;"></i>
+                    <span style="font-size:0.72rem; color:#065F46; font-weight:600;">Collection stopped</span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-exclamation-circle" style="font-size:10px; color:#F59E0B;"></i>
+                    <span style="font-size:0.72rem; color:#64748B;">Interest continues accruing</span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-exclamation-circle" style="font-size:10px; color:#F59E0B;"></i>
+                    <span style="font-size:0.72rem; color:#64748B;">Refunds will be offset</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Penalty Timeline (hidden) -->
+            <div id="timeline-penalty" style="display:none;">
+              <div style="font-size:0.7rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Penalty Abatement Lifecycle</div>
+              <div style="background:white; border-radius:18px; padding:20px 16px; border:1px solid #F1F5F9; box-shadow: none;">
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">FTA Requested</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 15</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">TC 271 Posted &mdash; Penalties Removed</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 16</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                    <div style="width:2px; flex:1; background:#00A651; margin:3px 0; min-height:16px;"></div>
+                  </div>
+                  <div style="padding-bottom:14px;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0A1628;">Balance Reduced: $47,250 &rarr; $41,950</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 16</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px;">
+                  <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+                    <div style="width:26px; height:26px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center;"><i class="fas fa-check" style="font-size:10px; color:white;"></i></div>
+                  </div>
+                  <div>
+                    <div style="font-size:0.8rem; font-weight:700; color:#00A651;">Savings: $5,300 (100% of penalties)</div>
+                    <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Complete</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Savings Highlight -->
+              <div style="margin-top:14px; background:#ECFDF5; border-radius:16px; padding:16px; border:1px solid rgba(0,166,81,0.15);">
+                <div style="text-align:center;">
+                  <div style="font-size:0.65rem; font-weight:600; color:#065F46; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:4px;">Total Penalty Savings</div>
+                  <div style="font-size:1.5rem; font-weight:900; color:#00A651;">$5,300</div>
+                  <div style="font-size:0.7rem; color:#065F46; margin-top:4px;">All penalties successfully removed via FTA</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Demo Buttons -->
+            <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+              <button class="demo-btn active-demo" onclick="switchTimeline('oic')">Show OIC Timeline</button>
+              <button class="demo-btn" onclick="switchTimeline('ia')">Show IA Timeline</button>
+              <button class="demo-btn" onclick="switchTimeline('cnc')">Show CNC Timeline</button>
+              <button class="demo-btn" onclick="switchTimeline('penalty')">Show Penalty Timeline</button>
+            </div>
+          </div>
+
+          <!-- ================== TAB 2: DOCUMENTS ================== -->
+          <div id="tab-documents" class="tab-content">
+            <div style="font-size:0.7rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Case Documents</div>
+            <div style="background:white; border-radius:16px; border:1px solid #F1F5F9; overflow:hidden; box-shadow: none;">
+
+              <!-- Form 656 -->
+              <div class="doc-row" style="display:flex; align-items:center; gap:12px; padding:13px 14px; border-bottom:1px solid #F1F5F9;">
+                <div style="width:36px; height:36px; border-radius:10px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i class="fas fa-file-lines" style="font-size:14px; color:#0A1628;"></i>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.8rem; font-weight:600; color:#0A1628;">Form 656</div>
+                  <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">3 pages &middot; Mar 12</div>
+                </div>
+                <span style="display:inline-flex; align-items:center; gap:4px; padding:3px 10px; background:#E6F9EE; border-radius:9999px; font-size:0.62rem; font-weight:600; color:#00A651; flex-shrink:0;">
+                  <i class="fas fa-check" style="font-size:7px;"></i> Submitted
+                </span>
+              </div>
+
+              <!-- Form 433-A(OIC) -->
+              <div class="doc-row" style="display:flex; align-items:center; gap:12px; padding:13px 14px; border-bottom:1px solid #F1F5F9;">
+                <div style="width:36px; height:36px; border-radius:10px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i class="fas fa-file-lines" style="font-size:14px; color:#0A1628;"></i>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.8rem; font-weight:600; color:#0A1628;">Form 433-A(OIC)</div>
+                  <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">8 pages &middot; Mar 12</div>
+                </div>
+                <span style="display:inline-flex; align-items:center; gap:4px; padding:3px 10px; background:#E6F9EE; border-radius:9999px; font-size:0.62rem; font-weight:600; color:#00A651; flex-shrink:0;">
+                  <i class="fas fa-check" style="font-size:7px;"></i> Submitted
+                </span>
+              </div>
+
+              <!-- Bank Statements -->
+              <div class="doc-row" style="display:flex; align-items:center; gap:12px; padding:13px 14px; border-bottom:1px solid #F1F5F9;">
+                <div style="width:36px; height:36px; border-radius:10px; background:#F0FDFA; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i class="fas fa-building-columns" style="font-size:14px; color:#0D9488;"></i>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.8rem; font-weight:600; color:#0A1628;">Bank Statements</div>
+                  <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">12 pages &middot; Mar 10</div>
+                </div>
+                <span style="display:inline-flex; align-items:center; gap:4px; padding:3px 10px; background:#E6F9EE; border-radius:9999px; font-size:0.62rem; font-weight:600; color:#00A651; flex-shrink:0;">
+                  <i class="fas fa-check" style="font-size:7px;"></i> Uploaded
+                </span>
+              </div>
+
+              <!-- Pay Stubs -->
+              <div class="doc-row" style="display:flex; align-items:center; gap:12px; padding:13px 14px; border-bottom:1px solid #F1F5F9;">
+                <div style="width:36px; height:36px; border-radius:10px; background:#F5F0FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i class="fas fa-money-check-dollar" style="font-size:14px; color:#7C3AED;"></i>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.8rem; font-weight:600; color:#0A1628;">Pay Stubs</div>
+                  <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">6 pages &middot; Mar 10</div>
+                </div>
+                <span style="display:inline-flex; align-items:center; gap:4px; padding:3px 10px; background:#E6F9EE; border-radius:9999px; font-size:0.62rem; font-weight:600; color:#00A651; flex-shrink:0;">
+                  <i class="fas fa-check" style="font-size:7px;"></i> Uploaded
+                </span>
+              </div>
+
+              <!-- IRS Transcript -->
+              <div class="doc-row" style="display:flex; align-items:center; gap:12px; padding:13px 14px; border-bottom:1px solid #F1F5F9;">
+                <div style="width:36px; height:36px; border-radius:10px; background:#FFF0F1; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i class="fas fa-landmark" style="font-size:14px; color:#E63946;"></i>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.8rem; font-weight:600; color:#0A1628;">IRS Transcript</div>
+                  <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">4 pages &middot; Mar 8</div>
+                </div>
+                <span style="display:inline-flex; align-items:center; gap:4px; padding:3px 10px; background:#E6F9EE; border-radius:9999px; font-size:0.62rem; font-weight:600; color:#00A651; flex-shrink:0;">
+                  <i class="fas fa-check" style="font-size:7px;"></i> Retrieved
+                </span>
+              </div>
+
+              <!-- Photo ID -->
+              <div class="doc-row" style="display:flex; align-items:center; gap:12px; padding:13px 14px;">
+                <div style="width:36px; height:36px; border-radius:10px; background:#FFFBEB; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i class="fas fa-id-card" style="font-size:14px; color:#D97706;"></i>
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.8rem; font-weight:600; color:#0A1628;">Photo ID</div>
+                  <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Mar 5</div>
+                </div>
+                <span style="display:inline-flex; align-items:center; gap:4px; padding:3px 10px; background:#E6F9EE; border-radius:9999px; font-size:0.62rem; font-weight:600; color:#00A651; flex-shrink:0;">
+                  <i class="fas fa-check" style="font-size:7px;"></i> Verified
+                </span>
+              </div>
+            </div>
+
+            <!-- Upload Button -->
+            <div style="margin-top:16px;">
+              <button class="action-btn" style="width:100%; padding:13px; background:white; border:1.5px dashed #D5D5E0; border-radius:14px; text-align:center; color:#64748B; font-size:0.8rem; font-weight:700; font-family:inherit; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.3s ease;">
+                <i class="fas fa-cloud-arrow-up" style="font-size:16px; color:#0A1628;"></i> Upload Document
+              </button>
+            </div>
+          </div>
+
+          <!-- ================== TAB 3: NOTES ================== -->
+          <div id="tab-notes" class="tab-content">
+            <div style="font-size:0.7rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Case Notes</div>
+
+            <!-- Expert Note -->
+            <div class="note-card" style="background:white; border-radius:16px; padding:14px; border:1px solid #F1F5F9; box-shadow: none; margin-bottom:10px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <div style="width:30px; height:30px; border-radius:50%; background:#0A1628; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <span style="font-size:0.58rem; font-weight:700; color:white;">MC</span>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:0.76rem; font-weight:700; color:#0A1628;">Michael Chen, EA</div>
+                  <div style="font-size:0.64rem; color:#CBD5E1;">Tax Expert &middot; Mar 13, 2026</div>
+                </div>
+                <span style="padding:2px 8px; background:#EFF4FF; border-radius:9999px; font-size:0.58rem; font-weight:600; color:#0A1628;">Expert</span>
+              </div>
+              <div style="font-size:0.76rem; color:#64748B; line-height:1.6; padding-left:38px;">
+                Initial review complete. Strong case for OIC. Medical expenses documentation strengthens the offer.
+              </div>
+            </div>
+
+            <!-- System Note -->
+            <div class="note-card" style="background:white; border-radius:16px; padding:14px; border:1px solid #F1F5F9; box-shadow: none; margin-bottom:10px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <div style="width:30px; height:30px; border-radius:50%; background:#F8FAFC; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i class="fas fa-robot" style="font-size:12px; color:#94A3B8;"></i>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:0.76rem; font-weight:700; color:#0A1628;">System</div>
+                  <div style="font-size:0.64rem; color:#CBD5E1;">Mar 12, 2026</div>
+                </div>
+                <span style="padding:2px 8px; background:#F8FAFC; border-radius:9999px; font-size:0.58rem; font-weight:600; color:#94A3B8;">System</span>
+              </div>
+              <div style="font-size:0.76rem; color:#64748B; line-height:1.6; padding-left:38px;">
+                OIC package submitted to IRS via certified mail. Tracking #: 9400111899223...
+              </div>
+            </div>
+
+            <!-- User Note -->
+            <div class="note-card" style="background:white; border-radius:16px; padding:14px; border:1px solid #F1F5F9; box-shadow: none; margin-bottom:16px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <div style="width:30px; height:30px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <span style="font-size:0.58rem; font-weight:700; color:white;">YK</span>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:0.76rem; font-weight:700; color:#0A1628;">You</div>
+                  <div style="font-size:0.64rem; color:#CBD5E1;">Mar 10, 2026</div>
+                </div>
+                <span style="padding:2px 8px; background:#E6F9EE; border-radius:9999px; font-size:0.58rem; font-weight:600; color:#065F46;">You</span>
+              </div>
+              <div style="font-size:0.76rem; color:#64748B; line-height:1.6; padding-left:38px;">
+                Uploaded bank statements for Jan-Mar 2026
+              </div>
+            </div>
+
+            <!-- Add Note -->
+            <div style="background:white; border-radius:16px; padding:14px; border:1px solid #F1F5F9; box-shadow: none;">
+              <textarea placeholder="Add a note..." style="width:100%; padding:12px; background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:12px; font-family:inherit; font-size:0.78rem; color:#0A1628; resize:none; height:72px; outline:none; transition:all 0.2s ease;" onfocus="this.style.borderColor='#0A1628'; this.style.background='white'; this.style.boxShadow='0 0 0 3px rgba(0,61,165,0.08)';" onblur="this.style.borderColor='#E2E8F0'; this.style.background='#F8FAFC'; this.style.boxShadow='none';"></textarea>
+              <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+                <button class="action-btn" style="padding:8px 20px; background:#0A1628; color:white; border:none; border-radius:10px; font-size:0.75rem; font-weight:700; font-family:inherit; cursor:pointer; box-shadow: none;">
+                  <i class="fas fa-paper-plane" style="font-size:10px; margin-right:4px;"></i> Add Note
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================== TAB 4: ALERTS ================== -->
+          <div id="tab-alerts" class="tab-content">
+            <div style="font-size:0.7rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Active Alerts</div>
+
+            <!-- Alert 1: 24-Month Deadline -->
+            <div class="subtle-glow" style="background:white; border-radius:16px; padding:14px; border:1px solid rgba(37,99,235,0.15); box-shadow: none; margin-bottom:10px;">
+              <div style="display:flex; align-items:flex-start; gap:10px;">
+                <div style="width:32px; height:32px; border-radius:10px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i class="fas fa-clock" style="font-size:14px; color:#2563EB;"></i>
+                </div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                    <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">24-Month Deadline</span>
+                    <span style="padding:2px 8px; background:#EFF4FF; border-radius:9999px; font-size:0.58rem; font-weight:600; color:#2563EB;">Info</span>
+                  </div>
+                  <div style="font-size:0.72rem; color:#64748B; line-height:1.5; margin-bottom:10px;">
+                    OIC deemed accepted if no decision by Apr 5, 2028 (IRC &sect; 7122(f))
+                  </div>
+                  <button class="action-btn" style="padding:7px 16px; background:#0A1628; color:white; border:none; border-radius:9px; font-size:0.7rem; font-weight:700; font-family:inherit; cursor:pointer;">
+                    <i class="fas fa-chart-line" style="font-size:9px; margin-right:4px;"></i> Track
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alert 2: Periodic Payment Due -->
+            <div style="background:white; border-radius:16px; padding:14px; border:1px solid rgba(245,166,35,0.2); box-shadow: none; margin-bottom:10px;">
+              <div style="display:flex; align-items:flex-start; gap:10px;">
+                <div style="width:32px; height:32px; border-radius:10px; background:#FFFBEB; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i class="fas fa-credit-card" style="font-size:14px; color:#D97706;"></i>
+                </div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                    <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">Periodic Payment Due</span>
+                    <span style="padding:2px 8px; background:#FFFBEB; border-radius:9999px; font-size:0.58rem; font-weight:600; color:#D97706;">Warning</span>
+                  </div>
+                  <div style="font-size:0.72rem; color:#64748B; line-height:1.5; margin-bottom:10px;">
+                    Next payment of $354 due Apr 15
+                  </div>
+                  <button class="action-btn" style="padding:7px 16px; background:#00A651; color:white; border:none; border-radius:9px; font-size:0.7rem; font-weight:700; font-family:inherit; cursor:pointer;">
+                    <i class="fas fa-credit-card" style="font-size:9px; margin-right:4px;"></i> Make Payment
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resolved Section -->
+            <div style="font-size:0.7rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin:18px 0 12px;">Resolved</div>
+
+            <div style="background:white; border-radius:16px; padding:14px; border:1px solid #F1F5F9; opacity:0.7;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div style="width:32px; height:32px; border-radius:10px; background:#E6F9EE; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i class="fas fa-check-circle" style="font-size:14px; color:#00A651;"></i>
+                </div>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">Processability Review</span>
+                    <span style="padding:2px 8px; background:#E6F9EE; border-radius:9999px; font-size:0.58rem; font-weight:600; color:#00A651;">Passed</span>
+                  </div>
+                  <div style="font-size:0.68rem; color:#94A3B8; margin-top:2px;">Mar 28</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end tab content area -->
+
+      </div><!-- end screen-content -->
+    </div><!-- end screen -->
+
+    <!-- ============== BOTTOM ACTIONS (floating) ============== -->
+    <div style="position:absolute; bottom:66px; left:0; right:0; z-index:18; padding:12px 20px; background:white; pointer-events:none;">
+      <div style="display:flex; gap:10px; pointer-events:auto;">
+        <div class="action-btn" style="flex:1; padding:13px; background:#0A1628; border-radius:14px; text-align:center; color:white; font-size:0.8rem; font-weight:700; box-shadow: none;">
+          <i class="fas fa-comment" style="margin-right:6px;"></i> Message Expert
+        </div>
+        <div class="action-btn" style="flex:1; padding:13px; background:white; border:1.5px solid #E2E8F0; border-radius:14px; text-align:center; color:#0A1628; font-size:0.8rem; font-weight:700; box-shadow: none;">
+          <i class="fas fa-credit-card" style="margin-right:6px; color:#00A651;"></i> Make Payment
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== BOTTOM NAVIGATION ============== -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item active">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+
+  </div><!-- end phone-frame -->
+
+  <!-- ============== DEMO CONTROLS (outside phone frame) ============== -->
+  <div style="position:fixed; bottom:16px; left:50%; transform:translateX(-50%); display:flex; flex-wrap:wrap; gap:6px; justify-content:center; max-width:500px; z-index:100;">
+    <div style="width:100%; text-align:center; font-size:0.58rem; font-weight:600; color:#64748B; margin-bottom:2px; letter-spacing:0.06em; text-transform:uppercase;">Demo Controls</div>
+    <button class="demo-btn" onclick="switchCase('ia')">Switch to: IA Case</button>
+    <button class="demo-btn" onclick="switchCase('cnc')">Switch to: CNC Case</button>
+    <button class="demo-btn" onclick="switchCase('penalty')">Switch to: Penalty Case</button>
+    <button class="demo-btn" onclick="showAlert('oic-status')">Show Default Alert</button>
+    <button class="demo-btn" onclick="showAlert('oic-rejection')">Show Rejection Alert</button>
+    <button class="demo-btn" onclick="showUndecided()">Show Undecided</button>
+  </div>
+
+  <script>
+    // ============== TAB SWITCHING ==============
+    function switchTab(tabName) {
+      // Update tab buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('active');
+        }
+      });
+
+      // Update tab content
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      const target = document.getElementById('tab-' + tabName);
+      if (target) {
+        target.classList.add('active');
+      }
+    }
+
+    // ============== TIMELINE SWITCHING ==============
+    function switchTimeline(type) {
+      // Hide all timelines
+      document.getElementById('timeline-oic').style.display = 'none';
+      document.getElementById('timeline-ia').style.display = 'none';
+      document.getElementById('timeline-cnc').style.display = 'none';
+      document.getElementById('timeline-penalty').style.display = 'none';
+
+      // Show selected
+      document.getElementById('timeline-' + type).style.display = 'block';
+
+      // Update demo buttons
+      const parent = document.getElementById('tab-timeline');
+      parent.querySelectorAll('.demo-btn').forEach(btn => {
+        btn.classList.remove('active-demo');
+      });
+      event.target.classList.add('active-demo');
+
+      // Re-trigger animations
+      const container = document.getElementById('timeline-' + type);
+      container.querySelectorAll('.timeline-step').forEach((step, i) => {
+        step.style.animation = 'none';
+        step.offsetHeight; // force reflow
+        step.style.animation = `timelineStepIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) ${i * 0.08}s forwards`;
+      });
+    }
+
+    // ============== ALERT BANNER SWITCHING ==============
+    function showAlert(alertId) {
+      // Hide all alerts
+      document.querySelectorAll('.alert-banner').forEach(banner => {
+        banner.classList.add('hidden');
+      });
+
+      // Show selected
+      const target = document.getElementById('alert-' + alertId);
+      if (target) {
+        target.classList.remove('hidden');
+        // Animate in
+        target.style.animation = 'none';
+        target.offsetHeight;
+        target.style.animation = 'staggerFadeUp 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards';
+      }
+    }
+
+    // ============== FULL CASE SWITCHING ==============
+    function switchCase(type) {
+      // Switch timeline
+      switchTimeline(type === 'ia' ? 'ia' : type === 'cnc' ? 'cnc' : 'penalty');
+
+      // Switch alert
+      if (type === 'ia') {
+        showAlert('ia-default');
+      } else if (type === 'cnc') {
+        showAlert('cnc-removal');
+      } else if (type === 'penalty') {
+        showAlert('penalty-denial');
+      }
+
+      // Switch to timeline tab
+      switchTab('timeline');
+    }
+
+    // ============== SHOW UNDECIDED STATE ==============
+    function showUndecided() {
+      const undecided = document.getElementById('undecidedState');
+      const tabBar = document.querySelector('[class*="stagger-item d4"]');
+      const tabContent = tabBar ? tabBar.nextElementSibling : null;
+
+      if (undecided.style.display === 'none') {
+        undecided.style.display = 'block';
+        undecided.style.animation = 'staggerFadeUp 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards';
+        // Hide tab bar and tab content
+        if (tabBar) tabBar.style.display = 'none';
+        if (tabContent) tabContent.style.display = 'none';
+        // Update status badge
+        const statusBadge = document.querySelector('.stagger-item.d1');
+        if (statusBadge) {
+          statusBadge.innerHTML = '<div style="width:8px; height:8px; border-radius:50%; background:#F59E0B;"></div><span style="font-size:0.82rem; font-weight:700; color:#92400E;">Pending</span><span style="font-size:0.82rem; color:#64748B; font-weight:500;"> &mdash; Resolution Not Chosen</span>';
+          statusBadge.style.background = '#FFFBEB';
+          statusBadge.style.border = '1px solid rgba(245,166,35,0.25)';
+        }
+        // Hide all alerts
+        document.querySelectorAll('.alert-banner').forEach(b => b.classList.add('hidden'));
+      } else {
+        undecided.style.display = 'none';
+        if (tabBar) tabBar.style.display = '';
+        if (tabContent) tabContent.style.display = '';
+        // Restore status badge
+        const statusBadge = document.querySelector('.stagger-item.d1');
+        if (statusBadge) {
+          statusBadge.innerHTML = '<div style="width:8px; height:8px; border-radius:50%; background:#00A651;"></div><span style="font-size:0.82rem; font-weight:700; color:#065F46;">Active</span><span style="font-size:0.82rem; color:#64748B; font-weight:500;"> &mdash; Offer in Compromise</span>';
+          statusBadge.style.background = '#ECFDF5';
+          statusBadge.style.border = '1px solid rgba(0,166,81,0.12)';
+        }
+        showAlert('oic-status');
+      }
+    }
+
+    // ============== INITIAL ANIMATION STAGGER FOR TIMELINE STEPS ==============
+    document.addEventListener('DOMContentLoaded', () => {
+      // Animate OIC timeline steps on load
+      document.querySelectorAll('#timeline-oic .timeline-step').forEach((step, i) => {
+        step.style.animationDelay = (0.3 + i * 0.08) + 's';
+      });
+    });
+  </script>
+</body>
+</html>

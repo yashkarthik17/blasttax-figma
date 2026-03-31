@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlastTax — Interactive Prototype</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-hover: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0A1628;
+      --text-muted: #64748B;
+      --text-dim: #94A3B8;
+      --blue: #0A1628;
+      --blue-vivid: #2563EB;
+      --blue-glow: rgba(37, 99, 235, 0.08);
+      --red: #E63946;
+      --green: #00A651;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'DM Sans', 'Geist', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Top Bar ──────────────────────────────────────────── */
+    .topbar {
+      height: 56px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 100;
+    }
+
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: white;
+    }
+
+    .logo-text {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text span:first-child { color: var(--red); }
+    .logo-text span:last-child  { color: var(--blue); }
+
+    .logo-sub {
+      font-size: 10px;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .topbar-sep {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .screen-label {
+      flex: 1;
+      font-size: 13px;
+      color: var(--text-muted);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .screen-label strong {
+      color: var(--text);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tb-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: var(--surface-hover);
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    .tb-btn:hover { background: #E2E8F0; color: var(--text); }
+    .tb-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .flow-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .flow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue-vivid);
+    }
+
+    .counter {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Workspace ────────────────────────────────────────── */
+    .workspace {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar ──────────────────────────────────────────── */
+    .sidebar {
+      width: 264px;
+      background: #FFFFFF;
+      border-right: 1px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-search {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-search input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .sidebar-search input:focus {
+      border-color: var(--blue-vivid);
+    }
+
+    .sidebar-search {
+      position: relative;
+    }
+
+    .sidebar-search i {
+      position: absolute;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 12px;
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+    }
+
+    .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background: #E2E8F0; border-radius: 4px; }
+
+    .sidebar-section {
+      padding: 10px 16px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      margin: 1px 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748B;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.12s;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .sidebar-item:hover {
+      background: #F1F5F9;
+      color: var(--text);
+    }
+
+    .sidebar-item.active {
+      background: rgba(37, 99, 235, 0.06);
+      color: #2563EB;
+      border-color: rgba(37, 99, 235, 0.15);
+      font-weight: 600;
+    }
+
+    .sidebar-item .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .sidebar-item .num {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-dim);
+      min-width: 20px;
+    }
+
+    /* ── Preview Area ─────────────────────────────────────── */
+    .preview-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F1F5F9;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Floating shapes in preview background */
+    .preview-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0;
+      animation: previewFloat 20s ease-in-out infinite;
+    }
+
+    .preview-shape-1 {
+      width: 300px;
+      height: 300px;
+      background: rgba(10, 22, 40, 0.06);
+      top: -100px;
+      right: -50px;
+    }
+
+    .preview-shape-2 {
+      width: 250px;
+      height: 250px;
+      background: rgba(10, 22, 40, 0.04);
+      bottom: -80px;
+      left: -40px;
+      animation-delay: -7s;
+    }
+
+    @keyframes previewFloat {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(20px, -20px); }
+      66% { transform: translate(-15px, 15px); }
+    }
+
+    /* ── Phone Frame ──────────────────────────────────────── */
+    .phone-shell {
+      width: 393px;
+      height: 852px;
+      border-radius: 48px;
+      background: linear-gradient(160deg, #1E293B 0%, #0A1628 100%);
+      padding: 8px;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.15),
+        0 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 0 1px rgba(255, 255, 255, 0.06);
+      position: relative;
+      transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .phone-shell:hover {
+      transform: scale(1.01);
+    }
+
+    .phone-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 40px;
+      overflow: hidden;
+      background: #FAFAFF;
+      position: relative;
+    }
+
+    /* Notch */
+    .phone-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 126px;
+      height: 28px;
+      background: #0A1628;
+      border-radius: 0 0 18px 18px;
+      z-index: 50;
+    }
+
+    .phone-notch::after {
+      content: '';
+      position: absolute;
+      top: 9px;
+      right: 24px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #1E293B;
+    }
+
+    .phone-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 40px;
+    }
+
+    /* ── Welcome State ────────────────────────────────────── */
+    .welcome-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(135deg, #F8FAFC 0%, #E0E7FF 50%, #FFF1F2 100%);
+      animation: welcomeFade 1s ease forwards;
+    }
+
+    .welcome-logo {
+      font-size: 36px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .welcome-logo span:first-child { color: #E63946; }
+    .welcome-logo span:last-child { color: #0A1628; }
+
+    .welcome-subtitle {
+      font-size: 13px;
+      color: #8585A0;
+      margin-bottom: 32px;
+    }
+
+    .welcome-prompt {
+      font-size: 14px;
+      color: #5C5C7A;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .welcome-prompt i {
+      color: #0A1628;
+      animation: pointLeft 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pointLeft {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-6px); }
+    }
+
+    @keyframes welcomeFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ── Footer ───────────────────────────────────────────── */
+    .footer-bar {
+      height: 36px;
+      background: #FFFFFF;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 10px;
+      color: #94A3B8;
+      flex-shrink: 0;
+    }
+
+    .footer-bar a {
+      color: #64748B;
+      text-decoration: none;
+    }
+
+    .footer-bar a:hover { color: #0A1628; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .phone-shell {
+        transform: scale(0.85);
+        transform-origin: center center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ TOP BAR ═══════════════════════════════════════════════════════════ -->
+<header class="topbar">
+  <a class="logo-mark" href="#">
+    <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+    <div>
+      <div class="logo-text"><span>Blast</span><span>Tax</span></div>
+      <div class="logo-sub">Interactive Prototype</div>
+    </div>
+  </a>
+
+  <div class="topbar-sep"></div>
+
+  <div class="screen-label" id="screenLabel">
+    <strong>Welcome</strong> — Select a screen to preview
+  </div>
+
+  <div class="topbar-controls">
+    <div class="flow-badge">
+      <span class="flow-dot"></span>
+      <span id="flowLabel">All Screens</span>
+    </div>
+    <span class="counter" id="screenCounter">0 / 0</span>
+    <button class="tb-btn" id="btnPrev" disabled title="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="tb-btn" id="btnNext" disabled title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+</header>
+
+<!-- ═══ WORKSPACE ═════════════════════════════════════════════════════════ -->
+<div class="workspace">
+
+  <!-- ─── Sidebar ───────────────────────────────────────────────────────── -->
+  <nav class="sidebar">
+    <div class="sidebar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" placeholder="Search screens..." id="searchInput">
+    </div>
+    <div class="sidebar-scroll" id="sidebarList">
+
+      <div class="sidebar-section">APP LAUNCH</div>
+      <a class="sidebar-item" data-src="screens/00-loading-skeleton.html" data-flow="app-launch">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">00</span> Loading Skeleton
+      </a>
+      <a class="sidebar-item" data-src="screens/01-splash.html" data-flow="app-launch">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">01</span> Splash Screen
+      </a>
+      <a class="sidebar-item" data-src="screens/02-login.html" data-flow="app-launch">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">02</span> Login
+      </a>
+      <a class="sidebar-item" data-src="screens/02b-register.html" data-flow="app-launch">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">02b</span> Registration
+      </a>
+      <a class="sidebar-item" data-src="screens/02c-email-verify.html" data-flow="app-launch">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">02c</span> Email Verification
+      </a>
+      <a class="sidebar-item" data-src="screens/02d-password-reset.html" data-flow="app-launch">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">02d</span> Password Reset
+      </a>
+
+      <div class="sidebar-section">ONBOARDING</div>
+      <a class="sidebar-item" data-src="screens/03-onboarding-welcome.html" data-flow="onboarding">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">03</span> Welcome Carousel
+      </a>
+      <a class="sidebar-item" data-src="screens/05-onboarding-name.html" data-flow="onboarding">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">05</span> Your Name
+      </a>
+      <a class="sidebar-item" data-src="screens/06-onboarding-dob.html" data-flow="onboarding">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">06</span> Date of Birth
+      </a>
+      <a class="sidebar-item" data-src="screens/07-onboarding-email.html" data-flow="onboarding">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">07</span> Email
+      </a>
+      <a class="sidebar-item" data-src="screens/08-onboarding-filing.html" data-flow="onboarding">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">08</span> Filing Status
+      </a>
+      <a class="sidebar-item" data-src="screens/08b-onboarding-spouse.html" data-flow="onboarding">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">08b</span> Spouse Info
+      </a>
+      <a class="sidebar-item" data-src="screens/08c-onboarding-dependents.html" data-flow="onboarding">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">08c</span> Dependents
+      </a>
+      <a class="sidebar-item" data-src="screens/08d-onboarding-income.html" data-flow="onboarding">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">08d</span> Income
+      </a>
+      <a class="sidebar-item" data-src="screens/08e-onboarding-business.html" data-flow="onboarding">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">08e</span> Business Income
+      </a>
+      <a class="sidebar-item" data-src="screens/09-onboarding-address.html" data-flow="onboarding">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">09</span> Address
+      </a>
+      <a class="sidebar-item" data-src="screens/04-onboarding-situation.html" data-flow="onboarding">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">04</span> Your Situation
+      </a>
+
+      <div class="sidebar-section">DASHBOARD & CORE</div>
+      <a class="sidebar-item" data-src="screens/10-dashboard.html" data-flow="core">
+        <span class="dot" style="background:#00A651"></span>
+        <span class="num">10</span> Dashboard
+      </a>
+      <a class="sidebar-item" data-src="screens/11-resolution-center.html" data-flow="core">
+        <span class="dot" style="background:#00A651"></span>
+        <span class="num">11</span> Resolution Center
+      </a>
+      <a class="sidebar-item" data-src="screens/12-ai-chat.html" data-flow="core">
+        <span class="dot" style="background:#00A651"></span>
+        <span class="num">12</span> AI Chat
+      </a>
+      <a class="sidebar-item" data-src="screens/13-learn.html" data-flow="core">
+        <span class="dot" style="background:#00A651"></span>
+        <span class="num">13</span> Learn Hub
+      </a>
+      <a class="sidebar-item" data-src="screens/13b-learn-article.html" data-flow="core">
+        <span class="dot" style="background:#00A651"></span>
+        <span class="num">13b</span> Article Detail
+      </a>
+
+      <div class="sidebar-section">ACCOUNT & BILLING</div>
+      <a class="sidebar-item" data-src="screens/15-account.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">15</span> My Account
+      </a>
+      <a class="sidebar-item" data-src="screens/15b-account-edit.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">15b</span> Edit Profile
+      </a>
+      <a class="sidebar-item" data-src="screens/53-settings.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">53</span> Settings
+      </a>
+      <a class="sidebar-item" data-src="screens/14-billing.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14</span> Billing Hub
+      </a>
+      <a class="sidebar-item" data-src="screens/14b-billing-plans.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14b</span> Plans
+      </a>
+      <a class="sidebar-item" data-src="screens/14h-upgrade-confirm.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14h</span> Upgrade Confirm
+      </a>
+      <a class="sidebar-item" data-src="screens/14g-checkout.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14g</span> Checkout
+      </a>
+      <a class="sidebar-item" data-src="screens/14i-payment-success.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14i</span> Payment Success
+      </a>
+      <a class="sidebar-item" data-src="screens/14o-trial-active.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14o</span> Trial Active
+      </a>
+      <a class="sidebar-item" data-src="screens/14j-payment-methods.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14j</span> Payment Methods
+      </a>
+      <a class="sidebar-item" data-src="screens/14k-add-payment.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14k</span> Add Payment
+      </a>
+      <a class="sidebar-item" data-src="screens/14c-billing-agreements.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14c</span> Agreements
+      </a>
+      <a class="sidebar-item" data-src="screens/14d-billing-invoices.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14d</span> Invoices
+      </a>
+      <a class="sidebar-item" data-src="screens/14e-contracts.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14e</span> Tax Pro Contracts
+      </a>
+      <a class="sidebar-item" data-src="screens/14l-cancel-subscription.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14l</span> Cancel Subscription
+      </a>
+      <a class="sidebar-item" data-src="screens/14m-cancel-confirmed.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14m</span> Cancel Confirmed
+      </a>
+      <a class="sidebar-item" data-src="screens/14n-payment-failed.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14n</span> Payment Failed
+      </a>
+      <a class="sidebar-item" data-src="screens/14f-payment-portal.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">14f</span> IRS Payments
+      </a>
+      <a class="sidebar-item" data-src="screens/16-faq.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">16</span> FAQ
+      </a>
+      <a class="sidebar-item" data-src="screens/17-paywall.html" data-flow="account">
+        <span class="dot" style="background:#94A3B8"></span>
+        <span class="num">17</span> Paywall
+      </a>
+
+      <div class="sidebar-section">TAX FILING</div>
+      <a class="sidebar-item" data-src="screens/18-tax-filing.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">18</span> Tax Filing Landing
+      </a>
+      <a class="sidebar-item" data-src="screens/19-tax-filing-personal.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">19</span> Personal Info
+      </a>
+      <a class="sidebar-item" data-src="screens/19b-tax-filing-taxpayer.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">19b</span> Taxpayer Details
+      </a>
+      <a class="sidebar-item" data-src="screens/19c-tax-filing-security.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">19c</span> Security Verification
+      </a>
+      <a class="sidebar-item" data-src="screens/19d-income-checklist.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">19d</span> Income Checklist
+      </a>
+      <a class="sidebar-item" data-src="screens/19e-w2-entry.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">19e</span> W-2 Entry
+      </a>
+      <a class="sidebar-item" data-src="screens/19e2-other-income.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">19e2</span> Other Income (1099s)
+      </a>
+      <a class="sidebar-item" data-src="screens/19e3-state-filing.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">19e3</span> State Filing
+      </a>
+      <a class="sidebar-item" data-src="screens/19f-tax-deductions.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">19f</span> Deductions
+      </a>
+      <a class="sidebar-item" data-src="screens/19g-tax-credits.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">19g</span> Tax Credits
+      </a>
+      <a class="sidebar-item" data-src="screens/19h-tax-review.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">19h</span> Review & File
+      </a>
+      <a class="sidebar-item" data-src="screens/19i-filing-success.html" data-flow="filing">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">19i</span> Filing Success
+      </a>
+
+      <div class="sidebar-section">RESOLUTION ANALYSIS</div>
+      <a class="sidebar-item" data-src="screens/23-analysis-type.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">23</span> Analysis Type
+      </a>
+      <a class="sidebar-item" data-src="screens/24-analysis-welcome.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">24</span> Welcome
+      </a>
+      <a class="sidebar-item" data-src="screens/25-screening.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">25</span> Initial Screening
+      </a>
+      <a class="sidebar-item" data-src="screens/25f-compliance-check.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">25f</span> Compliance Check
+      </a>
+      <a class="sidebar-item" data-src="screens/25g-business-screening.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">25g</span> Business Screening
+      </a>
+      <a class="sidebar-item" data-src="screens/25h-situation-screening.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">25h</span> Situation Screening
+      </a>
+      <a class="sidebar-item" data-src="screens/25b-screening-result.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">25b</span> Screening Results
+      </a>
+      <a class="sidebar-item" data-src="screens/25c-penalty-screening.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">25c</span> Penalty Screening
+      </a>
+      <a class="sidebar-item" data-src="screens/25d-household-info.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">25d</span> Household Info
+      </a>
+      <a class="sidebar-item" data-src="screens/25e-transcript-upload.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">25e</span> Transcript Upload
+      </a>
+      <a class="sidebar-item" data-src="screens/26-case-info.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">26</span> Debt Overview
+      </a>
+      <a class="sidebar-item" data-src="screens/26b-case-info-review.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">26b</span> Info Review
+      </a>
+      <a class="sidebar-item" data-src="screens/27-assets.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">27</span> Assets
+      </a>
+      <a class="sidebar-item" data-src="screens/28-income-expenses.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">28</span> Income & Expenses
+      </a>
+      <a class="sidebar-item" data-src="screens/30-csed-review.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">30</span> CSED Review
+      </a>
+      <a class="sidebar-item" data-src="screens/41-final-verification.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">41</span> Final Verification
+      </a>
+      <a class="sidebar-item" data-src="screens/42-analysis-processing.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">42</span> Processing
+      </a>
+      <a class="sidebar-item" data-src="screens/42b-analysis-error.html" data-flow="analysis">
+        <span class="dot" style="background:#2563EB"></span>
+        <span class="num">42b</span> Error State
+      </a>
+
+      <div class="sidebar-section">RESULTS & STRATEGY</div>
+      <a class="sidebar-item" data-src="screens/29-results.html" data-flow="results">
+        <span class="dot" style="background:#003DA5"></span>
+        <span class="num">29</span> Your Results
+      </a>
+      <a class="sidebar-item" data-src="screens/29b-resolution-detail-ia.html" data-flow="results">
+        <span class="dot" style="background:#003DA5"></span>
+        <span class="num">29b</span> IA Detail (7 Types)
+      </a>
+      <a class="sidebar-item" data-src="screens/29c-resolution-detail-oic.html" data-flow="results">
+        <span class="dot" style="background:#003DA5"></span>
+        <span class="num">29c</span> OIC Detail (3 Types)
+      </a>
+      <a class="sidebar-item" data-src="screens/29e-resolution-detail-cnc.html" data-flow="results">
+        <span class="dot" style="background:#003DA5"></span>
+        <span class="num">29e</span> CNC Detail
+      </a>
+      <a class="sidebar-item" data-src="screens/29f-resolution-detail-penalty.html" data-flow="results">
+        <span class="dot" style="background:#003DA5"></span>
+        <span class="num">29f</span> Penalty Detail
+      </a>
+      <a class="sidebar-item" data-src="screens/29d-resolution-compare.html" data-flow="results">
+        <span class="dot" style="background:#003DA5"></span>
+        <span class="num">29d</span> Compare Options
+      </a>
+      <a class="sidebar-item" data-src="screens/29g-strategic-plays.html" data-flow="results">
+        <span class="dot" style="background:#003DA5"></span>
+        <span class="num">29g</span> Strategic Plays
+      </a>
+      <a class="sidebar-item" data-src="screens/29h-compatibility-matrix.html" data-flow="results">
+        <span class="dot" style="background:#003DA5"></span>
+        <span class="num">29h</span> Compatibility Matrix
+      </a>
+
+      <div class="sidebar-section">FORM PREPARATION</div>
+      <a class="sidebar-item" data-src="screens/43-resolution-plan.html" data-flow="forms">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">43</span> Action Plan
+      </a>
+      <a class="sidebar-item" data-src="screens/44-form-656.html" data-flow="forms">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">44</span> Form 656 (OIC)
+      </a>
+      <a class="sidebar-item" data-src="screens/44b-form-656l.html" data-flow="forms">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">44b</span> Form 656-L (DATL)
+      </a>
+      <a class="sidebar-item" data-src="screens/45-form-9465.html" data-flow="forms">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">45</span> Form 9465 (IA)
+      </a>
+      <a class="sidebar-item" data-src="screens/45b-form-433b.html" data-flow="forms">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">45b</span> Form 433-B (Business)
+      </a>
+      <a class="sidebar-item" data-src="screens/46-form-843.html" data-flow="forms">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">46</span> Form 843 (Abatement)
+      </a>
+      <a class="sidebar-item" data-src="screens/36b-form-8857.html" data-flow="forms">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">36b</span> Form 8857 (Spouse)
+      </a>
+      <a class="sidebar-item" data-src="screens/36c-form-12153.html" data-flow="forms">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">36c</span> Form 12153 (CDP)
+      </a>
+      <a class="sidebar-item" data-src="screens/47-submission-confirm.html" data-flow="forms">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">47</span> Submission Confirmed
+      </a>
+      <a class="sidebar-item" data-src="screens/47b-counter-offer.html" data-flow="forms">
+        <span class="dot" style="background:#E63946"></span>
+        <span class="num">47b</span> IRS Counter-Offer
+      </a>
+
+      <div class="sidebar-section">CASE MANAGEMENT</div>
+      <a class="sidebar-item" data-src="screens/20-cases-list.html" data-flow="cases">
+        <span class="dot" style="background:#D97706"></span>
+        <span class="num">20</span> Cases List
+      </a>
+      <a class="sidebar-item" data-src="screens/21-case-detail.html" data-flow="cases">
+        <span class="dot" style="background:#D97706"></span>
+        <span class="num">21</span> Case Detail Hub
+      </a>
+      <a class="sidebar-item" data-src="screens/22-submission-tracker.html" data-flow="cases">
+        <span class="dot" style="background:#D97706"></span>
+        <span class="num">22</span> Submission Tracker
+      </a>
+
+      <div class="sidebar-section">EXPERT & HANDOFF</div>
+      <a class="sidebar-item" data-src="screens/expert-bridge.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">—</span> Expert Bridge (Case Select)
+      </a>
+      <a class="sidebar-item" data-src="screens/31-expert-landing.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">31</span> Expert Landing
+      </a>
+      <a class="sidebar-item" data-src="screens/32-expert-pending.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">32</span> Finding Your Expert
+      </a>
+      <a class="sidebar-item" data-src="screens/33-expert-agreement.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">33</span> Expert Agreement
+      </a>
+      <a class="sidebar-item" data-src="screens/33b-form-2848-education.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">33b</span> Form 2848 (POA)
+      </a>
+      <a class="sidebar-item" data-src="screens/34-expert-workspace.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">34</span> Expert Workspace
+      </a>
+      <a class="sidebar-item" data-src="screens/35-expert-chat.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">35</span> Expert Chat
+      </a>
+      <a class="sidebar-item" data-src="screens/48-handoff-intake.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">48</span> Handoff Intake
+      </a>
+      <a class="sidebar-item" data-src="screens/49-handoff-document-package.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">49</span> Document Package
+      </a>
+      <a class="sidebar-item" data-src="screens/50-handoff-expert-review.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">50</span> Expert Review Status
+      </a>
+      <a class="sidebar-item" data-src="screens/51-expert-recommendation.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">51</span> Expert Recommendation
+      </a>
+      <a class="sidebar-item" data-src="screens/52-handoff-acceptance.html" data-flow="expert">
+        <span class="dot" style="background:#DB2777"></span>
+        <span class="num">52</span> POA & Acceptance
+      </a>
+
+      <div class="sidebar-section">PENALTY & RELIEF</div>
+      <a class="sidebar-item" data-src="screens/36-penalty-abatement.html" data-flow="relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">36</span> Penalty Abatement
+      </a>
+      <a class="sidebar-item" data-src="screens/36d-penalty-statutory.html" data-flow="relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">36d</span> Statutory Exception
+      </a>
+      <a class="sidebar-item" data-src="screens/36e-penalty-admin-waiver.html" data-flow="relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">36e</span> Admin Waiver
+      </a>
+      <a class="sidebar-item" data-src="screens/36f-penalty-disaster.html" data-flow="relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">36f</span> FEMA/Disaster
+      </a>
+      <a class="sidebar-item" data-src="screens/36g-penalty-combat-zone.html" data-flow="relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">36g</span> Combat Zone
+      </a>
+      <a class="sidebar-item" data-src="screens/36h-penalty-irs-error.html" data-flow="relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">36h</span> IRS Error
+      </a>
+      <a class="sidebar-item" data-src="screens/37-other-relief.html" data-flow="relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">37</span> Other Relief
+      </a>
+      <a class="sidebar-item" data-src="screens/37b-cnc-guidance.html" data-flow="relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">37b</span> CNC Guidance
+      </a>
+      <a class="sidebar-item" data-src="screens/77-injured-spouse.html" data-flow="relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">77</span> Injured Spouse (8379)
+      </a>
+      <a class="sidebar-item" data-src="screens/78-audit-recon.html" data-flow="relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">78</span> Audit Reconsideration
+      </a>
+
+      <div class="sidebar-section">ADVANCED RELIEF</div>
+      <a class="sidebar-item" data-src="screens/79-amended-return.html" data-flow="advanced-relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">79</span> Amended Return (1040-X)
+      </a>
+      <a class="sidebar-item" data-src="screens/80-lien-levy-release.html" data-flow="advanced-relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">80</span> Lien & Levy Release
+      </a>
+      <a class="sidebar-item" data-src="screens/81-passport-cert.html" data-flow="advanced-relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">81</span> Passport Certification
+      </a>
+      <a class="sidebar-item" data-src="screens/67-resolution-switching.html" data-flow="advanced-relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">67</span> Resolution Switching
+      </a>
+      <a class="sidebar-item" data-src="screens/76-csed-tolling-calc.html" data-flow="advanced-relief">
+        <span class="dot" style="background:#7C3AED"></span>
+        <span class="num">76</span> CSED Tolling Calculator
+      </a>
+
+      <div class="sidebar-section">EDGE CASES</div>
+      <a class="sidebar-item" data-src="screens/70-tfrp-detail.html" data-flow="edge">
+        <span class="dot" style="background:#D97706"></span>
+        <span class="num">70</span> TFRP (Payroll Tax)
+      </a>
+      <a class="sidebar-item" data-src="screens/71-sfr-dispute.html" data-flow="edge">
+        <span class="dot" style="background:#D97706"></span>
+        <span class="num">71</span> SFR Dispute
+      </a>
+      <a class="sidebar-item" data-src="screens/72-fbar-penalties.html" data-flow="edge">
+        <span class="dot" style="background:#D97706"></span>
+        <span class="num">72</span> FBAR Penalties
+      </a>
+      <a class="sidebar-item" data-src="screens/73-deceased-taxpayer.html" data-flow="edge">
+        <span class="dot" style="background:#D97706"></span>
+        <span class="num">73</span> Deceased Taxpayer
+      </a>
+      <a class="sidebar-item" data-src="screens/74-military-scra.html" data-flow="edge">
+        <span class="dot" style="background:#D97706"></span>
+        <span class="num">74</span> Military/SCRA
+      </a>
+      <a class="sidebar-item" data-src="screens/75-revenue-officer.html" data-flow="edge">
+        <span class="dot" style="background:#D97706"></span>
+        <span class="num">75</span> Revenue Officer
+      </a>
+
+      <div class="sidebar-section">TOOLS & DATA</div>
+      <a class="sidebar-item" data-src="screens/38-plaid-link.html" data-flow="tools">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">38</span> Plaid Bank Link
+      </a>
+      <a class="sidebar-item" data-src="screens/39-transcript-codes.html" data-flow="tools">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">39</span> Transcript Codes
+      </a>
+      <a class="sidebar-item" data-src="screens/40-foundational-datl.html" data-flow="tools">
+        <span class="dot" style="background:#0D9488"></span>
+        <span class="num">40</span> DATL Dispute Builder
+      </a>
+
+      <div class="sidebar-section">POST-SUBMISSION</div>
+      <a class="sidebar-item" data-src="screens/60-post-submission-ia.html" data-flow="post">
+        <span class="dot" style="background:#8585A0"></span>
+        <span class="num">60</span> IA Tracking
+      </a>
+      <a class="sidebar-item" data-src="screens/61-post-submission-oic.html" data-flow="post">
+        <span class="dot" style="background:#8585A0"></span>
+        <span class="num">61</span> OIC Lifecycle
+      </a>
+      <a class="sidebar-item" data-src="screens/62-failure-ia-default.html" data-flow="post">
+        <span class="dot" style="background:#8585A0"></span>
+        <span class="num">62</span> IA Default
+      </a>
+      <a class="sidebar-item" data-src="screens/63-failure-oic-rejection.html" data-flow="post">
+        <span class="dot" style="background:#8585A0"></span>
+        <span class="num">63</span> OIC Rejection
+      </a>
+      <a class="sidebar-item" data-src="screens/64-post-submission-cnc.html" data-flow="post">
+        <span class="dot" style="background:#8585A0"></span>
+        <span class="num">64</span> CNC Monitoring
+      </a>
+      <a class="sidebar-item" data-src="screens/65-failure-cnc-removal.html" data-flow="post">
+        <span class="dot" style="background:#8585A0"></span>
+        <span class="num">65</span> CNC Removal
+      </a>
+      <a class="sidebar-item" data-src="screens/66-failure-penalty-denial.html" data-flow="post">
+        <span class="dot" style="background:#8585A0"></span>
+        <span class="num">66</span> Penalty Denial
+      </a>
+
+    </div>
+  </nav>
+
+  <!-- ─── Preview ───────────────────────────────────────────────────────── -->
+  <main class="preview-area">
+    <div class="preview-shape preview-shape-1"></div>
+    <div class="preview-shape preview-shape-2"></div>
+
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="phone-inner" id="phoneInner">
+        <!-- Welcome state -->
+        <div class="welcome-state" id="welcomeState">
+          <div class="welcome-logo"><span>Blast</span><span>Tax</span></div>
+          <div class="welcome-subtitle">Precision Trust Prototype</div>
+          <div class="welcome-prompt">
+            <i class="fa-solid fa-arrow-left"></i>
+            Select a screen from the sidebar
+          </div>
+        </div>
+        <!-- iframe loads here -->
+        <iframe class="phone-iframe" id="phoneFrame" style="display:none"></iframe>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════════ -->
+<footer class="footer-bar">
+  <span>BlastTax Prototype v4.0</span>
+  <span>|</span>
+  <span>Five Star Tax Resolution</span>
+  <span>|</span>
+  <a href="#">Figma Wireframe</a>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.sidebar-item[data-src]');
+  const iframe = document.getElementById('phoneFrame');
+  const welcome = document.getElementById('welcomeState');
+  const label = document.getElementById('screenLabel');
+  const counter = document.getElementById('screenCounter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const searchInput = document.getElementById('searchInput');
+  const flowLabel = document.getElementById('flowLabel');
+
+  let currentIndex = -1;
+  let filteredItems = [...items];
+
+  function loadScreen(index) {
+    if (index < 0 || index >= filteredItems.length) return;
+
+    const item = filteredItems[index];
+    const src = item.dataset.src;
+    const name = item.textContent.trim();
+
+    // Update UI
+    items.forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+
+    // Load iframe
+    welcome.style.display = 'none';
+    iframe.style.display = 'block';
+    iframe.src = src;
+
+    // Update label
+    const numMatch = name.match(/^(\d+\w?)\s+(.*)/);
+    label.innerHTML = numMatch
+      ? `<strong>${numMatch[2]}</strong> — Screen ${numMatch[1]}`
+      : `<strong>${name}</strong>`;
+
+    // Update counter & nav
+    currentIndex = index;
+    counter.textContent = `${index + 1} / ${filteredItems.length}`;
+    btnPrev.disabled = index === 0;
+    btnNext.disabled = index === filteredItems.length - 1;
+
+    // Scroll sidebar item into view
+    item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // Click handlers
+  items.forEach((item, i) => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      const idx = filteredItems.indexOf(item);
+      if (idx !== -1) loadScreen(idx);
+    });
+  });
+
+  btnPrev.addEventListener('click', () => loadScreen(currentIndex - 1));
+  btnNext.addEventListener('click', () => loadScreen(currentIndex + 1));
+
+  // Keyboard nav
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); loadScreen(currentIndex - 1); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); loadScreen(currentIndex + 1); }
+  });
+
+  // Search
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase();
+    items.forEach(item => {
+      const text = item.textContent.toLowerCase();
+      const match = !query || text.includes(query);
+      item.style.display = match ? '' : 'none';
+    });
+    filteredItems = [...items].filter(i => i.style.display !== 'none');
+    counter.textContent = `${Math.min(currentIndex + 1, filteredItems.length)} / ${filteredItems.length}`;
+  });
+
+  // Update total count
+  counter.textContent = `0 / ${items.length}`;
+</script>
+
+</body>
+</html>

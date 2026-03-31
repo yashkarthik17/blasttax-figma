@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Your Resolution Options</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .confetti-container {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 300px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      opacity: 0;
+      animation: confettiFall var(--fall-duration, 3s) var(--fall-delay, 0s) cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(-20px) rotate(0deg) scale(1); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(320px) rotate(var(--rotate-end, 720deg)) scale(0.3) translateX(var(--drift, 30px)); }
+    }
+
+    .results-header {
+      text-align: center;
+      padding: 20px 0 16px;
+      position: relative;
+      opacity: 0;
+      animation: headerReveal 0.8s 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes headerReveal {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sparkle-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .result-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      padding: 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      margin-bottom: 14px;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      transition: all 0.3s ease;
+    }
+
+    .result-card.animate-in {
+      animation: cardReveal 0.8s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .result-card.recommended {
+      border: 2px solid var(--brand-blue);
+      background: white;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .result-card.recommended::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: #0A1628;
+      z-index: 1;
+    }
+
+    .card-inner { padding: 18px; position: relative; }
+
+    .card-rank {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .confidence-bar {
+      height: 6px;
+      background: var(--color-border-light);
+      border-radius: 3px;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .confidence-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 1.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+      width: 0;
+    }
+
+    .confidence-fill.animate { width: var(--target-width); }
+
+    .savings-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      background: var(--color-success-light);
+      color: var(--color-success);
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .card-details {
+      display: none;
+      padding: 0 18px 16px;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .card-details.open {
+      display: block;
+      animation: detailSlide 0.3s ease forwards;
+    }
+
+    @keyframes detailSlide {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-detail-btn {
+      background: none;
+      border: none;
+      color: var(--brand-blue);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap 0.2s ease;
+    }
+
+    .view-detail-btn:hover { gap: 6px; }
+
+    .bottom-actions {
+      opacity: 0;
+      animation: fadeInUp 0.5s 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .reassurance-text {
+      opacity: 0;
+      animation: fadeIn 0.5s 2.8s ease forwards;
+    }
+
+    .jargon-term {
+      position: relative;
+      border-bottom: 1px dashed #0A1628;
+      color: #0A1628;
+      cursor: help;
+      font-weight: 600;
+    }
+    .jargon-tooltip {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0A1628;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.5;
+      width: 220px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      pointer-events: none;
+    }
+    .jargon-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: #0A1628;
+    }
+    .jargon-term:hover .jargon-tooltip,
+    .jargon-term:focus .jargon-tooltip,
+    .jargon-term.active .jargon-tooltip {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .rcp-breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      font-size: 12px;
+    }
+
+    .do-nothing-card {
+      background: #FEF2F2;
+      border: 1px solid #FEE2E2;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen" style="position: relative;">
+      <!-- Confetti Container -->
+      <div class="confetti-container" id="confettiContainer"></div>
+
+      <!-- Content -->
+      <div class="screen-content" style="position: relative; z-index: 5;">
+        <!-- Header -->
+        <div class="results-header">
+          <div class="sparkle-icon">
+            <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 10px;"></i>
+            Analysis Complete
+          </div>
+          <h1 style="font-size: 1.45rem; font-weight: 800; color: var(--color-foreground); line-height: 1.2; letter-spacing: -0.01em;">
+            Your Resolution Options
+          </h1>
+          <p style="font-size: 12.5px; color: var(--color-muted-light); margin-top: 6px; line-height: 1.4;">
+            Based on your financial profile, here are your best paths forward
+          </p>
+        </div>
+
+        <!-- CSED Countdown -->
+        <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #F5F3FF; border: 1px solid #E0E7FF; border-radius: 12px; margin-bottom: 14px; opacity: 0; animation: fadeInUp 0.5s 0.8s ease forwards;">
+          <i class="fa-solid fa-hourglass-half" style="font-size: 12px; color: #7C3AED;"></i>
+          <div>
+            <span style="font-size: 11px; font-weight: 700; color: #0A1628;">Earliest debt expires: April 18, 2032</span>
+            <span style="font-size: 10px; color: #64748B; display: block;">72 months remaining (Tax Year 2021)</span>
+          </div>
+        </div>
+
+        <!-- RCP Breakdown Card -->
+        <div style="background: white; border: 1px solid var(--color-border); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; opacity: 0; animation: fadeInUp 0.5s 0.9s ease forwards;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground); margin-bottom: 8px;">
+            <i class="fa-solid fa-calculator" style="font-size: 10px; color: var(--brand-blue);"></i>
+            Your Reasonable Collection Potential
+          </div>
+          <div class="rcp-breakdown-row">
+            <span style="color: var(--color-muted);">Net Realizable Equity (NRE)</span>
+            <span style="font-weight: 700; color: var(--color-foreground);">$26,600</span>
+          </div>
+          <div class="rcp-breakdown-row">
+            <span style="color: var(--color-muted);">Future Income (MDI x 12)</span>
+            <span style="font-weight: 700; color: var(--color-foreground);">$7,068</span>
+          </div>
+          <div class="rcp-breakdown-row" style="border-top: 2px solid var(--color-border); margin-top: 4px; padding-top: 8px;">
+            <span style="font-weight: 700; color: var(--color-foreground);">Total RCP</span>
+            <span style="font-size: 16px; font-weight: 900; color: var(--brand-blue);">$33,668</span>
+          </div>
+          <div style="font-size: 10px; color: var(--color-muted); margin-top: 6px;">
+            Minimum OIC Offer = $33,668 (your RCP). Application fee: $205 (separate).
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 14px; opacity: 0; animation: fadeInUp 0.5s 1.0s cubic-bezier(0.25,0.1,0.25,1) forwards;">
+          <a href="29d-resolution-compare.html" style="font-size: 12px; font-weight: 600; color: #0A1628; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-table-columns" style="font-size: 11px;"></i>
+            Compare All Options Side by Side
+          </a>
+        </div>
+
+        <!-- CARD 1: Offer in Compromise (RECOMMENDED) -->
+        <div class="result-card recommended" id="card1" style="position: relative;">
+          <div class="card-inner">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <div class="card-rank" style="background: var(--brand-blue); color: white;">1</div>
+                <span style="font-size: 9.5px; font-weight: 800; color: white; background: #0A1628; padding: 3px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.06em;">Recommended</span>
+              </div>
+              <div class="savings-badge">
+                <i class="fa-solid fa-arrow-down" style="font-size: 9px;"></i>
+                Save 29%
+              </div>
+            </div>
+
+            <h3 style="font-size: 16px; font-weight: 800; color: var(--color-foreground); margin-bottom: 10px;">Offer in Compromise</h3>
+
+            <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px;">
+              <span style="font-size: 28px; font-weight: 900; color: var(--color-success); letter-spacing: -0.02em;">$33,668</span>
+              <span style="font-size: 14px; color: var(--color-placeholder); text-decoration: line-through; font-weight: 500;">$47,250</span>
+            </div>
+
+            <div style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; background: var(--color-success-light); border-radius: 8px; margin-bottom: 12px;">
+              <i class="fa-solid fa-piggy-bank" style="font-size: 11px; color: var(--color-success);"></i>
+              <span style="font-size: 12px; font-weight: 700; color: #065F46;">Save $13,582</span>
+            </div>
+
+            <p style="font-size: 12.5px; color: var(--color-muted); line-height: 1.45; margin-bottom: 14px;">
+              Lump sum: $33,668 or 24 monthly payments of $1,403
+            </p>
+
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 11px; font-weight: 600; color: var(--color-success);">High eligibility</span>
+              <div class="confidence-bar">
+                <div class="confidence-fill" style="background: #00A651; --target-width: 85%;"></div>
+              </div>
+              <span style="font-size: 11px; font-weight: 700; color: var(--color-success);">85%</span>
+            </div>
+
+            <div style="margin-top: 12px;">
+              <button class="view-detail-btn" onclick="toggleDetails(this)">
+                View details <i class="fa-solid fa-chevron-down" style="font-size: 9px; transition: transform 0.3s ease;"></i>
+              </button>
+            </div>
+          </div>
+          <div class="card-details">
+            <div style="padding-top: 14px;">
+              <p style="font-size: 12px; color: var(--color-muted); line-height: 1.6;">
+                An Offer in Compromise allows you to settle your tax debt for less than the full amount owed. Based on your <span class="jargon-term">MDI<span class="jargon-tooltip">Monthly Disposable Income -- your income minus IRS-allowed living expenses. This determines what you can afford to pay.</span></span> of $589, asset equity of $26,600, and <span class="jargon-term">CSED<span class="jargon-tooltip">Collection Statute Expiration Date -- the IRS has 10 years from assessment to collect your debt. After this date, the debt expires.</span></span> timeline, your <span class="jargon-term">Reasonable Collection Potential<span class="jargon-tooltip">RCP -- what the IRS calculates you can actually pay, based on your assets and future income. This sets your minimum offer amount.</span></span> supports a minimum offer of $33,668.
+              </p>
+              <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <span style="font-size: 10px; font-weight: 600; padding: 4px 8px; background: var(--color-surface-alt); border-radius: 6px; color: var(--color-muted);">Form 656</span>
+                <span style="font-size: 10px; font-weight: 600; padding: 4px 8px; background: var(--color-surface-alt); border-radius: 6px; color: var(--color-muted);">$205 application fee</span>
+                <span style="font-size: 10px; font-weight: 600; padding: 4px 8px; background: var(--color-surface-alt); border-radius: 6px; color: var(--color-muted);">6-12 month process</span>
+              </div>
+              <div style="margin-top: 14px;">
+                <button class="btn btn-primary" onclick="location.href='44-form-656.html'" style="font-size: 13px; padding: 12px 20px; border-radius: 12px;">
+                  <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i>
+                  Start OIC Application
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: Streamlined Installment Agreement -->
+        <div class="result-card" id="card2">
+          <div class="card-inner">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+              <div class="card-rank" style="background: var(--color-surface-alt); color: var(--color-muted);">2</div>
+              <h3 style="font-size: 15px; font-weight: 700; color: var(--color-foreground); flex: 1;">Streamlined Installment Agreement</h3>
+            </div>
+
+            <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px;">
+              <span style="font-size: 22px; font-weight: 900; color: var(--brand-blue); letter-spacing: -0.01em;">$657</span>
+              <span style="font-size: 13px; color: var(--color-muted); font-weight: 500;">/month for 72 months</span>
+            </div>
+
+            <p style="font-size: 12px; color: var(--color-muted-light); margin-bottom: 12px; line-height: 1.4;">
+              No financial disclosure required under $50K
+            </p>
+
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 11px; font-weight: 600; color: var(--color-success);">Very high</span>
+              <div class="confidence-bar">
+                <div class="confidence-fill" style="background: #00A651; --target-width: 90%;"></div>
+              </div>
+              <span style="font-size: 11px; font-weight: 700; color: var(--color-success);">90%</span>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <button class="view-detail-btn" onclick="toggleDetails(this)">
+                View details <i class="fa-solid fa-chevron-down" style="font-size: 9px; transition: transform 0.3s ease;"></i>
+              </button>
+            </div>
+          </div>
+          <div class="card-details">
+            <div style="padding-top: 14px;">
+              <p style="font-size: 12px; color: var(--color-muted); line-height: 1.6;">
+                A Streamlined Installment Agreement allows you to pay your balance over up to 72 months. Since your balance is near $50K, this requires minimal financial disclosure. Penalties and interest continue to accrue.
+              </p>
+              <div style="margin-top: 14px;">
+                <button class="btn btn-secondary" onclick="location.href='45-form-9465.html'" style="font-size: 13px; padding: 12px 20px; border-radius: 12px;">
+                  <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i>
+                  Set Up Payment Plan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: Currently Not Collectible -->
+        <div class="result-card" id="card3">
+          <div class="card-inner">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+              <div class="card-rank" style="background: var(--color-surface-alt); color: var(--color-muted);">3</div>
+              <h3 style="font-size: 15px; font-weight: 700; color: var(--color-foreground); flex: 1;">Currently Not Collectible</h3>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <span style="font-size: 18px; font-weight: 800; color: #7C3AED; letter-spacing: -0.01em;">Pause payments</span>
+            </div>
+
+            <p style="font-size: 12px; color: var(--color-muted-light); margin-bottom: 4px; line-height: 1.4;">
+              Earliest debt expires April 2032 &mdash; Your <span class="jargon-term">MDI<span class="jargon-tooltip">Monthly Disposable Income -- your income minus IRS-allowed living expenses. This determines what you can afford to pay.</span></span> qualifies you for CNC status
+            </p>
+
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+              <span style="font-size: 11px; font-weight: 600; color: var(--color-warning);">Medium</span>
+              <div class="confidence-bar">
+                <div class="confidence-fill" style="background: #F59E0B; --target-width: 60%;"></div>
+              </div>
+              <span style="font-size: 11px; font-weight: 700; color: var(--color-warning);">60%</span>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <button class="view-detail-btn" onclick="toggleDetails(this)">
+                View details <i class="fa-solid fa-chevron-down" style="font-size: 9px; transition: transform 0.3s ease;"></i>
+              </button>
+            </div>
+          </div>
+          <div class="card-details">
+            <div style="padding-top: 14px;">
+              <p style="font-size: 12px; color: var(--color-muted); line-height: 1.6;">
+                Currently Not Collectible status means the IRS temporarily stops collection efforts. Your monthly disposable income is borderline for CNC. The Collection Statute Expiration Date means the earliest debt expires in April 2032.
+              </p>
+              <div style="margin-top: 14px;">
+                <button class="btn btn-secondary" onclick="location.href='37b-cnc-guidance.html'" style="font-size: 13px; padding: 12px 20px; border-radius: 12px;">
+                  <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i>
+                  Request CNC Status
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4: Penalty Abatement -->
+        <div class="result-card" id="card4">
+          <div class="card-inner">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+              <div class="card-rank" style="background: var(--color-surface-alt); color: var(--color-muted);">4</div>
+              <h3 style="font-size: 15px; font-weight: 700; color: var(--color-foreground); flex: 1;">Penalty Abatement</h3>
+            </div>
+
+            <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px;">
+              <span style="font-size: 12px; color: var(--color-muted); font-weight: 500;">Remove</span>
+              <span style="font-size: 20px; font-weight: 900; color: var(--color-success); letter-spacing: -0.01em;">$5,300</span>
+              <span style="font-size: 12px; color: var(--color-muted); font-weight: 500;">in penalties</span>
+            </div>
+
+            <p style="font-size: 12px; color: var(--color-muted-light); margin-bottom: 4px; line-height: 1.4;">
+              First-time abatement + reasonable cause
+            </p>
+
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+              <span style="font-size: 11px; font-weight: 600; color: var(--color-success);">High</span>
+              <div class="confidence-bar">
+                <div class="confidence-fill" style="background: #00A651; --target-width: 75%;"></div>
+              </div>
+              <span style="font-size: 11px; font-weight: 700; color: var(--color-success);">75%</span>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <button class="view-detail-btn" onclick="toggleDetails(this)">
+                View details <i class="fa-solid fa-chevron-down" style="font-size: 9px; transition: transform 0.3s ease;"></i>
+              </button>
+            </div>
+          </div>
+          <div class="card-details">
+            <div style="padding-top: 14px;">
+              <p style="font-size: 12px; color: var(--color-muted); line-height: 1.6;">
+                Penalty abatement can remove failure-to-file and failure-to-pay penalties. You may qualify for First-Time Penalty Abatement if you have a clean compliance history for the prior 3 years. Reasonable cause may apply for additional years.
+              </p>
+              <div style="margin-top: 14px;">
+                <button class="btn btn-secondary" onclick="location.href='36-penalty-abatement.html'" style="font-size: 13px; padding: 12px 20px; border-radius: 12px;">
+                  <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i>
+                  Start Penalty Review
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- "Do Nothing" Comparison Card -->
+        <div class="do-nothing-card" style="opacity: 0; animation: fadeInUp 0.5s 2.2s ease forwards;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size: 14px; color: #E63946;"></i>
+            <span style="font-size: 13px; font-weight: 700; color: #991B1B;">If You Take No Action</span>
+          </div>
+          <div style="font-size: 12px; color: #991B1B; line-height: 1.5;">
+            Full balance: <strong>$47,250</strong> + continued interest (~$3,500/yr) + potential wage levies, bank levies, and federal tax lien filing. Total cost over 6 years could exceed <strong>$68,000</strong>.
+          </div>
+        </div>
+
+        <!-- Detected Situations -->
+        <div id="specialtySection" style="display: none; margin-top: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; opacity: 0; animation: fadeInUp 0.5s 2.4s cubic-bezier(0.25,0.1,0.25,1) forwards;">
+            <div style="width: 4px; height: 18px; background: #D97706; border-radius: 2px;"></div>
+            <span style="font-size: 0.72rem; font-weight: 700; color: #92400E; text-transform: uppercase; letter-spacing: 0.06em;">Detected Situations</span>
+          </div>
+          <div id="specialtyCards" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <!-- Bottom Actions -->
+        <div class="bottom-actions" style="margin-top: 8px; display: flex; flex-direction: column; gap: 0;">
+          <button class="btn btn-primary" onclick="location.href='43-resolution-plan.html'" style="font-size: 15px; padding: 16px 28px;">
+            <i class="fa-solid fa-check-circle" style="margin-right: 6px;"></i>Choose Resolution Now
+          </button>
+          <div style="text-align:center; color:#CBD5E1; font-size:12px; margin:10px 0;">or</div>
+          <button class="btn btn-outline" onclick="location.href='20-cases-list.html'" style="font-size: 14px; padding: 14px 28px;">
+            <i class="fa-solid fa-bookmark" style="margin-right: 6px;"></i>Save as Case
+          </button>
+          <p style="text-align:center; font-size:11px; color:#94A3B8; margin-top:6px;">Decide later from your Cases</p>
+          <div style="display: flex; gap: 10px; margin-top: 12px; opacity: 0; animation: fadeInUp 0.5s 2.8s cubic-bezier(0.25,0.1,0.25,1) forwards;">
+            <a href="29g-strategic-plays.html" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: #F5F3FF; border-radius: 12px; text-decoration: none; border: 1px solid #E2E8F0;">
+              <i class="fa-solid fa-chess" style="font-size: 14px; color: #7C3AED;"></i>
+              <div>
+                <span style="font-size: 12px; font-weight: 600; color: #0A1628; display: block;">Combined Approaches</span>
+                <span style="font-size: 10px; color: #6B7280;">Multi-strategy options</span>
+              </div>
+            </a>
+            <a href="29h-compatibility-matrix.html" style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: #EFF4FF; border-radius: 12px; text-decoration: none; border: 1px solid #E2E8F0;">
+              <i class="fa-solid fa-table-cells" style="font-size: 14px; color: #0A1628;"></i>
+              <div>
+                <span style="font-size: 12px; font-weight: 600; color: #0A1628; display: block;">Compatibility</span>
+                <span style="font-size: 10px; color: #6B7280;">What works together</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Reassurance -->
+        <div class="reassurance-text" style="text-align: center; padding: 16px 0 24px;">
+          <div style="display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-shield-halved" style="font-size: 11px; color: var(--color-muted-light);"></i>
+            <span style="font-size: 11.5px; color: var(--color-muted-light); line-height: 1.4;">
+              Based on current IRS guidelines and your financial profile
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='29-results.html'">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <span>Analyze</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function createConfetti() {
+      const container = document.getElementById('confettiContainer');
+      const colors = ['#0A1628', '#2563EB', '#7C3AED', '#00A651', '#10B981', '#F5A623', '#E63946', '#a78bfa', '#34d399'];
+      const shapes = ['square', 'circle'];
+      for (let i = 0; i < 40; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const shape = shapes[Math.floor(Math.random() * shapes.length)];
+        const left = Math.random() * 100;
+        const delay = Math.random() * 1.2;
+        const duration = 2.5 + Math.random() * 2;
+        const drift = (Math.random() - 0.5) * 80;
+        const rotateEnd = 360 + Math.random() * 720;
+        const size = 5 + Math.random() * 6;
+        piece.style.cssText = `left:${left}%;width:${size}px;height:${size}px;background:${color};border-radius:${shape==='circle'?'50%':'2px'};--fall-delay:${delay}s;--fall-duration:${duration}s;--drift:${drift}px;--rotate-end:${rotateEnd}deg;`;
+        container.appendChild(piece);
+      }
+    }
+
+    function revealCards() {
+      const cards = document.querySelectorAll('.result-card');
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add('animate-in');
+          setTimeout(() => {
+            const fills = card.querySelectorAll('.confidence-fill');
+            fills.forEach(fill => fill.classList.add('animate'));
+          }, 400);
+        }, 800 + (index * 350));
+      });
+    }
+
+    function toggleDetails(btn) {
+      const cardInner = btn.closest('.card-inner');
+      const details = cardInner.nextElementSibling;
+      const icon = btn.querySelector('i');
+      if (details.classList.contains('open')) {
+        details.classList.remove('open');
+        icon.style.transform = 'rotate(0deg)';
+        btn.childNodes[0].textContent = 'View details ';
+      } else {
+        details.classList.add('open');
+        icon.style.transform = 'rotate(180deg)';
+        btn.childNodes[0].textContent = 'Hide details ';
+      }
+    }
+
+    document.querySelectorAll('.jargon-term').forEach(term => {
+      term.addEventListener('click', function(e) {
+        e.stopPropagation();
+        document.querySelectorAll('.jargon-term.active').forEach(t => { if (t !== this) t.classList.remove('active'); });
+        this.classList.toggle('active');
+      });
+    });
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.jargon-term.active').forEach(t => t.classList.remove('active'));
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(createConfetti, 300);
+      revealCards();
+    });
+
+    function showSpecialties() {
+      const specialties = JSON.parse(localStorage.getItem('blasttax_specialties') || '[]');
+      const section = document.getElementById('specialtySection');
+      const container = document.getElementById('specialtyCards');
+      const allItems = [...new Set([...specialties, 'csed'])];
+
+      const config = {
+        'lien-levy': { icon: 'fa-link-slash', color: '#E63946', bg: '#FEF2F2', title: 'Federal Tax Lien Detected', desc: 'An active lien affects your property and credit. Learn about release, withdrawal, and subordination options.', link: '80-lien-levy-release.html', cta: 'View Lien & Levy Options' },
+        'military': { icon: 'fa-shield-halved', color: '#0A1628', bg: '#EFF4FF', title: 'Military Protections Available', desc: 'As active-duty military, you qualify for SCRA protections including 6% interest cap, collection pause, and filing extensions.', link: '74-military-scra.html', cta: 'View SCRA Benefits' },
+        'fbar': { icon: 'fa-globe', color: '#0D9488', bg: '#F0FDFA', title: 'FBAR Reporting Required', desc: 'Foreign accounts over $10,000 have separate penalty rules under Title 31.', link: '72-fbar-penalties.html', cta: 'View FBAR Details' },
+        'sfr': { icon: 'fa-file-circle-exclamation', color: '#D97706', bg: '#FFFBEB', title: 'Substitute for Return (SFR) Found', desc: 'The IRS filed a return for you that likely overstates your tax. Filing your own return could reduce your balance.', link: '71-sfr-dispute.html', cta: 'Dispute SFR' },
+        'csed': { icon: 'fa-hourglass-half', color: '#7C3AED', bg: '#F5F3FF', title: 'Collection Statute Review', desc: 'Your debt expires between 2032-2034. This timeline affects which resolution strategy is optimal.', link: '76-csed-tolling-calc.html', cta: 'View CSED Calculator' }
+      };
+
+      const tfrp = localStorage.getItem('blasttax_tfrp');
+      const ro = localStorage.getItem('blasttax_ro');
+      if (tfrp === 'true') allItems.push('tfrp');
+      if (ro === 'true') allItems.push('ro');
+      config['tfrp'] = { icon: 'fa-building-columns', color: '#E63946', bg: '#FEF2F2', title: 'Trust Fund Recovery Penalty', desc: 'You may be personally liable for payroll taxes.', link: '70-tfrp-detail.html', cta: 'View TFRP Details' };
+      config['ro'] = { icon: 'fa-user-tie', color: '#E63946', bg: '#FEF2F2', title: 'Revenue Officer Assigned', desc: 'A revenue officer is actively working your case.', link: '75-revenue-officer.html', cta: 'Revenue Officer Guide' };
+
+      if (allItems.length > 0) {
+        section.style.display = 'block';
+        allItems.forEach((key, index) => {
+          const item = config[key];
+          if (!item) return;
+          const card = document.createElement('div');
+          card.style.cssText = 'opacity:0;transform:translateY(12px);';
+          card.innerHTML = `
+            <a href="${item.link}" style="display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:white;border:1px solid #F3F4F6;border-radius:14px;text-decoration:none;color:inherit;border-left:3px solid ${item.color};transition:border-color 0.3s ease;">
+              <div style="width:36px;height:36px;border-radius:10px;background:${item.bg};display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fa-solid ${item.icon}" style="font-size:14px;color:${item.color};"></i>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.82rem;font-weight:700;color:#0A1628;margin-bottom:3px;">${item.title}</div>
+                <div style="font-size:0.72rem;color:#6B7280;line-height:1.45;">${item.desc}</div>
+                <div style="margin-top:8px;font-size:0.72rem;font-weight:600;color:${item.color};display:inline-flex;align-items:center;gap:4px;">${item.cta} <i class="fa-solid fa-arrow-right" style="font-size:9px;"></i></div>
+              </div>
+            </a>`;
+          container.appendChild(card);
+          setTimeout(() => {
+            card.style.transition = 'all 0.6s cubic-bezier(0.25,0.1,0.25,1)';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }, 2600 + (index * 150));
+        });
+      }
+    }
+
+    if (!localStorage.getItem('blasttax_specialties')) {
+      localStorage.setItem('blasttax_specialties', JSON.stringify(['lien-levy', 'sfr']));
+    }
+    showSpecialties();
+  </script>
+</body>
+</html>

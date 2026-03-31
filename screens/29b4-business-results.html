@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlastTax - Business Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{primary:"#0A1628","primary-dark":"#060D17","primary-light":"#EFF4FF","primary-vivid":"#2563EB",accent:"#E63946","accent-light":"#FFF0F1","cta-green":"#00A651","cta-green-dark":"#008C44","cta-green-light":"#E6F9EE",background:"#F8FAFC",foreground:"#0A1628",muted:"#64748B","muted-light":"#94A3B8",placeholder:"#CBD5E1",surface:"#FFFFFF","surface-alt":"#F8FAFC",border:"#F1F5F9","border-strong":"#E2E8F0",success:"#00A651",warning:"#F59E0B",danger:"#E63946",info:"#2563EB",violet:"#7C3AED",teal:"#0D9488"},fontFamily:{sans:["DM Sans","Geist","system-ui","sans-serif"]},borderRadius:{sm:"6px",md:"8px",lg:"14px",xl:"16px","2xl":"20px","3xl":"24px"},boxShadow:{card:"0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)"}}}}
+</script>
+<link rel="stylesheet" href="../css/design-system.css">
+<style>
+body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#F1F5F9;}
+.section-card{background:white;border:1px solid var(--color-border);border-radius:16px;padding:16px;margin-bottom:12px;opacity:0;transform:translateY(12px);}
+.section-card.animate-in{animation:cardIn 0.5s cubic-bezier(0.25,0.1,0.25,1) forwards;}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.field-row{display:flex;gap:10px;margin-top:12px;}.field-group{flex:1;}
+.field-group label{display:block;font-size:11px;font-weight:600;color:var(--color-muted-light);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:5px;}
+.field-input{width:100%;padding:10px 12px;background:var(--color-surface-alt);border:1.5px solid var(--color-border);border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;color:var(--color-foreground);outline:none;transition:all 0.2s ease;box-sizing:border-box;}
+.field-input:focus{border-color:var(--brand-blue);background:white;box-shadow:0 0 0 2px rgba(10,22,40,0.06);}
+.field-input::placeholder{color:var(--color-placeholder);font-weight:400;}
+.field-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238585A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+.radio-pill{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:var(--color-surface-alt);border:1.5px solid var(--color-border);border-radius:8px;font-size:12px;font-weight:600;color:var(--color-muted);cursor:pointer;transition:all 0.2s ease;}
+.radio-pill:hover{border-color:var(--brand-blue);color:var(--brand-blue);}
+.radio-pill.selected{background:var(--brand-blue-light);border-color:var(--brand-blue);color:var(--brand-blue);}
+.summary-bar{background:#0A1628;border-radius:14px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;margin-top:16px;}
+.toggle-switch{display:flex;align-items:center;gap:8px;margin-top:10px;}
+.toggle-switch input[type="checkbox"]{width:36px;height:20px;appearance:none;background:var(--color-border-strong);border-radius:10px;position:relative;cursor:pointer;transition:background 0.2s ease;flex-shrink:0;}
+.toggle-switch input[type="checkbox"]::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:white;border-radius:50%;transition:transform 0.2s ease;}
+.toggle-switch input[type="checkbox"]:checked{background:var(--brand-blue);}
+.toggle-switch input[type="checkbox"]:checked::after{transform:translateX(16px);}
+.toggle-switch span{font-size:12px;font-weight:500;color:var(--color-muted);}
+.add-btn-sm{display:flex;align-items:center;gap:6px;padding:8px 14px;background:var(--brand-blue-light);color:var(--brand-blue);border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.2s ease;}
+.add-btn-sm:hover{background:#dbe4ff;}
+.result-card{background:white;border:1px solid var(--color-border);border-radius:18px;padding:0;margin-bottom:14px;overflow:hidden;opacity:0;transform:translateY(24px) scale(0.97);}
+.result-card.animate-in{animation:cardReveal 0.8s ease forwards;}
+@keyframes cardReveal{from{opacity:0;transform:translateY(24px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.result-card.recommended{border:2px solid var(--brand-blue);position:relative;}
+.result-card.recommended::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:#0A1628;z-index:1;}
+.card-inner{padding:18px;position:relative;}
+.card-rank{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;}
+.confidence-bar{height:6px;background:var(--color-border);border-radius:3px;overflow:hidden;flex:1;}
+.confidence-fill{height:100%;border-radius:3px;transition:width 1.5s ease;width:0;}
+.confidence-fill.animate{width:var(--target-width);}
+.no-cnc-card{background:#FEF2F2;border:1px solid #FEE2E2;border-radius:14px;padding:14px 16px;margin-bottom:14px;}
+
+</style>
+</head>
+<body>
+<div class="phone-frame">
+<div class="phone-status-bar"><span>9:41</span><div class="phone-status-icons"><i class="fa-solid fa-signal" style="font-size:12px"></i><i class="fa-solid fa-wifi" style="font-size:12px"></i><i class="fa-solid fa-battery-full" style="font-size:12px"></i></div></div>
+<div class="screen">
+<div style="padding:0 20px;"><div class="progress-bar-wrapper" style="margin-top:4px;"><div class="progress-bar-fill" style="width:85%"></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;"><span style="font-size:12px;font-weight:600;color:var(--color-muted-light);">Step 7 of 8</span><span style="font-size:12px;font-weight:600;color:var(--brand-blue);">Results</span></div></div>
+<div class="screen-content" style="padding-top:16px;">
+<div style="text-align:center;padding:20px 0 16px;opacity:0;animation:fadeInUp 0.8s 0.5s ease forwards;"><div style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--brand-blue);background:var(--brand-blue-light);padding:4px 12px;border-radius:9999px;margin-bottom:12px;"><i class="fa-solid fa-wand-magic-sparkles" style="font-size:10px"></i> Business Analysis Complete</div><h1 style="font-size:1.45rem;font-weight:800;color:var(--color-foreground);line-height:1.2;">Business Resolution Options</h1><p style="font-size:12.5px;color:var(--color-muted-light);margin-top:6px;line-height:1.4;">Based on entity type, debt composition, and financial profile</p></div>
+<div class="result-card recommended" id="rc1"><div class="card-inner"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><div style="display:flex;align-items:center;gap:8px;"><div class="card-rank" style="background:var(--brand-blue);color:white;">1</div><span style="font-size:9.5px;font-weight:800;color:white;background:#0A1628;padding:3px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:0.06em;">Recommended</span></div></div><h3 style="font-size:16px;font-weight:800;color:var(--color-foreground);margin-bottom:10px;">In-Business Trust Fund Express IA</h3><div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px;"><span style="font-size:22px;font-weight:900;color:var(--brand-blue);">$607</span><span style="font-size:13px;color:var(--color-muted);font-weight:500;">/month for 72 months</span></div><p style="font-size:12px;color:var(--color-muted-light);margin-bottom:12px;line-height:1.4;">No 433-B required for trust fund balance under $25,000. Streamlined approval.</p><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:11px;font-weight:600;color:var(--color-success);">Very high</span><div class="confidence-bar"><div class="confidence-fill" style="background:#00A651;--target-width:92%"></div></div><span style="font-size:11px;font-weight:700;color:var(--color-success);">92%</span></div></div></div>
+<div class="result-card" id="rc2"><div class="card-inner"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><div class="card-rank" style="background:var(--color-surface-alt);color:var(--color-muted);">2</div><h3 style="font-size:15px;font-weight:700;color:var(--color-foreground);flex:1;">Business OIC</h3></div><div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px;"><span style="font-size:22px;font-weight:900;color:var(--color-success);">$43,700</span><span style="font-size:13px;color:var(--color-muted);font-weight:500;">minimum offer (RCP-based)</span></div><p style="font-size:12px;color:var(--color-muted-light);margin-bottom:12px;">Requires Form 433-B(OIC). 6-12 month process. $205 application fee.</p><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:11px;font-weight:600;color:var(--color-warning);">Medium</span><div class="confidence-bar"><div class="confidence-fill" style="background:#F59E0B;--target-width:55%"></div></div><span style="font-size:11px;font-weight:700;color:var(--color-warning);">55%</span></div></div></div>
+<div class="result-card" id="rc3"><div class="card-inner"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><div class="card-rank" style="background:var(--color-surface-alt);color:var(--color-muted);">3</div><h3 style="font-size:15px;font-weight:700;color:var(--color-foreground);flex:1;">Non-Streamlined Business IA</h3></div><div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px;"><span style="font-size:22px;font-weight:900;color:var(--brand-blue);">$729</span><span style="font-size:13px;color:var(--color-muted);font-weight:500;">/month (433-B required)</span></div><p style="font-size:12px;color:var(--color-muted-light);margin-bottom:12px;">Full financial disclosure. Higher payment but guaranteed acceptance if compliant.</p><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:11px;font-weight:600;color:var(--color-success);">High</span><div class="confidence-bar"><div class="confidence-fill" style="background:#00A651;--target-width:80%"></div></div><span style="font-size:11px;font-weight:700;color:var(--color-success);">80%</span></div></div></div>
+<div class="result-card" id="rc4"><div class="card-inner"><div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><div class="card-rank" style="background:var(--color-surface-alt);color:var(--color-muted);">4</div><h3 style="font-size:15px;font-weight:700;color:var(--color-foreground);flex:1;">Business Penalty Abatement</h3></div><div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px;"><span style="font-size:12px;color:var(--color-muted);">Remove</span><span style="font-size:20px;font-weight:900;color:var(--color-success);">$6,400</span><span style="font-size:12px;color:var(--color-muted);">in penalties</span></div><p style="font-size:12px;color:var(--color-muted-light);margin-bottom:12px;">FTA + reasonable cause for FTF, FTP, and FTD penalties.</p><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:11px;font-weight:600;color:var(--color-success);">High</span><div class="confidence-bar"><div class="confidence-fill" style="background:#00A651;--target-width:75%"></div></div><span style="font-size:11px;font-weight:700;color:var(--color-success);">75%</span></div></div></div>
+<div class="no-cnc-card" style="opacity:0;animation:fadeInUp 0.5s 2.0s ease forwards;"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;"><i class="fa-solid fa-ban" style="font-size:14px;color:#E63946;"></i><span style="font-size:13px;font-weight:700;color:#991B1B;">CNC Not Available for Businesses</span></div><div style="font-size:12px;color:#991B1B;line-height:1.5;">Businesses CANNOT be placed in Currently Not Collectible (CNC) status. If the business cannot pay, the IRS expects it to close/dissolve. Remaining trust fund liability is pursued against responsible persons via TFRP.</div></div>
+<div style="margin-top:8px;padding:12px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:12px;opacity:0;animation:fadeInUp 0.5s 2.2s ease forwards;"><div style="font-size:12px;font-weight:700;color:#92400E;"><i class="fa-solid fa-user-shield" style="font-size:11px;"></i> TFRP Personal Liability Warning</div><div style="font-size:11.5px;color:#92400E;margin-top:4px;">Responsible persons may be personally assessed $29,260 (trust fund portion) regardless of business resolution outcome. See TFRP screens for defense strategies.</div></div>
+<div style="flex:1;min-height:16px;"></div>
+<div style="padding:12px 0 20px;opacity:0;animation:fadeInUp 0.5s 2.6s ease forwards;"><button class="btn btn-primary" onclick="window.location.href='43b-resolution-plan-business.html'" style="font-size:15px;padding:16px 28px;"><i class="fa-solid fa-check-circle" style="margin-right:6px;"></i>Choose Resolution</button></div>
+</div>
+</div>
+<nav class="bottom-nav"><button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'"><i class="fas fa-house"></i><span>Home</span></button><button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'"><i class="fas fa-headset"></i><span>Expert</span></button><button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'"><i class="fas fa-scale-balanced"></i><span>Resolve</span></button><button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'"><i class="fas fa-folder"></i><span>Cases</span></button><button class="bottom-nav-item" onclick="window.location.href='15-account.html'"><i class="fas fa-user"></i><span>Account</span></button></nav>
+</div>
+<script>
+document.querySelectorAll(".section-card").forEach(function(c,i){setTimeout(function(){c.classList.add("animate-in")},300+i*150)});
+var cards=document.querySelectorAll(".result-card");cards.forEach(function(c,i){setTimeout(function(){c.classList.add("animate-in");setTimeout(function(){c.querySelectorAll(".confidence-fill").forEach(function(f){f.classList.add("animate")})},400)},800+i*350)});
+</script>
+</body>
+</html>

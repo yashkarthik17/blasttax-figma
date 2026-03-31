@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Offer in Compromise</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+
+    .oic-card {
+      background: white;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .oic-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    }
+
+    .oic-card.eligible {
+      border-color: rgba(0, 166, 81, 0.25);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .oic-card.eligible::before {
+      background: #00A651;
+    }
+
+    .oic-card.review {
+      border-color: rgba(37, 99, 235, 0.15);
+    }
+    .oic-card.review::before {
+      background: #2563EB;
+    }
+
+    .oic-card.special {
+      border-color: rgba(124, 58, 237, 0.15);
+    }
+    .oic-card.special::before {
+      background: #7C3AED;
+    }
+
+    .rcp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      font-size: 12px;
+    }
+    .rcp-row + .rcp-row {
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .tc-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      font-size: 12px;
+    }
+
+    .savings-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #E6F9EE;
+      color: #065F46;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 166, 81, 0.2);
+    }
+
+    /* Tooltip for IRS jargon */
+    .jargon-term {
+      position: relative;
+      border-bottom: 1px dashed #0A1628;
+      color: #0A1628;
+      cursor: help;
+      font-weight: 600;
+    }
+    .jargon-tooltip {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0A1628;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.5;
+      width: 220px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      pointer-events: none;
+    }
+    .jargon-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: #0A1628;
+    }
+    .jargon-term:hover .jargon-tooltip,
+    .jargon-term:focus .jargon-tooltip,
+    .jargon-term.active .jargon-tooltip {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Offer in Compromise</span>
+        <div style="width: 40px;"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="gap: 16px; padding-bottom: 24px;">
+        <!-- Heading -->
+        <div class="stagger-item d1">
+          <h1 class="text-h1 text-foreground" style="margin-bottom: 4px;">Settle Your Debt for Less</h1>
+          <p class="text-body-sm text-muted-light">Negotiate a reduced payoff amount with the IRS</p>
+        </div>
+
+        <!-- Plain-English Summary -->
+        <div style="background: #ECFDF5; border-radius: 16px; padding: 18px; margin-bottom: 16px; border: 1px solid rgba(0,166,81,0.08);">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <div style="width: 36px; height: 36px; border-radius: 10px; background: #00A651; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-handshake" style="font-size: 14px; color: white;"></i>
+            </div>
+            <h3 style="font-size: 0.95rem; font-weight: 800; color: #0A1628;">What is an Offer in Compromise?</h3>
+          </div>
+          <p style="font-size: 0.82rem; color: #374151; line-height: 1.6;">A deal with the IRS to <strong>settle your tax debt for less than you owe</strong>. If you can't pay the full amount and the IRS agrees, you pay a reduced amount and the rest is forgiven. It's the IRS's "fresh start" program.</p>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="card stagger-item d2" style="background: white; border-color: rgba(0,61,165,0.1);">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 32px; height: 32px; border-radius: 10px; background: #0A1628; display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-user" style="color: white; font-size: 13px;"></i>
+            </div>
+            <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">YOUR PROFILE</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;">
+            <div style="text-align: center; flex: 1;">
+              <div style="font-size: 11px; color: var(--color-muted-light); font-weight: 600; margin-bottom: 2px;">Total Debt</div>
+              <div style="font-size: 18px; font-weight: 800; color: var(--brand-red);">$47,250</div>
+            </div>
+            <div style="width: 1px; background: var(--color-border);"></div>
+            <div style="text-align: center; flex: 1;">
+              <div style="font-size: 11px; color: var(--color-muted-light); font-weight: 600; margin-bottom: 2px;">MDI</div>
+              <div style="font-size: 18px; font-weight: 800; color: var(--color-foreground);">$869<span style="font-size: 11px; font-weight: 500; color: var(--color-muted);">/mo</span></div>
+            </div>
+            <div style="width: 1px; background: var(--color-border);"></div>
+            <div style="text-align: center; flex: 1;">
+              <div style="font-size: 11px; color: var(--color-muted-light); font-weight: 600; margin-bottom: 2px;">CSED Range</div>
+              <div style="font-size: 16px; font-weight: 800; color: var(--color-foreground);">2028-2031</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OIC Type 1: DATC (ELIGIBLE) -->
+        <div class="oic-card eligible stagger-item d3">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Doubt as to Collectibility</span>
+            <span class="badge badge-success" style="font-size: 10px;">
+              <i class="fa-solid fa-check" style="font-size: 9px;"></i> Eligible
+            </span>
+          </div>
+
+          <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+            <span style="display: inline-flex; align-items: center; gap: 3px; background: rgba(0,166,81,0.08); padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; color: #00A651;">
+              <i class="fa-solid fa-star" style="font-size: 8px;"></i> Recommended
+            </span>
+            <span style="font-size: 10px; color: var(--color-muted); padding: 2px 7px; background: var(--color-surface-alt); border-radius: 6px; font-weight: 600;">Most Common OIC Type</span>
+          </div>
+
+          <!-- RCP Calculation -->
+          <div style="background: var(--color-surface-alt); border-radius: 12px; padding: 12px; margin-bottom: 12px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;"><span class="jargon-term">RCP<span class="jargon-tooltip">Reasonable Collection Potential — the IRS formula: asset equity + (monthly disposable income × remaining months). This is the minimum the IRS will accept.</span></span> Calculation</div>
+            <div class="rcp-row">
+              <span style="color: var(--color-muted);">Asset Equity</span>
+              <span style="font-weight: 600; color: var(--color-foreground);">$23,400</span>
+            </div>
+            <div class="rcp-row">
+              <span style="color: var(--color-muted);">Future Income (Lump Sum)</span>
+              <span style="font-weight: 600; color: var(--color-foreground);">$869 x 12 = $10,428</span>
+            </div>
+            <div class="rcp-row" style="border-top: 2px solid var(--color-border);">
+              <span style="font-weight: 700; color: var(--color-foreground);">Minimum Offer (<span class="jargon-term">RCP<span class="jargon-tooltip">Reasonable Collection Potential — the IRS formula: asset equity + (monthly disposable income × remaining months). This is the minimum the IRS will accept.</span></span>)</span>
+              <span style="font-weight: 800; color: var(--brand-blue);">$8,500</span>
+            </div>
+          </div>
+
+          <!-- Savings -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+            <div>
+              <div style="font-size: 12px; color: var(--color-muted); margin-bottom: 2px;">Your offer vs owed</div>
+              <div style="font-size: 16px; font-weight: 800; color: var(--color-foreground);">$8,500 <span style="font-size: 12px; color: var(--color-muted); font-weight: 500;">vs $47,250</span></div>
+            </div>
+            <div class="savings-badge">
+              <i class="fa-solid fa-arrow-down" style="font-size: 11px;"></i>
+              Save 82%
+            </div>
+          </div>
+
+          <!-- Payment Options -->
+          <div style="background: var(--color-surface-alt); border-radius: 12px; padding: 12px; margin-bottom: 12px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Payment Options</div>
+            <div style="display: flex; gap: 8px;">
+              <div style="flex: 1; background: white; border: 1px solid var(--color-border); border-radius: 10px; padding: 10px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--brand-blue); margin-bottom: 4px;">Lump Sum</div>
+                <div style="font-size: 12px; color: var(--color-foreground); font-weight: 600;">20% down ($1,700)</div>
+                <div style="font-size: 11px; color: var(--color-muted);">Remainder in 5 months</div>
+              </div>
+              <div style="flex: 1; background: white; border: 1px solid var(--color-border); border-radius: 10px; padding: 10px;">
+                <div style="font-size: 11px; font-weight: 700; color: var(--color-violet); margin-bottom: 4px;">Periodic</div>
+                <div style="font-size: 12px; color: var(--color-foreground); font-weight: 600;">$354/mo</div>
+                <div style="font-size: 11px; color: var(--color-muted);">For 24 months</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Low-income note -->
+          <div style="display: flex; align-items: flex-start; gap: 8px; background: rgba(37,99,235,0.05); border-radius: 10px; padding: 10px; margin-bottom: 4px;">
+            <i class="fa-solid fa-circle-info" style="color: #2563EB; font-size: 13px; margin-top: 1px;"></i>
+            <span style="font-size: 12px; color: #1e40af; line-height: 1.4;">At 250% FPL ($39,900), application fee may be waived</span>
+          </div>
+        </div>
+
+        <!-- OIC Type 2: DATL -->
+        <div class="oic-card review stagger-item d4">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Doubt as to Liability</span>
+            <span class="badge badge-info" style="font-size: 10px;">
+              <i class="fa-solid fa-magnifying-glass" style="font-size: 9px;"></i> Review Needed
+            </span>
+          </div>
+          <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5; margin-bottom: 8px;">
+            Dispute the amount the IRS says you owe. No financial disclosure required.
+          </div>
+          <div style="font-size: 11px; color: var(--color-muted-light);">
+            <i class="fa-solid fa-file-lines" style="font-size: 10px; margin-right: 4px;"></i>
+            Use Form 656-L instead of Form 656
+          </div>
+        </div>
+
+        <!-- OIC Type 3: ETA -->
+        <div class="oic-card special stagger-item d5">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Effective Tax Administration</span>
+            <span class="badge" style="font-size: 10px; background: #F5F0FF; color: #7C3AED;">
+              <i class="fa-solid fa-hand-holding-heart" style="font-size: 9px;"></i> Special
+            </span>
+          </div>
+          <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5; margin-bottom: 8px;">
+            You can pay but it creates exceptional hardship. Applies to medical/disability situations or public policy cases.
+          </div>
+        </div>
+
+        <!-- TC Code Eligibility Checks -->
+        <div class="card stagger-item d6" style="background: var(--color-surface-alt); border-color: var(--color-border-light);">
+          <div style="font-size: 11px; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
+            <i class="fa-solid fa-shield-check" style="font-size: 10px; margin-right: 4px;"></i>
+            Eligibility Checks
+          </div>
+          <div class="tc-check">
+            <i class="fa-solid fa-circle-check" style="color: #00A651; font-size: 14px;"></i>
+            <span style="color: var(--color-foreground); font-weight: 500;">No TC 520 (No bankruptcy)</span>
+          </div>
+          <div class="tc-check">
+            <i class="fa-solid fa-circle-check" style="color: #00A651; font-size: 14px;"></i>
+            <span style="color: var(--color-foreground); font-weight: 500;">No TC 420/424 (No open audit)</span>
+          </div>
+          <div class="tc-check">
+            <i class="fa-solid fa-circle-check" style="color: #00A651; font-size: 14px;"></i>
+            <span style="color: var(--color-foreground); font-weight: 500;">No TC 480 (No pending OIC)</span>
+          </div>
+          <div class="tc-check">
+            <i class="fa-solid fa-circle-check" style="color: #00A651; font-size: 14px;"></i>
+            <span style="color: var(--color-foreground); font-weight: 500;">TC 150 all years (Returns filed)</span>
+          </div>
+          <div class="tc-check">
+            <i class="fa-solid fa-circle-check" style="color: #00A651; font-size: 14px;"></i>
+            <span style="color: var(--color-foreground); font-weight: 500;">No TC 481 in past 5 years</span>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="stagger-item d7" style="margin-top: 4px;">
+          <button class="btn btn-primary" style="margin-bottom: 12px;">
+            Begin OIC Application <i class="fa-solid fa-arrow-right" style="font-size: 12px;"></i>
+          </button>
+          <div style="text-align: center;">
+            <a href="29d-resolution-compare.html" style="font-size: 13px; font-weight: 600; color: var(--brand-blue);">
+              <i class="fa-solid fa-arrows-left-right" style="font-size: 11px; margin-right: 4px;"></i>
+              Compare with IA
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='29-results.html'">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <span>Analyze</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+    </nav>
+  </div>
+
+  <script>
+    // Toggle tooltips on tap (mobile)
+    document.querySelectorAll('.jargon-term').forEach(term => {
+      term.addEventListener('click', function(e) {
+        e.stopPropagation();
+        document.querySelectorAll('.jargon-term.active').forEach(t => {
+          if (t !== this) t.classList.remove('active');
+        });
+        this.classList.toggle('active');
+      });
+    });
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.jargon-term.active').forEach(t => t.classList.remove('active'));
+    });
+  </script>
+</body>
+</html>

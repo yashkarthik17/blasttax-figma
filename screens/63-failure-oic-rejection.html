@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - OIC Decision</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+
+    /* Tab system */
+    .path-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--color-surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .path-tab {
+      flex: 1;
+      padding: 8px 6px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font-family: 'DM Sans', 'Geist', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--color-muted);
+      cursor: pointer;
+      transition: all 0.5s ease;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .path-tab.active {
+      background: white;
+      color: var(--color-foreground);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .path-tab:hover:not(.active) {
+      color: var(--color-foreground);
+    }
+
+    .path-content {
+      display: none;
+    }
+    .path-content.active {
+      display: block;
+      animation: fadeInContent 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    @keyframes fadeInContent {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .next-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.5s ease;
+    }
+    .next-step:hover {
+      border-color: var(--brand-blue);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #FFF0F1;
+      border: 1.5px solid rgba(230, 57, 70, 0.2);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #E63946;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">OIC Decision</span>
+        <div style="width: 40px;"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="gap: 14px; padding-bottom: 24px;">
+        <!-- Heading -->
+        <div class="stagger-item d1">
+          <h1 class="text-h1 text-foreground" style="margin-bottom: 6px;">Your Offer Was Not Accepted</h1>
+          <p class="text-body-sm text-muted-light">Review what happened and your available options</p>
+        </div>
+
+        <!-- Path Tabs -->
+        <div class="stagger-item d2">
+          <div class="path-tabs">
+            <button class="path-tab active" onclick="switchPath('returned')">
+              <i class="fa-solid fa-rotate-left" style="display: block; font-size: 14px; margin-bottom: 3px;"></i>
+              Returned
+            </button>
+            <button class="path-tab" onclick="switchPath('rejected')">
+              <i class="fa-solid fa-xmark-circle" style="display: block; font-size: 14px; margin-bottom: 3px;"></i>
+              Rejected
+            </button>
+            <button class="path-tab" onclick="switchPath('defaulted')">
+              <i class="fa-solid fa-link-slash" style="display: block; font-size: 14px; margin-bottom: 3px;"></i>
+              Compliance
+            </button>
+          </div>
+
+          <!-- PATH A: Returned -->
+          <div class="path-content active" id="path-returned">
+            <div class="card" style="border-color: rgba(245, 166, 35, 0.3); background: #FFFBEB; margin-bottom: 12px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                <div style="width: 36px; height: 36px; border-radius: 10px; background: #F59E0B; display: flex; align-items: center; justify-content: center;">
+                  <i class="fa-solid fa-rotate-left" style="color: white; font-size: 14px;"></i>
+                </div>
+                <div>
+                  <div style="font-size: 14px; font-weight: 700; color: #92400E;">Returned (Processability Issue)</div>
+                  <span class="badge badge-warning" style="font-size: 9px;">Not Processed</span>
+                </div>
+              </div>
+
+              <div style="font-size: 13px; color: #78350F; line-height: 1.5; margin-bottom: 10px;">
+                Your OIC was returned because of: <strong>Missing signature on Form 656</strong>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <i class="fa-solid fa-circle-xmark" style="color: #E63946; font-size: 13px;"></i>
+                  <span style="color: #78350F;">TC 480 does NOT post &mdash; CSED not tolled</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <i class="fa-solid fa-circle-xmark" style="color: #E63946; font-size: 13px;"></i>
+                  <span style="color: #78350F;">No appeal rights for returns</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-success" style="border-radius: 14px; margin-bottom: 12px;">
+              <i class="fa-solid fa-wrench"></i>
+              <div>
+                <div style="font-weight: 700; font-size: 13px; margin-bottom: 2px;">Fix & Resubmit</div>
+                <div style="font-size: 12px; line-height: 1.4;">Correct the issue and resubmit immediately. No waiting period required.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PATH B: Rejected -->
+          <div class="path-content" id="path-rejected">
+            <div class="card" style="border-color: rgba(230, 57, 70, 0.3); background: #FFF0F1; margin-bottom: 12px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                <div style="width: 36px; height: 36px; border-radius: 10px; background: #E63946; display: flex; align-items: center; justify-content: center;">
+                  <i class="fa-solid fa-xmark" style="color: white; font-size: 14px;"></i>
+                </div>
+                <div>
+                  <div style="font-size: 14px; font-weight: 700; color: #991B1B;">Rejected (RCP Too High)</div>
+                  <span class="badge badge-danger" style="font-size: 9px;">TC 482 Posted</span>
+                </div>
+              </div>
+
+              <div style="font-size: 13px; color: #7f1d1d; line-height: 1.5; margin-bottom: 12px;">
+                Letter 3572 received. IRS determined your Reasonable Collection Potential is higher than your offered amount.
+              </div>
+
+              <!-- Appeal Countdown -->
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: white; border-radius: 12px; border: 1px solid rgba(230, 57, 70, 0.15);">
+                <div>
+                  <div style="font-size: 11px; color: var(--color-muted); font-weight: 600;">Appeal Deadline</div>
+                  <div style="font-size: 12px; color: var(--color-foreground); font-weight: 600;">30 days to file Form 13711</div>
+                </div>
+                <div class="countdown-badge">
+                  <i class="fa-solid fa-clock" style="font-size: 12px;"></i>
+                  15 days left
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-info" style="border-radius: 14px; margin-bottom: 12px;">
+              <i class="fa-solid fa-gavel"></i>
+              <div>
+                <div style="font-weight: 700; font-size: 13px; margin-bottom: 2px;">Appeal Process</div>
+                <div style="font-size: 12px; line-height: 1.4;">Settlement conference possible during appeal. IRS may accept a revised higher offer amount.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PATH C: 5-Year Compliance Failure -->
+          <div class="path-content" id="path-defaulted">
+            <div class="card" style="border-color: rgba(124, 58, 237, 0.3); background: #F5F0FF; margin-bottom: 12px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                <div style="width: 36px; height: 36px; border-radius: 10px; background: #7C3AED; display: flex; align-items: center; justify-content: center;">
+                  <i class="fa-solid fa-link-slash" style="color: white; font-size: 14px;"></i>
+                </div>
+                <div>
+                  <div style="font-size: 14px; font-weight: 700; color: #4c1d95;">5-Year Compliance Failure</div>
+                  <span class="badge" style="font-size: 9px; background: rgba(124,58,237,0.1); color: #7C3AED;">OIC Defaulted</span>
+                </div>
+              </div>
+
+              <div style="font-size: 13px; color: #4c1d95; line-height: 1.5; margin-bottom: 10px;">
+                OIC defaulted due to missed tax filing during the 5-year compliance period.
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <i class="fa-solid fa-circle-xmark" style="color: #E63946; font-size: 13px;"></i>
+                  <span style="color: #4c1d95;">Original FULL balance reinstated minus payments</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+                  <i class="fa-solid fa-circle-xmark" style="color: #E63946; font-size: 13px;"></i>
+                  <span style="color: #4c1d95;">No cure period &mdash; must negotiate new resolution</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="stagger-item d3">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-placeholder); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;">
+            Next Steps
+          </div>
+
+          <div class="next-step">
+            <div style="width: 36px; height: 36px; border-radius: 10px; background: #EFF4FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-file-pen" style="color: #0A1628; font-size: 14px;"></i>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground);">Submit Revised OIC</div>
+              <div style="font-size: 10px; color: var(--color-muted);">New offer with higher amount</div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: var(--color-disabled); font-size: 11px;"></i>
+          </div>
+
+          <div class="next-step" id="appealStep">
+            <div style="width: 36px; height: 36px; border-radius: 10px; background: #FFF0F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-gavel" style="color: #E63946; font-size: 14px;"></i>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground);">Appeal via Form 13711</div>
+              <div style="font-size: 10px; color: var(--color-muted);">If within 30-day window</div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: var(--color-disabled); font-size: 11px;"></i>
+          </div>
+
+          <div class="next-step">
+            <div style="width: 36px; height: 36px; border-radius: 10px; background: #E6F9EE; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-calendar-check" style="color: #00A651; font-size: 14px;"></i>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground);">Consider Installment Agreement</div>
+              <div style="font-size: 10px; color: var(--color-muted);">Streamlined IA may be faster</div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: var(--color-disabled); font-size: 11px;"></i>
+          </div>
+
+          <div class="next-step">
+            <div style="width: 36px; height: 36px; border-radius: 10px; background: #F0FDFA; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-pause" style="color: #0D9488; font-size: 14px;"></i>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground);">Consider CNC</div>
+              <div style="font-size: 10px; color: var(--color-muted);">If financial hardship applies</div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: var(--color-disabled); font-size: 11px;"></i>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="stagger-item d4" style="margin-top: 4px;">
+          <button class="btn btn-primary" style="margin-bottom: 10px;">
+            <i class="fa-solid fa-gavel" style="font-size: 13px;"></i>
+            File Appeal (15 days remaining)
+          </button>
+          <button class="btn btn-outline">
+            <i class="fa-solid fa-arrow-rotate-right" style="font-size: 13px;"></i>
+            Start New Resolution
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fa-solid fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function switchPath(path) {
+      // Update tabs
+      document.querySelectorAll('.path-tab').forEach(t => t.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+
+      // Update content
+      document.querySelectorAll('.path-content').forEach(c => c.classList.remove('active'));
+      document.getElementById('path-' + path).classList.add('active');
+    }
+  </script>
+</body>
+</html>

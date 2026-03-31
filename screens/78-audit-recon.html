@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Audit Reconsideration</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.20s; }
+    .d4 { animation-delay: 0.30s; }
+    .d5 { animation-delay: 0.40s; }
+    .d6 { animation-delay: 0.50s; }
+    .d7 { animation-delay: 0.60s; }
+    .d8 { animation-delay: 0.70s; }
+    .d9 { animation-delay: 0.80s; }
+    .d10 { animation-delay: 0.90s; }
+
+    .info-card {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .reason-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+    }
+    .reason-dot {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .process-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      position: relative;
+    }
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 36px;
+      bottom: -4px;
+      width: 2px;
+      background: var(--color-border);
+    }
+    .step-circle {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="phone-status-bar">
+    <span>9:41</span>
+    <div class="phone-status-icons">
+      <i class="fa-solid fa-signal" style="font-size:12px"></i>
+      <i class="fa-solid fa-wifi" style="font-size:12px"></i>
+      <i class="fa-solid fa-battery-full" style="font-size:12px"></i>
+    </div>
+  </div>
+
+  <div class="screen">
+    <!-- Header -->
+    <div class="screen-header">
+      <button class="btn-icon"><i class="fa-solid fa-arrow-left"></i></button>
+      <span class="screen-header-title">Audit Reconsideration</span>
+    </div>
+
+    <div class="screen-content" style="padding-bottom: 20px;">
+      <!-- Title -->
+      <div class="stagger-item d1" style="margin-bottom: 4px;">
+        <h1 style="font-size: 1.25rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">Dispute a Prior Audit Without Formal Appeal</h1>
+      </div>
+      <div class="stagger-item d2" style="margin-bottom: 20px;">
+        <p style="font-size: 0.8125rem; color: var(--color-muted);">Request the IRS re-examine a completed audit</p>
+      </div>
+
+      <!-- When to Use -->
+      <div class="stagger-item d3" style="margin-bottom: 16px;">
+        <div class="info-card">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 28px; height: 28px; border-radius: 8px; background: #E6F9EE; display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-circle-check" style="font-size: 13px; color: #00A651;"></i>
+            </div>
+            <span style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">When to Use</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <div class="reason-item">
+              <div class="reason-dot" style="background: #E6F9EE;">
+                <i class="fa-solid fa-check" style="font-size: 9px; color: #00A651;"></i>
+              </div>
+              <p style="font-size: 0.8125rem; color: var(--color-foreground);">You didn't respond to the original audit notice</p>
+            </div>
+            <div class="reason-item">
+              <div class="reason-dot" style="background: #E6F9EE;">
+                <i class="fa-solid fa-check" style="font-size: 9px; color: #00A651;"></i>
+              </div>
+              <p style="font-size: 0.8125rem; color: var(--color-foreground);">You have <strong>NEW</strong> information or documentation</p>
+            </div>
+            <div class="reason-item">
+              <div class="reason-dot" style="background: #E6F9EE;">
+                <i class="fa-solid fa-check" style="font-size: 9px; color: #00A651;"></i>
+              </div>
+              <p style="font-size: 0.8125rem; color: var(--color-foreground);">The IRS used incorrect information</p>
+            </div>
+            <div class="reason-item">
+              <div class="reason-dot" style="background: #E6F9EE;">
+                <i class="fa-solid fa-check" style="font-size: 9px; color: #00A651;"></i>
+              </div>
+              <p style="font-size: 0.8125rem; color: var(--color-foreground);">You didn't receive the audit notice</p>
+            </div>
+            <div class="reason-item">
+              <div class="reason-dot" style="background: #E6F9EE;">
+                <i class="fa-solid fa-check" style="font-size: 9px; color: #00A651;"></i>
+              </div>
+              <p style="font-size: 0.8125rem; color: var(--color-foreground);">You disagree with the audit changes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOT an Option -->
+      <div class="stagger-item d4" style="margin-bottom: 16px;">
+        <div style="padding: 14px 16px; background: #FFF0F1; border: 1px solid rgba(230,57,70,0.15); border-radius: 14px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <i class="fa-solid fa-ban" style="font-size: 13px; color: #E63946;"></i>
+            <span style="font-size: 0.8125rem; font-weight: 700; color: #991B1B;">NOT an Option If</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-xmark" style="font-size: 10px; color: #E63946;"></i>
+              <p style="font-size: 0.75rem; color: #991B1B;">You already went to Tax Court</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-xmark" style="font-size: 10px; color: #E63946;"></i>
+              <p style="font-size: 0.75rem; color: #991B1B;">The tax was determined by a court</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Process Steps -->
+      <div class="stagger-item d5" style="margin-bottom: 16px;">
+        <div class="info-card">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+            <div style="width: 28px; height: 28px; border-radius: 8px; background: #EBF0FF; display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-list-ol" style="font-size: 13px; color: #0A1628;"></i>
+            </div>
+            <span style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Process Steps</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column;">
+            <div class="process-step">
+              <div class="step-circle" style="background: #EBF0FF; color: #0A1628;">1</div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Write a request letter</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">Explain why the audit should be reconsidered</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-circle" style="background: #EBF0FF; color: #0A1628;">2</div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Include new documentation</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">Evidence not previously reviewed</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-circle" style="background: #EBF0FF; color: #0A1628;">3</div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Mail to the audit reconsideration unit</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">Address based on your location</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-circle" style="background: #EBF0FF; color: #0A1628;">4</div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">IRS reviews your case</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">4-8 weeks processing</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-circle" style="background: #E6F9EE; color: #00A651;">5</div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">If approved: TC 291 posts</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">Assessment decreased</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What to Include -->
+      <div class="stagger-item d6" style="margin-bottom: 16px;">
+        <div class="info-card">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <i class="fa-solid fa-file-lines" style="font-size: 13px; color: var(--color-muted);"></i>
+            <span style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">What to Include in Your Request</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-check" style="font-size: 10px; color: #0A1628;"></i>
+              <p style="font-size: 0.75rem; color: var(--color-muted);">Tax year and type</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-check" style="font-size: 10px; color: #0A1628;"></i>
+              <p style="font-size: 0.75rem; color: var(--color-muted);">Explanation of disagreement</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-check" style="font-size: 10px; color: #0A1628;"></i>
+              <p style="font-size: 0.75rem; color: var(--color-muted);">Supporting documents</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-check" style="font-size: 10px; color: #0A1628;"></i>
+              <p style="font-size: 0.75rem; color: var(--color-muted);">Copy of original audit notice (if available)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connection to Resolution -->
+      <div class="stagger-item d7" style="margin-bottom: 20px;">
+        <div style="padding: 14px 16px; background: #EBF0FF; border: 1px solid rgba(0,61,165,0.1); border-radius: 14px; display: flex; align-items: flex-start; gap: 10px;">
+          <i class="fa-solid fa-link" style="color: #0A1628; font-size: 13px; margin-top: 2px;"></i>
+          <div>
+            <p style="font-size: 0.8125rem; font-weight: 700; color: #0A1628; margin-bottom: 2px;">Resolution Connection</p>
+            <p style="font-size: 0.75rem; color: var(--color-muted);">If reconsideration reduces your balance, refile any pending OIC or modify your IA</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="stagger-item d8">
+        <button class="btn btn-primary" style="width: 100%; background: #00A651; border-color: #00A651;">
+          <i class="fa-solid fa-file-pen"></i>
+          Prepare Request
+        </button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>
+
+</body>
+</html>

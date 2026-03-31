@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Security Verification</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+
+    /* Form input */
+    .form-input {
+      width: 100%;
+      padding: 13px 16px;
+      background: white;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0A1628;
+      outline: none;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-sizing: border-box;
+    }
+    .form-input:focus {
+      border-color: #0A1628;
+      box-shadow: 0 0 0 3px rgba(10,22,40,0.08);
+    }
+    .form-input::placeholder {
+      color: #CBD5E1;
+      font-weight: 400;
+    }
+    .form-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* PIN input */
+    .pin-input-group {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .pin-digit {
+      width: 44px;
+      height: 52px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      background: white;
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0A1628;
+      text-align: center;
+      outline: none;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .pin-digit:focus {
+      border-color: #0A1628;
+      box-shadow: 0 0 0 3px rgba(10,22,40,0.08);
+    }
+
+    /* Section card */
+    .section-card {
+      background: white;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 20px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Select input */
+    .form-select {
+      width: 100%;
+      padding: 13px 16px;
+      background: white;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #64748B;
+      outline: none;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-sizing: border-box;
+      appearance: none;
+      background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20d%3D%22M6%208L1%203h10z%22%20fill%3D%22%2394A3B8%22/%3E%3C/svg%3E');
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    .form-select:focus {
+      border-color: #0A1628;
+      box-shadow: 0 0 0 3px rgba(10,22,40,0.08);
+    }
+
+    /* Expandable help */
+    .help-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: #F8FAFC;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .help-toggle:hover {
+      background: #EFF4FF;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header stagger-item d1">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Filing 2025</span>
+        <div style="font-size:0.75rem; font-weight:600; color:#94A3B8;">Step 2.5/6</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="stagger-item d1" style="padding:0 20px 8px;">
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill" style="width:41.6%;"></div>
+        </div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom:40px; gap:16px;">
+
+        <!-- Title -->
+        <div class="stagger-item d2" style="padding-top:4px;">
+          <h1 style="font-size:1.4rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; margin-bottom:6px;">Security Verification</h1>
+          <p style="font-size:0.85rem; color:#94A3B8; font-weight:400; line-height:1.5;">The IRS requires identity verification for e-filing</p>
+        </div>
+
+        <!-- IP PIN Section -->
+        <div class="section-card stagger-item d3">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <div style="width:32px; height:32px; border-radius:10px; background:#EFF4FF; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-key" style="font-size:13px; color:#0A1628;"></i>
+            </div>
+            <div>
+              <div style="font-size:0.85rem; font-weight:700; color:#0A1628;">IP PIN</div>
+              <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">If you have one from the IRS</div>
+            </div>
+          </div>
+          <div class="pin-input-group">
+            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" oninput="moveToNext(this)">
+            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" oninput="moveToNext(this)">
+            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" oninput="moveToNext(this)">
+            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" oninput="moveToNext(this)">
+            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" oninput="moveToNext(this)">
+            <input class="pin-digit" type="text" maxlength="1" inputmode="numeric" oninput="moveToNext(this)">
+          </div>
+          <!-- Help toggle -->
+          <div style="margin-top:14px;">
+            <div class="help-toggle" onclick="document.getElementById('pin-help').classList.toggle('hidden')">
+              <i class="fas fa-circle-question" style="font-size:12px; color:#2563EB;"></i>
+              <span style="font-size:0.75rem; font-weight:600; color:#2563EB;">Don't have an IP PIN?</span>
+              <i class="fas fa-chevron-down" style="font-size:9px; color:#2563EB; margin-left:auto;"></i>
+            </div>
+            <div id="pin-help" class="hidden" style="padding:12px 14px; background:#F8FAFC; border-radius:0 0 10px 10px; margin-top:-2px;">
+              <p style="font-size:0.74rem; color:#64748B; line-height:1.55; margin:0;">You can request an IP PIN from the IRS at <strong style="color:#0A1628;">irs.gov/ippin</strong>. It's a 6-digit number that helps prevent the misuse of your Social Security number on fraudulent returns. If you haven't received one, you can skip this field.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Driver's License / State ID -->
+        <div class="section-card stagger-item d4">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+            <div style="width:32px; height:32px; border-radius:10px; background:#F5F0FF; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-id-card" style="font-size:13px; color:#7C3AED;"></i>
+            </div>
+            <div>
+              <div style="font-size:0.85rem; font-weight:700; color:#0A1628;">Driver's License / State ID</div>
+              <div style="font-size:0.68rem; color:#94A3B8; margin-top:1px;">Required for identity verification</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <!-- State issued -->
+            <div>
+              <label class="form-label">State Issued</label>
+              <select class="form-select">
+                <option value="">Select state</option>
+                <option value="AL">Alabama</option>
+                <option value="AK">Alaska</option>
+                <option value="AZ">Arizona</option>
+                <option value="CA">California</option>
+                <option value="CO">Colorado</option>
+                <option value="FL">Florida</option>
+                <option value="GA">Georgia</option>
+                <option value="IL">Illinois</option>
+                <option value="NY">New York</option>
+                <option value="TX" selected>Texas</option>
+              </select>
+            </div>
+
+            <!-- License number -->
+            <div>
+              <label class="form-label">License Number</label>
+              <input class="form-input" type="text" placeholder="Enter license number">
+            </div>
+
+            <!-- Dates row -->
+            <div style="display:flex; gap:10px;">
+              <div style="flex:1;">
+                <label class="form-label">Issue Date</label>
+                <input class="form-input" type="text" placeholder="MM/DD/YYYY">
+              </div>
+              <div style="flex:1;">
+                <label class="form-label">Expiration Date</label>
+                <input class="form-input" type="text" placeholder="MM/DD/YYYY">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Alert -->
+        <div class="stagger-item d5" style="display:flex; align-items:flex-start; gap:10px; padding:14px 16px; background:#EFF4FF; border:1px solid rgba(10,22,40,0.1); border-radius:12px;">
+          <i class="fas fa-circle-info" style="font-size:14px; color:#2563EB; margin-top:1px; flex-shrink:0;"></i>
+          <span style="font-size:0.78rem; color:#0A1628; font-weight:500; line-height:1.5;">This information is used only for IRS identity verification and is not stored beyond the filing process.</span>
+        </div>
+
+        <!-- Continue Button -->
+        <div class="stagger-item d6" style="padding-top:8px;">
+          <button class="btn btn-primary" style="font-size:0.95rem; font-weight:700; padding:16px 28px;">
+            Continue
+            <i class="fas fa-arrow-right" style="font-size:14px;"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'"><i class="fas fa-house"></i><span>Home</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'"><i class="fas fa-headset"></i><span>Expert</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'"><i class="fas fa-scale-balanced"></i><span>Resolve</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'"><i class="fas fa-folder"></i><span>Cases</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'"><i class="fas fa-user"></i><span>Account</span></button>
+    </div>
+  </div>
+
+  <script>
+    function moveToNext(el) {
+      if (el.value.length === 1) {
+        const next = el.nextElementSibling;
+        if (next && next.classList.contains('pin-digit')) {
+          next.focus();
+        }
+      }
+    }
+  </script>
+</body>
+</html>

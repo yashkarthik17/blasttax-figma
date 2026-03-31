@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax — Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+          'glow-blue': 'none',
+          'glow-green': 'none',
+        },
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <style>
+    /* Carousel */
+    .carousel-container {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 32px;
+      text-align: center;
+    }
+
+    /* Illustration circles */
+    .illustration-circle {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .illustration-circle::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: breathe 6s ease-in-out infinite;
+    }
+    .illustration-circle i {
+      font-size: 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide-1 .illustration-circle {
+      background: #EFF4FF;
+    }
+    .slide-1 .illustration-circle::before {
+      background: rgba(10,22,40,0.06);
+    }
+    .slide-1 .illustration-circle i { color: #0A1628; }
+
+    .slide-2 .illustration-circle {
+      background: #F5F0FF;
+    }
+    .slide-2 .illustration-circle::before {
+      background: rgba(124,58,237,0.06);
+    }
+    .slide-2 .illustration-circle i { color: #7C3AED; }
+
+    .slide-3 .illustration-circle {
+      background: #E6F9EE;
+    }
+    .slide-3 .illustration-circle::before {
+      background: rgba(0,166,81,0.06);
+    }
+    .slide-3 .illustration-circle i { color: #00A651; }
+
+    /* Dots */
+    .dot-indicators {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--color-border);
+      transition: all 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .dot.active {
+      width: 28px;
+      background: var(--brand-blue);
+    }
+
+    /* Floating shapes — hidden for flat design */
+    .bg-float-shape {
+      display: none;
+    }
+
+    /* Fade up animation for slide content */
+    .slide-content {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .slide-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-5" style="background: #F1F5F9;">
+
+  <!-- Phone Frame -->
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen" style="position: relative;">
+      <!-- Floating background shapes -->
+      <div class="floating-shapes">
+        <div class="float-shape float-shape-1" style="display:none"></div>
+        <div class="float-shape float-shape-2" style="display:none"></div>
+        <div class="float-shape float-shape-3" style="display:none"></div>
+      </div>
+
+      <!-- Skip link (top-right) -->
+      <div style="position:relative; z-index:5; display:flex; justify-content:flex-end; padding:12px 20px 0;">
+        <button id="skipBtn" class="btn-ghost" style="font-size:14px; font-weight:600; color:var(--color-muted-light); padding:8px 16px;">
+          Skip
+        </button>
+      </div>
+
+      <!-- Carousel -->
+      <div class="carousel-container" style="position:relative; z-index:2;">
+        <div class="carousel-track" id="carouselTrack">
+
+          <!-- Slide 1 -->
+          <div class="carousel-slide slide-1">
+            <div class="slide-content visible">
+              <div class="illustration-circle">
+                <i class="fas fa-search-dollar"></i>
+              </div>
+              <h2 style="font-size:1.5rem; font-weight:800; color:var(--color-foreground); line-height:1.25; margin-bottom:12px;">
+                Understand Your Tax Debt
+              </h2>
+              <p style="font-size:0.9375rem; color:var(--color-muted); line-height:1.6; max-width:280px;">
+                We'll analyze your situation and find the best path forward
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-slide slide-2">
+            <div class="slide-content">
+              <div class="illustration-circle">
+                <i class="fas fa-wand-magic-sparkles"></i>
+              </div>
+              <h2 style="font-size:1.5rem; font-weight:800; color:var(--color-foreground); line-height:1.25; margin-bottom:12px;">
+                AI-Powered Analysis
+              </h2>
+              <p style="font-size:0.9375rem; color:var(--color-muted); line-height:1.6; max-width:280px;">
+                Our smart engine evaluates 13+ resolution strategies to find your best option
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-slide slide-3">
+            <div class="slide-content">
+              <div class="illustration-circle">
+                <i class="fas fa-headset"></i>
+              </div>
+              <h2 style="font-size:1.5rem; font-weight:800; color:var(--color-foreground); line-height:1.25; margin-bottom:12px;">
+                Expert Support
+              </h2>
+              <p style="font-size:0.9375rem; color:var(--color-muted); line-height:1.6; max-width:280px;">
+                Connect with licensed tax professionals when you need them
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom section: dots + button -->
+      <div style="position:relative; z-index:5; padding:0 24px 40px; flex-shrink:0;">
+        <!-- Dot indicators -->
+        <div class="dot-indicators" id="dotIndicators">
+          <div class="dot active" data-index="0"></div>
+          <div class="dot" data-index="1"></div>
+          <div class="dot" data-index="2"></div>
+        </div>
+
+        <!-- Next / Get Started button -->
+        <button id="ctaBtn" class="btn btn-primary" style="font-size:1rem; padding:16px 28px;">
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const track = document.getElementById('carouselTrack');
+    const dots = document.querySelectorAll('.dot');
+    const slides = document.querySelectorAll('.slide-content');
+    const ctaBtn = document.getElementById('ctaBtn');
+    const skipBtn = document.getElementById('skipBtn');
+    let currentSlide = 0;
+    const totalSlides = 3;
+
+    function goToSlide(index) {
+      // Clamp
+      if (index < 0) index = 0;
+      if (index >= totalSlides) index = totalSlides - 1;
+
+      currentSlide = index;
+      track.style.transform = `translateX(-${index * 100}%)`;
+
+      // Update dots
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+
+      // Animate slide content
+      slides.forEach((s, i) => {
+        if (i === index) {
+          setTimeout(() => s.classList.add('visible'), 150);
+        } else {
+          s.classList.remove('visible');
+        }
+      });
+
+      // Update button text
+      if (index === totalSlides - 1) {
+        ctaBtn.textContent = 'Get Started';
+        ctaBtn.style.background = '#00A651';
+        skipBtn.style.opacity = '0';
+        skipBtn.style.pointerEvents = 'none';
+      } else {
+        ctaBtn.textContent = 'Next';
+        ctaBtn.style.background = '#0A1628';
+        skipBtn.style.opacity = '1';
+        skipBtn.style.pointerEvents = 'auto';
+      }
+    }
+
+    ctaBtn.addEventListener('click', () => {
+      if (currentSlide < totalSlides - 1) {
+        goToSlide(currentSlide + 1);
+      } else {
+        // Navigate to first onboarding screen
+        window.location.href = '05-onboarding-name.html';
+      }
+    });
+
+    skipBtn.addEventListener('click', () => {
+      window.location.href = '05-onboarding-name.html';
+    });
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    track.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    track.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) goToSlide(currentSlide + 1);
+        else goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    // Dot click
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => goToSlide(i));
+      dot.style.cursor = 'pointer';
+    });
+  </script>
+
+</body>
+</html>

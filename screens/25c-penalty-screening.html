@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Penalty Screening</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .penalty-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: none;
+      opacity: 0;
+      transform: translateY(12px);
+      margin-bottom: 12px;
+    }
+
+    .penalty-card.animate-in {
+      animation: cardIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .penalty-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .penalty-row + .penalty-row {
+      border-top: 1px solid var(--color-border);
+    }
+
+    .tc-badge {
+      display: inline-flex;
+      padding: 2px 8px;
+      background: var(--color-surface-alt);
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--color-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-foreground);
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+      text-align: right;
+    }
+
+    .field-input:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: 0 0 0 2px rgba(10, 22, 40, 0.06);
+    }
+
+    .field-input::placeholder {
+      color: var(--color-placeholder);
+      font-weight: 400;
+    }
+
+    .field-input-date {
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-foreground);
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .field-input-date:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: 0 0 0 2px rgba(10, 22, 40, 0.06);
+    }
+
+    .fta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .fta-row + .fta-row {
+      border-top: 1px solid var(--color-border);
+    }
+
+    .success-card {
+      background: #ECFDF5;
+      border: 1.5px solid var(--color-success-border);
+      border-radius: 16px;
+      padding: 18px;
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+    }
+
+    .success-card.animate-in {
+      animation: successPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes successPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .savings-amount {
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: #00A651;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+
+    .year-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: var(--brand-blue-light);
+      color: var(--brand-blue);
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tc-codes-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .penalty-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--color-border-strong);
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+      background: white;
+    }
+
+    .penalty-checkbox.checked {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+    }
+
+    .penalty-checkbox.checked::after {
+      content: '';
+      width: 6px;
+      height: 10px;
+      border: 2px solid white;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg);
+      margin-top: -2px;
+    }
+
+    .dates-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .date-row label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+      min-width: 90px;
+    }
+
+    .year-savings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: white;
+      border: 1px solid var(--color-success-border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Progress Bar -->
+      <div style="padding: 0 20px;">
+        <div class="progress-bar-wrapper" style="margin-top: 4px;">
+          <div class="progress-bar-fill" style="width: 25%;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+          <span style="font-size: 12px; font-weight: 600; color: var(--color-muted-light);">Step 2 of 6</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--brand-blue);">Penalty Analysis</span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="padding-top: 16px;">
+        <!-- Heading -->
+        <div style="margin-bottom: 16px; opacity: 0; animation: fadeInUp 0.5s 0.2s ease forwards;">
+          <h1 style="font-size: 1.3rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">
+            Let's check your penalty history
+          </h1>
+          <p style="font-size: 13px; color: var(--color-muted-light); margin-top: 4px; line-height: 1.5;">
+            Edit amounts if needed. Select penalties to request abatement for.
+          </p>
+        </div>
+
+        <!-- 2022 Penalty Card -->
+        <div class="penalty-card" id="pc1">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span class="year-badge"><i class="fa-solid fa-calendar" style="font-size: 10px;"></i> 2022</span>
+            <span style="font-size: 11px; font-weight: 600; color: var(--color-muted-light);">Penalties Only</span>
+          </div>
+
+          <!-- FTF Penalty -->
+          <div class="penalty-row">
+            <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
+              <div class="penalty-checkbox checked" onclick="this.classList.toggle('checked')" data-penalty="2022-ftf"></div>
+              <span class="tc-badge">TC 166</span>
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Failure to File</span>
+            </div>
+            <input type="text" class="field-input" value="$3,200" placeholder="$0" style="max-width: 90px;">
+          </div>
+
+          <!-- FTP Penalty -->
+          <div class="penalty-row">
+            <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
+              <div class="penalty-checkbox checked" onclick="this.classList.toggle('checked')" data-penalty="2022-ftp"></div>
+              <span class="tc-badge">TC 170</span>
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Failure to Pay</span>
+            </div>
+            <input type="text" class="field-input" value="$2,100" placeholder="$0" style="max-width: 90px;">
+          </div>
+
+          <!-- Interest row (not abatable, display only) -->
+          <div class="penalty-row" style="opacity: 0.6;">
+            <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
+              <div style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fa-solid fa-ban" style="font-size: 12px; color: var(--color-muted-light);"></i>
+              </div>
+              <span class="tc-badge">TC 276</span>
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-muted);">Interest</span>
+            </div>
+            <span style="font-size: 13px; font-weight: 700; color: var(--color-muted);">$1,890</span>
+          </div>
+          <div style="padding: 4px 0 0 28px;">
+            <span style="font-size: 11px; color: var(--color-muted-light); font-style: italic;">Interest is not abatable</span>
+          </div>
+
+          <!-- Penalty Assessment Dates -->
+          <div class="dates-section">
+            <div style="font-size: 11px; font-weight: 700; color: var(--color-muted-light); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Penalty Assessment Dates</div>
+            <div class="date-row">
+              <label>FTF (TC 166)</label>
+              <input type="date" class="field-input-date" value="2023-04-18">
+            </div>
+            <div class="date-row">
+              <label>FTP (TC 170)</label>
+              <input type="date" class="field-input-date" value="2023-04-18">
+            </div>
+          </div>
+        </div>
+
+        <!-- 2023 Penalty Card -->
+        <div class="penalty-card" id="pc2">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span class="year-badge"><i class="fa-solid fa-calendar" style="font-size: 10px;"></i> 2023</span>
+            <span style="font-size: 11px; font-weight: 600; color: var(--color-muted-light);">Penalties Only</span>
+          </div>
+
+          <!-- FTP Penalty -->
+          <div class="penalty-row">
+            <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
+              <div class="penalty-checkbox checked" onclick="this.classList.toggle('checked')" data-penalty="2023-ftp"></div>
+              <span class="tc-badge">TC 170</span>
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Failure to Pay</span>
+            </div>
+            <input type="text" class="field-input" value="$800" placeholder="$0" style="max-width: 90px;">
+          </div>
+
+          <!-- Interest row (not abatable, display only) -->
+          <div class="penalty-row" style="opacity: 0.6;">
+            <div style="display: flex; align-items: center; gap: 8px; flex: 1;">
+              <div style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fa-solid fa-ban" style="font-size: 12px; color: var(--color-muted-light);"></i>
+              </div>
+              <span class="tc-badge">TC 276</span>
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-muted);">Interest</span>
+            </div>
+            <span style="font-size: 13px; font-weight: 700; color: var(--color-muted);">$650</span>
+          </div>
+          <div style="padding: 4px 0 0 28px;">
+            <span style="font-size: 11px; color: var(--color-muted-light); font-style: italic;">Interest is not abatable</span>
+          </div>
+
+          <!-- Penalty Assessment Dates -->
+          <div class="dates-section">
+            <div style="font-size: 11px; font-weight: 700; color: var(--color-muted-light); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Penalty Assessment Dates</div>
+            <div class="date-row">
+              <label>FTP (TC 170)</label>
+              <input type="date" class="field-input-date" value="2024-04-16">
+            </div>
+          </div>
+        </div>
+
+        <!-- FTA Eligibility Check -->
+        <div class="penalty-card" id="pc3">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 32px; height: 32px; border-radius: 10px; background: var(--color-info-light); display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-shield-halved" style="font-size: 14px; color: var(--color-info);"></i>
+            </div>
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">FTA Eligibility Check</span>
+          </div>
+
+          <div class="fta-row">
+            <div>
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">3-Year Clean History?</span>
+              <div style="font-size: 11px; color: var(--color-success); font-weight: 600; margin-top: 2px;">
+                <i class="fa-solid fa-check" style="font-size: 10px;"></i> No penalties in 2019-2021
+              </div>
+            </div>
+            <span class="badge badge-success">Yes</span>
+          </div>
+
+          <div class="fta-row">
+            <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">All Returns Filed?</span>
+            <span class="badge badge-success"><i class="fa-solid fa-check" style="font-size: 9px;"></i> Yes</span>
+          </div>
+
+          <div class="fta-row">
+            <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Current on Payments?</span>
+            <span class="badge badge-success"><i class="fa-solid fa-check" style="font-size: 9px;"></i> Yes</span>
+          </div>
+
+          <!-- Interest not eligible note -->
+          <div style="margin-top: 8px; padding: 10px 12px; background: var(--color-warning-light); border-radius: 10px; border-left: 3px solid var(--color-warning);">
+            <div style="font-size: 12px; font-weight: 600; color: #92400E;">
+              <i class="fa-solid fa-circle-info" style="font-size: 10px;"></i>
+              Note: Interest cannot be abated through FTA
+            </div>
+          </div>
+        </div>
+
+        <!-- FTA Results — Per-Year Savings -->
+        <div class="success-card" id="successCard">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: #00A651; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+              <i class="fa-solid fa-party-horn" style="font-size: 18px; color: white;"></i>
+            </div>
+            <div>
+              <div style="font-size: 14px; font-weight: 800; color: #065F46;">You qualify for First-Time Abatement!</div>
+              <div style="font-size: 11px; color: #059669;">Based on your clean compliance history</div>
+            </div>
+          </div>
+
+          <!-- Per-year FTA savings -->
+          <div style="font-size: 11px; font-weight: 700; color: #065F46; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Eligible Savings Per Year</div>
+
+          <div class="year-savings-row">
+            <div>
+              <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">2022</span>
+              <span style="font-size: 11px; color: var(--color-muted-light); margin-left: 4px;">FTF + FTP</span>
+            </div>
+            <span class="savings-amount" style="font-size: 1.1rem;">$3,200</span>
+          </div>
+
+          <div class="year-savings-row">
+            <div>
+              <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">2023</span>
+              <span style="font-size: 11px; color: var(--color-muted-light); margin-left: 4px;">FTP</span>
+            </div>
+            <span class="savings-amount" style="font-size: 1.1rem;">$800</span>
+          </div>
+
+          <!-- FTA application note -->
+          <div style="margin-top: 10px; padding: 10px 12px; background: rgba(255,255,255,0.7); border-radius: 8px;">
+            <div style="font-size: 11px; color: #065F46; font-weight: 600;">
+              <i class="fa-solid fa-lightbulb" style="font-size: 10px; color: var(--color-warning);"></i>
+              FTA applies to the most recent eligible year first
+            </div>
+          </div>
+
+          <!-- Total -->
+          <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--color-success-border); text-align: center;">
+            <div style="font-size: 11px; font-weight: 600; color: #059669; text-transform: uppercase; letter-spacing: 0.06em;">Total Potential Savings</div>
+            <div class="savings-amount">$4,000</div>
+          </div>
+        </div>
+
+        <!-- Form 843 Selection Section -->
+        <div class="penalty-card" id="pc4">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 32px; height: 32px; border-radius: 10px; background: var(--brand-blue-light); display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-file-pen" style="font-size: 14px; color: var(--brand-blue);"></i>
+            </div>
+            <div>
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Form 843 Penalty Selection</span>
+              <div style="font-size: 11px; color: var(--color-muted-light);">Select which penalties to request abatement for</div>
+            </div>
+          </div>
+
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-muted-light); margin-bottom: 6px;">2022</div>
+          <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div class="penalty-checkbox checked" onclick="this.classList.toggle('checked')" data-form843="2022-ftf"></div>
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Failure to File (TC 166) - $3,200</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div class="penalty-checkbox checked" onclick="this.classList.toggle('checked')" data-form843="2022-ftp"></div>
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Failure to Pay (TC 170) - $2,100</span>
+            </div>
+          </div>
+
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-muted-light); margin-bottom: 6px;">2023</div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div class="penalty-checkbox checked" onclick="this.classList.toggle('checked')" data-form843="2023-ftp"></div>
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Failure to Pay (TC 170) - $800</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TC Code References -->
+        <div style="margin-top: 4px; opacity: 0; animation: fadeInUp 0.5s 1.8s ease forwards;">
+          <div style="font-size: 11px; font-weight: 600; color: var(--color-muted-light); margin-bottom: 6px;">Transaction Codes Referenced</div>
+          <div class="tc-codes-row">
+            <span class="tc-badge">TC 160</span>
+            <span class="tc-badge">TC 166</span>
+            <span class="tc-badge">TC 170</span>
+            <span class="tc-badge">TC 171</span>
+            <span class="tc-badge">TC 270</span>
+            <span class="tc-badge">TC 276</span>
+          </div>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1; min-height: 16px;"></div>
+
+        <!-- Continue -->
+        <div style="padding: 12px 0 20px; opacity: 0; animation: fadeInUp 0.5s 2.0s ease forwards;">
+          <button class="btn btn-primary" onclick="window.location.href='25d-household-info.html'" style="font-size: 15px; padding: 16px 28px;">
+            Continue
+            <i class="fa-solid fa-arrow-right" style="font-size: 13px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Stagger penalty card animations
+    const cards = document.querySelectorAll('.penalty-card');
+    cards.forEach((card, index) => {
+      setTimeout(() => {
+        card.classList.add('animate-in');
+      }, 400 + (index * 200));
+    });
+
+    // Success card animation
+    const successCard = document.getElementById('successCard');
+    setTimeout(() => {
+      successCard.classList.add('animate-in');
+    }, 1200);
+  </script>
+</body>
+</html>

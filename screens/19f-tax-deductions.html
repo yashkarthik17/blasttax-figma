@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Deductions</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+
+    /* Option card */
+    .option-card {
+      background: white;
+      border: 2px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .option-card:hover {
+      border-color: rgba(10,22,40,0.2);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .option-card.selected {
+      border-color: #0A1628;
+      background: #FFFFFF;
+    }
+    .option-card.selected::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #0A1628;
+    }
+
+    /* Radio dot */
+    .radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #D5D5E0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card.selected .radio-dot {
+      border-color: #0A1628;
+      background: #0A1628;
+    }
+    .radio-dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .option-card.selected .radio-dot::after {
+      opacity: 1;
+    }
+
+    /* Form input */
+    .form-input {
+      width: 100%;
+      padding: 12px 16px 12px 28px;
+      background: white;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0A1628;
+      outline: none;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-sizing: border-box;
+    }
+    .form-input:focus {
+      border-color: #0A1628;
+      box-shadow: 0 0 0 3px rgba(10,22,40,0.08);
+    }
+    .form-input::placeholder {
+      color: #CBD5E1;
+      font-weight: 400;
+    }
+
+    /* Currency input wrapper */
+    .currency-wrap {
+      position: relative;
+    }
+    .currency-wrap::before {
+      content: '$';
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #94A3B8;
+      z-index: 1;
+    }
+
+    /* Itemized field */
+    .itemized-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .itemized-field:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header stagger-item d1">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Filing 2025</span>
+        <div style="font-size:0.75rem; font-weight:600; color:#94A3B8;">Step 4/6</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="stagger-item d1" style="padding:0 20px 8px;">
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill" style="width:66.6%;"></div>
+        </div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom:40px; gap:16px;">
+
+        <!-- Title -->
+        <div class="stagger-item d2" style="padding-top:4px;">
+          <h1 style="font-size:1.4rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; margin-bottom:6px;">Deductions</h1>
+          <p style="font-size:0.85rem; color:#94A3B8; font-weight:400; line-height:1.5;">Choose your deduction method</p>
+        </div>
+
+        <!-- Standard Deduction Option -->
+        <div class="option-card selected stagger-item d3" id="standard-card" onclick="selectDeduction('standard')">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div class="radio-dot" style="margin-top:2px;"></div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+                <span style="font-size:0.92rem; font-weight:800; color:#0A1628;">Standard Deduction</span>
+                <span style="font-size:1rem; font-weight:900; color:#0A1628;">$14,600</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+                <span style="padding:3px 8px; background:#E6F9EE; border-radius:9999px; font-size:0.62rem; font-weight:700; color:#00A651;">RECOMMENDED</span>
+                <span style="font-size:0.68rem; color:#94A3B8; font-weight:500;">for single filers</span>
+              </div>
+              <p style="font-size:0.76rem; color:#94A3B8; line-height:1.5; margin:0;">Most taxpayers choose this. It's simpler and often results in a larger deduction.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Itemized Deduction Option -->
+        <div class="option-card stagger-item d4" id="itemized-card" onclick="selectDeduction('itemized')">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div class="radio-dot" style="margin-top:2px;"></div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+                <span style="font-size:0.92rem; font-weight:800; color:#0A1628;">Itemized Deductions</span>
+              </div>
+              <p style="font-size:0.76rem; color:#94A3B8; line-height:1.5; margin:0;">If your itemized deductions exceed the standard deduction amount.</p>
+            </div>
+          </div>
+
+          <!-- Itemized Detail (expanded when selected) -->
+          <div id="itemized-details" style="display:none; margin-top:16px; padding-top:14px; border-top:1px solid #E2E8F0;">
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <div class="itemized-field">
+                <div style="flex:1;">
+                  <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Medical expenses</div>
+                  <div style="font-size:0.65rem; color:#94A3B8;">Exceeding 7.5% AGI</div>
+                </div>
+                <div class="currency-wrap" style="width:110px;">
+                  <input class="form-input itemized-input" type="text" placeholder="0.00" oninput="calcItemized()" style="font-size:0.82rem; padding:10px 12px 10px 24px;">
+                </div>
+              </div>
+              <div class="itemized-field">
+                <div style="flex:1;">
+                  <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">State/local taxes</div>
+                  <div style="font-size:0.65rem; color:#94A3B8;">SALT, max $10,000</div>
+                </div>
+                <div class="currency-wrap" style="width:110px;">
+                  <input class="form-input itemized-input" type="text" placeholder="0.00" oninput="calcItemized()" style="font-size:0.82rem; padding:10px 12px 10px 24px;">
+                </div>
+              </div>
+              <div class="itemized-field">
+                <div style="flex:1;">
+                  <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Mortgage interest</div>
+                </div>
+                <div class="currency-wrap" style="width:110px;">
+                  <input class="form-input itemized-input" type="text" placeholder="0.00" oninput="calcItemized()" style="font-size:0.82rem; padding:10px 12px 10px 24px;">
+                </div>
+              </div>
+              <div class="itemized-field">
+                <div style="flex:1;">
+                  <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Charitable contributions</div>
+                </div>
+                <div class="currency-wrap" style="width:110px;">
+                  <input class="form-input itemized-input" type="text" placeholder="0.00" oninput="calcItemized()" style="font-size:0.82rem; padding:10px 12px 10px 24px;">
+                </div>
+              </div>
+              <div class="itemized-field">
+                <div style="flex:1;">
+                  <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Other deductions</div>
+                </div>
+                <div class="currency-wrap" style="width:110px;">
+                  <input class="form-input itemized-input" type="text" placeholder="0.00" oninput="calcItemized()" style="font-size:0.82rem; padding:10px 12px 10px 24px;">
+                </div>
+              </div>
+            </div>
+            <!-- Total -->
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0 0; margin-top:8px; border-top:2px solid #E2E8F0;">
+              <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">Total Itemized</span>
+              <span id="itemized-total" style="font-size:1rem; font-weight:900; color:#0A1628;">$0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison -->
+        <div class="stagger-item d5" id="comparison-card" style="display:none; background:#EFF4FF; border-radius:14px; padding:16px;">
+          <div style="font-size:0.72rem; font-weight:700; color:#0A1628; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px;">Comparison</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div>
+              <div style="font-size:0.78rem; font-weight:600; color:#64748B;">Standard</div>
+              <div style="font-size:1.1rem; font-weight:800; color:#0A1628;">$14,600</div>
+            </div>
+            <div style="font-size:0.78rem; font-weight:600; color:#94A3B8;">vs</div>
+            <div style="text-align:right;">
+              <div style="font-size:0.78rem; font-weight:600; color:#64748B;">Itemized</div>
+              <div id="compare-itemized" style="font-size:1.1rem; font-weight:800; color:#0A1628;">$0</div>
+            </div>
+          </div>
+          <div id="recommendation" style="padding:8px 12px; background:rgba(0,166,81,0.1); border-radius:8px; text-align:center;">
+            <span style="font-size:0.75rem; font-weight:700; color:#00A651;">
+              <i class="fas fa-circle-check" style="font-size:10px;"></i>
+              Standard deduction saves you more
+            </span>
+          </div>
+        </div>
+
+        <!-- Continue Button -->
+        <div class="stagger-item d6" style="padding-top:8px;">
+          <button class="btn btn-primary" style="font-size:0.95rem; font-weight:700; padding:16px 28px;">
+            Continue
+            <i class="fas fa-arrow-right" style="font-size:14px;"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'"><i class="fas fa-house"></i><span>Home</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'"><i class="fas fa-headset"></i><span>Expert</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'"><i class="fas fa-scale-balanced"></i><span>Resolve</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'"><i class="fas fa-folder"></i><span>Cases</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'"><i class="fas fa-user"></i><span>Account</span></button>
+    </div>
+  </div>
+
+  <script>
+    function selectDeduction(type) {
+      const standardCard = document.getElementById('standard-card');
+      const itemizedCard = document.getElementById('itemized-card');
+      const itemizedDetails = document.getElementById('itemized-details');
+      const comparisonCard = document.getElementById('comparison-card');
+
+      if (type === 'standard') {
+        standardCard.classList.add('selected');
+        itemizedCard.classList.remove('selected');
+        itemizedDetails.style.display = 'none';
+        comparisonCard.style.display = 'none';
+      } else {
+        itemizedCard.classList.add('selected');
+        standardCard.classList.remove('selected');
+        itemizedDetails.style.display = 'block';
+        comparisonCard.style.display = 'block';
+      }
+    }
+
+    function calcItemized() {
+      const inputs = document.querySelectorAll('.itemized-input');
+      let total = 0;
+      inputs.forEach(input => {
+        const val = parseFloat(input.value.replace(/,/g, '')) || 0;
+        total += val;
+      });
+      document.getElementById('itemized-total').textContent = '$' + total.toLocaleString();
+      document.getElementById('compare-itemized').textContent = '$' + total.toLocaleString();
+
+      const rec = document.getElementById('recommendation');
+      if (total > 14600) {
+        rec.innerHTML = '<span style="font-size:0.75rem; font-weight:700; color:#0A1628;"><i class="fas fa-circle-check" style="font-size:10px;"></i> Itemized deductions save you more</span>';
+        rec.style.background = 'rgba(10,22,40,0.1)';
+      } else {
+        rec.innerHTML = '<span style="font-size:0.75rem; font-weight:700; color:#00A651;"><i class="fas fa-circle-check" style="font-size:10px;"></i> Standard deduction saves you more</span>';
+        rec.style.background = 'rgba(0,166,81,0.1)';
+      }
+    }
+  </script>
+</body>
+</html>

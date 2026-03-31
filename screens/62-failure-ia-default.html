@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - IA Default</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+
+    .timeline-step {
+      display: flex;
+      gap: 14px;
+      position: relative;
+      padding-bottom: 14px;
+    }
+    .timeline-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background: var(--color-border);
+    }
+    .timeline-step.warn:not(:last-child)::after {
+      background: #F59E0B;
+    }
+    .timeline-step.danger:not(:last-child)::after {
+      background: #E63946;
+    }
+
+    .timeline-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .cure-action {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: white;
+      border: 1.5px solid var(--color-border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      margin-bottom: 8px;
+    }
+    .cure-action:hover {
+      border-color: var(--brand-blue);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .option-card-sm {
+      background: white;
+      border: 1.5px solid var(--color-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 8px;
+      transition: all 0.5s ease;
+    }
+    .option-card-sm:hover {
+      border-color: rgba(10, 22, 40, 0.2);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .countdown-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: #F59E0B 216deg);
+      position: relative;
+    }
+    .countdown-ring-inner {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">IA Default</span>
+        <div style="width: 40px;"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="gap: 14px; padding-bottom: 24px;">
+        <!-- Heading -->
+        <div class="stagger-item d1">
+          <h1 class="text-h1" style="margin-bottom: 4px; color: #F59E0B;">Your Installment Agreement is at Risk</h1>
+          <p class="text-body-sm text-muted-light">Action required within 30 days to prevent termination</p>
+        </div>
+
+        <!-- Default Trigger Card -->
+        <div class="card stagger-item d2" style="border-color: rgba(245, 166, 35, 0.4); background: #FFFBEB;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="countdown-ring">
+              <div class="countdown-ring-inner">
+                <div style="font-size: 18px; font-weight: 900; color: #F59E0B;">18</div>
+                <div style="font-size: 8px; font-weight: 700; color: #92400E; text-transform: uppercase;">days left</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size: 14px; font-weight: 700; color: #92400E;">Missed Payment</div>
+              <div style="font-size: 12px; color: #78350F; margin-top: 2px;">April 28, 2026 &mdash; $657 not received</div>
+              <div style="font-size: 11px; color: #92400E; margin-top: 4px; font-weight: 600;">
+                <i class="fa-solid fa-envelope" style="font-size: 10px; margin-right: 3px;"></i>
+                CP523 Notice received
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="card stagger-item d3" style="padding: 16px;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--color-placeholder); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;">
+            Default Timeline
+          </div>
+
+          <div class="timeline-step warn">
+            <div class="timeline-dot" style="background: #F59E0B; color: white;">
+              <i class="fa-solid fa-triangle-exclamation" style="font-size: 10px;"></i>
+            </div>
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: #92400E;">Default Trigger</div>
+              <div style="font-size: 10px; color: var(--color-muted);">Missed payment &mdash; Apr 28</div>
+            </div>
+          </div>
+
+          <div class="timeline-step danger">
+            <div class="timeline-dot" style="background: #E63946; color: white;">
+              <i class="fa-solid fa-envelope" style="font-size: 10px;"></i>
+            </div>
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: #991B1B;">CP523 Notice Sent</div>
+              <div style="font-size: 10px; color: var(--color-muted);">"Intent to Terminate IA"</div>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <div class="timeline-dot" style="background: #2563EB; color: white;">
+              <i class="fa-solid fa-clock" style="font-size: 10px;"></i>
+            </div>
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: #2563EB;">30-Day Cure Period</div>
+              <div style="font-size: 10px; color: var(--color-muted);">You have until <strong>May 28</strong> to fix this</div>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <div class="timeline-dot" style="background: var(--color-surface-alt); color: var(--color-placeholder); border: 2px solid var(--color-border);">
+              <i class="fa-solid fa-question" style="font-size: 10px;"></i>
+            </div>
+            <div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--color-muted-light);">Outcome</div>
+              <div style="font-size: 10px; color: var(--color-placeholder);">IA continues OR terminated (TC 971 AC 073)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How to Cure -->
+        <div class="stagger-item d4">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-placeholder); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;">
+            How to Cure (Within 30 Days)
+          </div>
+
+          <div class="cure-action">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #E6F9EE; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-credit-card" style="color: #00A651; font-size: 16px;"></i>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Make Missed Payment</div>
+              <div style="font-size: 11px; color: var(--color-muted);">Pay $657 to restore agreement</div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: var(--color-disabled); font-size: 12px;"></i>
+          </div>
+
+          <div class="cure-action">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #EFF4FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-phone" style="color: #0A1628; font-size: 16px;"></i>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Call IRS to Explain</div>
+              <div style="font-size: 11px; color: var(--color-muted);">800-829-1040 &mdash; Hardship exception</div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: var(--color-disabled); font-size: 12px;"></i>
+          </div>
+
+          <div class="cure-action">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #F5F0FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-file-signature" style="color: #7C3AED; font-size: 16px;"></i>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">File Form 9423 (CAP Appeal)</div>
+              <div style="font-size: 11px; color: var(--color-muted);">Formal Collection Appeals Program</div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: var(--color-disabled); font-size: 12px;"></i>
+          </div>
+        </div>
+
+        <!-- Protection Notice -->
+        <div class="alert alert-info stagger-item d5" style="border-radius: 14px;">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div style="font-size: 12px; line-height: 1.5;">
+            <strong>Protection:</strong> No levy for 90 days after CP523 notice. You have time to act.
+          </div>
+        </div>
+
+        <!-- If Terminated Options -->
+        <div class="card stagger-item d6">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-placeholder); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;">
+            If Agreement is Terminated
+          </div>
+
+          <div class="option-card-sm">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Reinstate Same IA</span>
+              <span class="badge badge-primary" style="font-size: 9px;">Fastest</span>
+            </div>
+            <div style="font-size: 11px; color: var(--color-muted); line-height: 1.4;">$89 online / $130 phone reinstatement fee</div>
+          </div>
+
+          <div class="option-card-sm">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Negotiate New IA</span>
+            </div>
+            <div style="font-size: 11px; color: var(--color-muted); line-height: 1.4;">New Form 9465 &mdash; may get different terms</div>
+          </div>
+
+          <div class="option-card-sm">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Switch to OIC or CNC</span>
+            </div>
+            <div style="font-size: 11px; color: var(--color-muted); line-height: 1.4;">If hardship justifies a different resolution path</div>
+          </div>
+
+          <div style="margin-top: 8px; padding: 8px 10px; background: rgba(230, 57, 70, 0.05); border-radius: 10px;">
+            <div style="font-size: 10px; color: #991B1B; line-height: 1.4;">
+              <i class="fa-solid fa-triangle-exclamation" style="font-size: 9px; margin-right: 3px;"></i>
+              TC 971 AC 073 = extra scrutiny on next attempt
+            </div>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="stagger-item d7" style="margin-top: 4px;">
+          <button class="btn btn-primary" style="margin-bottom: 10px;">
+            <i class="fa-solid fa-credit-card" style="font-size: 13px;"></i>
+            Make Payment Now
+          </button>
+          <button class="btn btn-outline">
+            <i class="fa-solid fa-phone" style="font-size: 13px;"></i>
+            Call IRS (800-829-1040)
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fa-solid fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>

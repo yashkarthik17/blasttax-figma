@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax — Dependents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+          'glow-blue': 'none',
+          'glow-green': 'none',
+        },
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <style>
+    .onboarding-header {
+      padding: 8px 20px 0;
+      flex-shrink: 0;
+    }
+    .onboarding-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: var(--color-surface-alt);
+      color: var(--color-foreground);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover { background: var(--color-border); }
+    .step-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+    }
+    .question-area {
+      padding: 24px 24px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .question-title {
+      font-size: 1.625rem;
+      font-weight: 800;
+      color: var(--color-foreground);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .question-subtitle {
+      font-size: 0.9375rem;
+      color: var(--color-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .options-area {
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .content-area {
+      padding: 0 24px;
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+      z-index: 2;
+    }
+    .yn-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: white;
+      border: 1.5px solid var(--color-border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      margin-bottom: 10px;
+    }
+    .yn-option:hover {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      transform: translateY(-1px);
+    }
+    .yn-option.selected {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      box-shadow: none;
+    }
+    .yn-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .yn-title {
+      flex: 1;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-foreground);
+    }
+    .yn-radio {
+      width: 22px; height: 22px;
+      border: 2px solid var(--color-border);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .yn-option.selected .yn-radio {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue);
+    }
+    .yn-option.selected .yn-radio::after {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    /* Counter */
+    .counter-section {
+      display: none;
+      margin-top: 20px;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .counter-section.visible {
+      display: block;
+      animation: fadeInUp 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .counter-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-foreground);
+      margin-bottom: 10px;
+    }
+    .counter-control {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .counter-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-border);
+      background: white;
+      color: var(--color-foreground);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .counter-btn:hover {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      color: var(--brand-blue);
+    }
+    .counter-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .counter-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+      min-width: 40px;
+      text-align: center;
+    }
+
+    /* Dependent cards */
+    .dependents-list {
+      display: none;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .dependents-list.visible {
+      display: block;
+    }
+    .dependent-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      animation: fadeInUp 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .dependent-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .dependent-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand-blue);
+    }
+    .dependent-remove {
+      font-size: 12px;
+      color: var(--color-muted-light);
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    .dependent-remove:hover {
+      background: var(--color-danger-light);
+      color: var(--color-danger);
+    }
+    .dep-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .dep-input-group { flex: 1; }
+    .dep-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .dep-input {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-foreground);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .dep-input::placeholder { color: var(--color-placeholder); font-weight: 400; }
+    .dep-input:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: 0 0 0 2px rgba(10,22,40,0.08);
+    }
+    .dep-select {
+      width: 100%;
+      padding: 10px 30px 10px 12px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-foreground);
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394A3B8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dep-select:focus {
+      border-color: var(--brand-blue);
+      background-color: white;
+      box-shadow: 0 0 0 2px rgba(10,22,40,0.08);
+    }
+
+    /* Add button */
+    .add-dependent-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      border: 2px dashed var(--color-border);
+      border-radius: 14px;
+      background: transparent;
+      color: var(--color-muted);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .add-dependent-btn.visible {
+      display: flex;
+    }
+    .add-dependent-btn:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+      background: rgba(10,22,40,0.02);
+    }
+    .add-dependent-btn i {
+      font-size: 14px;
+    }
+
+    .bottom-action {
+      padding: 16px 24px 40px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-5" style="background: #F1F5F9;">
+
+  <div class="phone-frame">
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen" style="position:relative;">
+      <div class="floating-shapes">
+        <div class="float-shape float-shape-1" style="display:none"></div>
+        <div class="float-shape float-shape-2" style="display:none"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="onboarding-header">
+        <div class="onboarding-nav">
+          <button class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <span class="step-label">Step 5 of 9</span>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill" style="width: 56%;"></div>
+        </div>
+      </div>
+
+      <!-- Question -->
+      <div class="question-area anim-fade-up">
+        <h1 class="question-title">Do you have any dependents?</h1>
+        <p class="question-subtitle">Dependents affect your allowable expenses and resolution eligibility</p>
+      </div>
+
+      <!-- Yes / No options -->
+      <div class="options-area">
+        <div class="yn-option anim-fade-up stagger-1" data-value="yes" onclick="selectYN(this)">
+          <div class="yn-icon" style="background:#E6F9EE; color:#00A651;">
+            <i class="fas fa-check"></i>
+          </div>
+          <span class="yn-title">Yes, I have dependents</span>
+          <div class="yn-radio"></div>
+        </div>
+        <div class="yn-option anim-fade-up stagger-2" data-value="no" onclick="selectYN(this)">
+          <div class="yn-icon" style="background:#F8FAFC; color:#94A3B8;">
+            <i class="fas fa-xmark"></i>
+          </div>
+          <span class="yn-title">No dependents</span>
+          <div class="yn-radio"></div>
+        </div>
+      </div>
+
+      <!-- Counter (shown when Yes) -->
+      <div class="counter-section" id="counterSection">
+        <div class="counter-label" style="text-align:center;">How many dependents?</div>
+        <div class="counter-control">
+          <button class="counter-btn" id="minusBtn" onclick="changeCount(-1)" disabled>
+            <i class="fas fa-minus"></i>
+          </button>
+          <span class="counter-value" id="countValue">1</span>
+          <button class="counter-btn" id="plusBtn" onclick="changeCount(1)">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dependent cards -->
+      <div class="dependents-list" id="dependentsList">
+        <!-- Cards inserted here by JS -->
+      </div>
+
+      <!-- Add another button -->
+      <div style="padding:0 24px; position:relative; z-index:2;">
+        <button class="add-dependent-btn" id="addMoreBtn" onclick="addDependent()">
+          <i class="fas fa-plus"></i>
+          <span>Add another dependent</span>
+        </button>
+      </div>
+
+      <!-- Continue -->
+      <div class="bottom-action">
+        <button class="btn btn-primary" id="continueBtn" style="font-size:1rem; padding:16px 28px; opacity:0.5; pointer-events:none;" onclick="window.location.href='08d-onboarding-income.html'">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Context-aware back navigation
+    document.getElementById('backBtn').addEventListener('click', () => {
+      const filingStatus = localStorage.getItem('filing_status');
+      if (filingStatus === 'mfj' || filingStatus === 'mfs') {
+        window.location.href = '08b-onboarding-spouse.html';
+      } else {
+        window.location.href = '08-onboarding-filing.html';
+      }
+    });
+
+    let selectedYN = null;
+    let depCount = 1;
+    const continueBtn = document.getElementById('continueBtn');
+    const counterSection = document.getElementById('counterSection');
+    const dependentsList = document.getElementById('dependentsList');
+    const addMoreBtn = document.getElementById('addMoreBtn');
+
+    function selectYN(el) {
+      document.querySelectorAll('.yn-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedYN = el.dataset.value;
+
+      if (selectedYN === 'yes') {
+        counterSection.classList.add('visible');
+        dependentsList.classList.add('visible');
+        addMoreBtn.classList.add('visible');
+        renderDependents();
+      } else {
+        counterSection.classList.remove('visible');
+        dependentsList.classList.remove('visible');
+        addMoreBtn.classList.remove('visible');
+      }
+
+      continueBtn.style.opacity = '1';
+      continueBtn.style.pointerEvents = 'auto';
+    }
+
+    function changeCount(delta) {
+      depCount = Math.max(1, Math.min(10, depCount + delta));
+      document.getElementById('countValue').textContent = depCount;
+      document.getElementById('minusBtn').disabled = depCount <= 1;
+      document.getElementById('plusBtn').disabled = depCount >= 10;
+      renderDependents();
+    }
+
+    function addDependent() {
+      depCount++;
+      document.getElementById('countValue').textContent = depCount;
+      document.getElementById('minusBtn').disabled = depCount <= 1;
+      document.getElementById('plusBtn').disabled = depCount >= 10;
+      renderDependents();
+    }
+
+    function removeDependent(index) {
+      if (depCount <= 1) return;
+      depCount--;
+      document.getElementById('countValue').textContent = depCount;
+      document.getElementById('minusBtn').disabled = depCount <= 1;
+      renderDependents();
+    }
+
+    function renderDependents() {
+      let html = '';
+      for (let i = 0; i < depCount; i++) {
+        html += `
+          <div class="dependent-card">
+            <div class="dependent-card-header">
+              <span class="dependent-card-title">Dependent ${i + 1}</span>
+              ${depCount > 1 ? `<button class="dependent-remove" onclick="removeDependent(${i})"><i class="fas fa-trash-alt"></i> Remove</button>` : ''}
+            </div>
+            <div class="dep-row">
+              <div class="dep-input-group">
+                <label class="dep-label">First Name</label>
+                <input type="text" class="dep-input" placeholder="First">
+              </div>
+              <div class="dep-input-group">
+                <label class="dep-label">Last Name</label>
+                <input type="text" class="dep-input" placeholder="Last">
+              </div>
+            </div>
+            <div class="dep-row">
+              <div class="dep-input-group">
+                <label class="dep-label">Relationship</label>
+                <select class="dep-select">
+                  <option value="" disabled selected>Select</option>
+                  <option>Son</option>
+                  <option>Daughter</option>
+                  <option>Stepchild</option>
+                  <option>Foster Child</option>
+                  <option>Parent</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="dep-input-group">
+                <label class="dep-label">Date of Birth</label>
+                <input type="date" class="dep-input" style="color: var(--color-muted);">
+              </div>
+            </div>
+          </div>`;
+      }
+      dependentsList.innerHTML = html;
+    }
+  </script>
+
+</body>
+</html>

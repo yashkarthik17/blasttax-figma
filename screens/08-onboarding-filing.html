@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax — Filing Status</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+          'glow-blue': 'none',
+          'glow-green': 'none',
+        },
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <style>
+    .onboarding-header {
+      padding: 8px 20px 0;
+      flex-shrink: 0;
+    }
+    .onboarding-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: var(--color-surface-alt);
+      color: var(--color-foreground);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover { background: var(--color-border); }
+    .step-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+    }
+    .question-area {
+      padding: 24px 24px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .question-title {
+      font-size: 1.625rem;
+      font-weight: 800;
+      color: var(--color-foreground);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .question-subtitle {
+      font-size: 0.9375rem;
+      color: var(--color-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .options-area {
+      padding: 0 24px;
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+      z-index: 2;
+    }
+    .filing-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: white;
+      border: 1.5px solid var(--color-border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      margin-bottom: 10px;
+    }
+    .filing-option:hover {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      transform: translateY(-1px);
+      box-shadow: 0 1px 2px rgba(10,22,40,0.04);
+    }
+    .filing-option.selected {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      box-shadow: none;
+    }
+    .filing-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .filing-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .filing-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-foreground);
+      line-height: 1.3;
+    }
+    .filing-desc {
+      font-size: 12px;
+      color: var(--color-muted-light);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+    .filing-radio {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--color-border);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .filing-option.selected .filing-radio {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue);
+    }
+    .filing-option.selected .filing-radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+    .bottom-action {
+      padding: 16px 24px 40px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-5" style="background: #F1F5F9;">
+
+  <div class="phone-frame">
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen" style="position:relative;">
+      <div class="floating-shapes">
+        <div class="float-shape float-shape-1" style="display:none"></div>
+        <div class="float-shape float-shape-2" style="display:none"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="onboarding-header">
+        <div class="onboarding-nav">
+          <button class="back-btn" onclick="window.location.href='07-onboarding-email.html'">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <span class="step-label">Step 3 of 5</span>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill" style="width: 60%;"></div>
+        </div>
+      </div>
+
+      <!-- Question -->
+      <div class="question-area anim-fade-up">
+        <h1 class="question-title">What's your filing status?</h1>
+        <p class="question-subtitle">This determines which resolution options you qualify for</p>
+      </div>
+
+      <!-- Options -->
+      <div class="options-area">
+        <!-- Single -->
+        <div class="filing-option anim-fade-up stagger-1" data-value="single" onclick="selectFiling(this)">
+          <div class="filing-icon" style="background:#EFF4FF; color:#0A1628;">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="filing-content">
+            <div class="filing-title">Single</div>
+            <div class="filing-desc">Unmarried or legally separated</div>
+          </div>
+          <div class="filing-radio"></div>
+        </div>
+
+        <!-- Married Filing Jointly -->
+        <div class="filing-option anim-fade-up stagger-2" data-value="mfj" onclick="selectFiling(this)">
+          <div class="filing-icon" style="background:#F5F0FF; color:#7C3AED;">
+            <i class="fas fa-user-group"></i>
+          </div>
+          <div class="filing-content">
+            <div class="filing-title">Married Filing Jointly</div>
+            <div class="filing-desc">Filing together with your spouse</div>
+          </div>
+          <div class="filing-radio"></div>
+        </div>
+
+        <!-- Married Filing Separately -->
+        <div class="filing-option anim-fade-up stagger-3" data-value="mfs" onclick="selectFiling(this)">
+          <div class="filing-icon" style="background:#FFF0F1; color:#E63946;">
+            <i class="fas fa-users-slash"></i>
+          </div>
+          <div class="filing-content">
+            <div class="filing-title">Married Filing Separately</div>
+            <div class="filing-desc">Married but filing independent returns</div>
+          </div>
+          <div class="filing-radio"></div>
+        </div>
+
+        <!-- Head of Household -->
+        <div class="filing-option anim-fade-up stagger-4" data-value="hoh" onclick="selectFiling(this)">
+          <div class="filing-icon" style="background:#E6F9EE; color:#00A651;">
+            <i class="fas fa-house-user"></i>
+          </div>
+          <div class="filing-content">
+            <div class="filing-title">Head of Household</div>
+            <div class="filing-desc">Unmarried and paying for dependents</div>
+          </div>
+          <div class="filing-radio"></div>
+        </div>
+
+        <!-- Qualifying Surviving Spouse -->
+        <div class="filing-option anim-fade-up stagger-5" data-value="qss" onclick="selectFiling(this)">
+          <div class="filing-icon" style="background:#FFFBEB; color:#D97706;">
+            <i class="fas fa-heart"></i>
+          </div>
+          <div class="filing-content">
+            <div class="filing-title">Qualifying Surviving Spouse</div>
+            <div class="filing-desc">Spouse passed in last 2 tax years</div>
+          </div>
+          <div class="filing-radio"></div>
+        </div>
+      </div>
+
+      <!-- Continue -->
+      <div class="bottom-action">
+        <button class="btn btn-primary" id="continueBtn" style="font-size:1rem; padding:16px 28px; opacity:0.5; pointer-events:none;">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const continueBtn = document.getElementById('continueBtn');
+    let selectedValue = null;
+
+    function selectFiling(el) {
+      document.querySelectorAll('.filing-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedValue = el.dataset.value;
+      continueBtn.style.opacity = '1';
+      continueBtn.style.pointerEvents = 'auto';
+    }
+
+    continueBtn.addEventListener('click', () => {
+      if (!selectedValue) return;
+      localStorage.setItem('filing_status', selectedValue);
+      if (selectedValue === 'mfj' || selectedValue === 'mfs') {
+        window.location.href = '08b-onboarding-spouse.html';
+      } else {
+        window.location.href = '08c-onboarding-dependents.html';
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Two-Factor Authentication</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+
+    /* Method selection card */
+    .method-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: white;
+      border: 1.5px solid #F1F5F9;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .method-card:hover {
+      border-color: #E2E8F0;
+    }
+    .method-card.selected {
+      border-color: #2563EB;
+      background: #EFF4FF;
+    }
+    .method-radio {
+      width: 22px; height: 22px;
+      border: 2px solid #E2E8F0;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      margin-left: auto;
+    }
+    .method-card.selected .method-radio {
+      border-color: #2563EB;
+      background: #2563EB;
+    }
+    .method-card.selected .method-radio::after {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    /* OTP input boxes */
+    .otp-input {
+      width: 48px;
+      height: 56px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0A1628;
+      background: #F8FAFC;
+      border: 1.5px solid #F1F5F9;
+      border-radius: 12px;
+      outline: none;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .otp-input:focus {
+      border-color: #2563EB;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+
+    /* QR placeholder */
+    .qr-placeholder {
+      width: 160px;
+      height: 160px;
+      background: #F8FAFC;
+      border: 2px dashed #E2E8F0;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Step sections */
+    .step-section { display: none; }
+    .step-section.active { display: block; }
+
+    /* Success state */
+    @keyframes checkPopIn {
+      0% { transform: scale(0); opacity: 0; }
+      60% { transform: scale(1.15); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="screen-header">
+      <button class="btn-icon" onclick="history.back()" style="color:#0A1628;">
+        <i class="fas fa-arrow-left" style="font-size:18px;"></i>
+      </button>
+      <span class="screen-header-title">Two-Factor Authentication</span>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen">
+      <div class="screen-content" style="padding-bottom: 20px; gap: 20px;">
+
+        <!-- STEP 1: Method Selection -->
+        <div class="step-section active" id="step1">
+          <!-- Heading -->
+          <div class="stagger-item d1" style="text-align:center; margin-bottom:8px;">
+            <div style="width:64px; height:64px; border-radius:18px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+              <i class="fas fa-shield-halved" style="font-size:26px; color:#2563EB;"></i>
+            </div>
+            <h2 style="font-size:1.2rem; font-weight:800; color:#0A1628; margin-bottom:6px;">Add Extra Security</h2>
+            <p style="font-size:0.82rem; color:#94A3B8; line-height:1.5;">Protect your account with two-factor authentication. Choose your preferred method.</p>
+          </div>
+
+          <!-- Method: SMS -->
+          <div class="stagger-item d2">
+            <div class="method-card selected" id="methodSMS" onclick="selectMethod('sms')">
+              <div style="width:42px; height:42px; border-radius:12px; background:#ECFDF5; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-message" style="font-size:16px; color:#10B981;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.88rem; font-weight:700; color:#0A1628;">Text Message (SMS)</div>
+                <div style="font-size:0.75rem; color:#94A3B8; margin-top:2px;">Get a code sent to your phone</div>
+              </div>
+              <div class="method-radio"></div>
+            </div>
+          </div>
+
+          <!-- Method: Authenticator -->
+          <div class="stagger-item d3">
+            <div class="method-card" id="methodAuth" onclick="selectMethod('auth')">
+              <div style="width:42px; height:42px; border-radius:12px; background:#EEF2FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-qrcode" style="font-size:16px; color:#6366F1;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.88rem; font-weight:700; color:#0A1628;">Authenticator App</div>
+                <div style="font-size:0.75rem; color:#94A3B8; margin-top:2px;">Use Google or Microsoft Authenticator</div>
+              </div>
+              <div class="method-radio"></div>
+            </div>
+          </div>
+
+          <!-- SMS Phone Number -->
+          <div class="stagger-item d4" id="smsSection">
+            <label style="display:block; font-size:0.75rem; font-weight:600; color:#94A3B8; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">Phone Number</label>
+            <input type="tel" class="input" placeholder="(555) 123-4567" id="phoneInput" style="padding-left:16px;">
+          </div>
+
+          <!-- QR Code (hidden by default) -->
+          <div class="stagger-item d4" id="authSection" style="display:none; text-align:center;">
+            <p style="font-size:0.82rem; color:#64748B; margin-bottom:16px; line-height:1.5;">Scan this QR code with your authenticator app</p>
+            <div class="qr-placeholder" style="margin:0 auto;">
+              <i class="fas fa-qrcode" style="font-size:60px; color:#CBD5E1;"></i>
+              <span style="font-size:0.68rem; color:#CBD5E1; font-weight:500;">QR Code</span>
+            </div>
+            <div style="margin-top:12px; padding:8px 14px; background:#F8FAFC; border-radius:10px; display:inline-block;">
+              <span style="font-size:0.72rem; color:#94A3B8; font-weight:500;">Or enter: </span>
+              <span style="font-size:0.72rem; color:#0A1628; font-weight:700; font-family:monospace;">BTAX-XKCD-7J2F-9RWQ</span>
+            </div>
+          </div>
+
+          <!-- Continue Button -->
+          <div class="stagger-item d5">
+            <button class="btn btn-primary" style="font-size:0.95rem; padding:15px 28px;" onclick="goToStep2()">
+              Continue
+              <i class="fas fa-arrow-right" style="font-size:13px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Verification -->
+        <div class="step-section" id="step2">
+          <div style="text-align:center; margin-bottom:24px;">
+            <div style="width:56px; height:56px; border-radius:16px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+              <i class="fas fa-shield-check" style="font-size:22px; color:#2563EB;"></i>
+            </div>
+            <h2 style="font-size:1.15rem; font-weight:800; color:#0A1628; margin-bottom:6px;">Enter Verification Code</h2>
+            <p style="font-size:0.82rem; color:#94A3B8; line-height:1.5;" id="verifySubtext">We sent a 6-digit code to your phone number.</p>
+          </div>
+
+          <!-- OTP Inputs -->
+          <div style="display:flex; justify-content:center; gap:8px; margin-bottom:24px;">
+            <input type="text" class="otp-input" maxlength="1" id="otp1" oninput="otpNext(this, 'otp2')" autofocus>
+            <input type="text" class="otp-input" maxlength="1" id="otp2" oninput="otpNext(this, 'otp3')">
+            <input type="text" class="otp-input" maxlength="1" id="otp3" oninput="otpNext(this, 'otp4')">
+            <input type="text" class="otp-input" maxlength="1" id="otp4" oninput="otpNext(this, 'otp5')">
+            <input type="text" class="otp-input" maxlength="1" id="otp5" oninput="otpNext(this, 'otp6')">
+            <input type="text" class="otp-input" maxlength="1" id="otp6" oninput="otpNext(this, null)">
+          </div>
+
+          <!-- Resend -->
+          <div style="text-align:center; margin-bottom:28px;">
+            <span style="font-size:0.8rem; color:#94A3B8;">Didn't receive a code? </span>
+            <button style="font-size:0.8rem; font-weight:600; color:#2563EB; background:none; border:none; cursor:pointer; font-family:inherit;">Resend</button>
+          </div>
+
+          <!-- Verify Button -->
+          <button class="btn btn-primary" style="font-size:0.95rem; padding:15px 28px;" onclick="goToStep3()">
+            <i class="fas fa-shield-halved" style="font-size:14px;"></i>
+            Enable 2FA
+          </button>
+        </div>
+
+        <!-- STEP 3: Success -->
+        <div class="step-section" id="step3">
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:60px 20px;">
+            <div style="width:80px; height:80px; border-radius:50%; background:#ECFDF5; display:flex; align-items:center; justify-content:center; margin-bottom:24px; animation: checkPopIn 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;">
+              <i class="fas fa-shield-check" style="font-size:32px; color:#10B981;"></i>
+            </div>
+            <h2 style="font-size:1.3rem; font-weight:800; color:#0A1628; margin-bottom:8px;">2FA Enabled</h2>
+            <p style="font-size:0.88rem; color:#94A3B8; line-height:1.5; max-width:260px;">Your account is now protected with two-factor authentication. You'll be asked for a code when signing in.</p>
+            <button class="btn btn-secondary" onclick="history.back()" style="margin-top:32px; font-size:0.9rem; padding:14px 28px;">
+              Back to Account
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let selectedMethod = 'sms';
+
+    function selectMethod(method) {
+      selectedMethod = method;
+      document.getElementById('methodSMS').classList.toggle('selected', method === 'sms');
+      document.getElementById('methodAuth').classList.toggle('selected', method === 'auth');
+      document.getElementById('smsSection').style.display = method === 'sms' ? 'block' : 'none';
+      document.getElementById('authSection').style.display = method === 'auth' ? 'block' : 'none';
+    }
+
+    function goToStep2() {
+      document.getElementById('step1').classList.remove('active');
+      document.getElementById('step2').classList.add('active');
+      if (selectedMethod === 'auth') {
+        document.getElementById('verifySubtext').textContent = 'Enter the 6-digit code from your authenticator app.';
+      }
+      document.getElementById('otp1').focus();
+    }
+
+    function goToStep3() {
+      document.getElementById('step2').classList.remove('active');
+      document.getElementById('step3').classList.add('active');
+    }
+
+    function otpNext(current, nextId) {
+      if (current.value.length === 1 && nextId) {
+        document.getElementById(nextId).focus();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Verify Email</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    /* Stagger */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes staggerIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.25s; }
+    .delay-3 { animation-delay: 0.4s; }
+    .delay-4 { animation-delay: 0.55s; }
+    .delay-5 { animation-delay: 0.7s; }
+    .delay-6 { animation-delay: 0.85s; }
+    .delay-7 { animation-delay: 1.0s; }
+
+    /* Envelope icon circle with pulse */
+    .icon-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #EFF4FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .icon-circle i {
+      font-size: 34px;
+      color: #0A1628;
+      position: relative;
+      z-index: 2;
+    }
+
+    .icon-circle::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(10, 22, 40, 0.1);
+      animation: iconPulse 2.5s ease-in-out infinite;
+    }
+
+    .icon-circle::after {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 2px solid rgba(10, 22, 40, 0.05);
+      animation: iconPulse 2.5s 0.4s ease-in-out infinite;
+    }
+
+    @keyframes iconPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.4; }
+    }
+
+    /* OTP input boxes */
+    .otp-container {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .otp-input {
+      width: 48px;
+      height: 56px;
+      text-align: center;
+      font-family: 'DM Sans', 'Geist', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #0A1628;
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      outline: none;
+      transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+      caret-color: #0A1628;
+    }
+
+    .otp-input:focus {
+      border-color: #0A1628;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(10, 22, 40, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .otp-input.filled {
+      border-color: #0A1628;
+      background: #EFF4FF;
+    }
+
+    /* Resend link */
+    .resend-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      text-decoration: none;
+      cursor: default;
+      transition: color 0.3s ease;
+    }
+
+    .resend-link.active {
+      color: #0A1628;
+      cursor: pointer;
+    }
+
+    .resend-link.active:hover {
+      color: #2563EB;
+    }
+
+    /* Reassurance */
+    .reassurance-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    .reassurance-bar i {
+      font-size: 12px;
+      color: #00A651;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="screen-content-centered" style="padding-top: 60px; padding-bottom: 40px;">
+
+        <!-- Envelope icon -->
+        <div class="stagger-item delay-1" style="margin-bottom: 28px;">
+          <div class="icon-circle">
+            <i class="fas fa-envelope"></i>
+          </div>
+        </div>
+
+        <!-- Heading -->
+        <div class="stagger-item delay-2" style="margin-bottom: 8px;">
+          <h1 style="font-size: 1.5rem; font-weight: 800; color: #0A1628; letter-spacing: -0.01em;">Check your email</h1>
+        </div>
+
+        <!-- Subtitle -->
+        <div class="stagger-item delay-3" style="margin-bottom: 36px; max-width: 280px;">
+          <p style="font-size: 0.85rem; color: #94A3B8; font-weight: 400; line-height: 1.6;">
+            We've sent a verification link to <span style="color: #0A1628; font-weight: 600;">jane@example.com</span>
+          </p>
+        </div>
+
+        <!-- OTP inputs -->
+        <div class="stagger-item delay-4" style="margin-bottom: 20px;">
+          <div class="otp-container" id="otpContainer">
+            <input type="text" maxlength="1" class="otp-input" data-index="0" inputmode="numeric" pattern="[0-9]">
+            <input type="text" maxlength="1" class="otp-input" data-index="1" inputmode="numeric" pattern="[0-9]">
+            <input type="text" maxlength="1" class="otp-input" data-index="2" inputmode="numeric" pattern="[0-9]">
+            <input type="text" maxlength="1" class="otp-input" data-index="3" inputmode="numeric" pattern="[0-9]">
+            <input type="text" maxlength="1" class="otp-input" data-index="4" inputmode="numeric" pattern="[0-9]">
+            <input type="text" maxlength="1" class="otp-input" data-index="5" inputmode="numeric" pattern="[0-9]">
+          </div>
+        </div>
+
+        <!-- Resend code -->
+        <div class="stagger-item delay-5" style="margin-bottom: 36px;">
+          <a class="resend-link" id="resendLink">
+            Resend code <span id="countdown">(00:59)</span>
+          </a>
+        </div>
+
+        <!-- Verify button -->
+        <div class="stagger-item delay-6" style="width: 100%; max-width: 320px; margin-bottom: 32px;">
+          <button class="btn btn-primary" style="font-size: 0.95rem; padding: 15px 28px;">
+            Verify Email
+          </button>
+        </div>
+
+        <!-- Reassurance -->
+        <div class="stagger-item delay-7 reassurance-bar">
+          <i class="fas fa-shield-halved"></i>
+          <span>This step keeps your account secure</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'"><i class="fas fa-house"></i><span>Home</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'"><i class="fas fa-headset"></i><span>Expert</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'"><i class="fas fa-scale-balanced"></i><span>Resolve</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'"><i class="fas fa-folder"></i><span>Cases</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'"><i class="fas fa-user"></i><span>Account</span></button>
+    </div>
+  </div>
+
+  <script>
+    // OTP auto-focus logic
+    const otpInputs = document.querySelectorAll('.otp-input');
+
+    otpInputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        const value = e.target.value;
+
+        // Only allow numbers
+        e.target.value = value.replace(/[^0-9]/g, '');
+
+        if (e.target.value && index < otpInputs.length - 1) {
+          otpInputs[index + 1].focus();
+        }
+
+        // Add filled class
+        if (e.target.value) {
+          input.classList.add('filled');
+        } else {
+          input.classList.remove('filled');
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && index > 0) {
+          otpInputs[index - 1].focus();
+          otpInputs[index - 1].value = '';
+          otpInputs[index - 1].classList.remove('filled');
+        }
+      });
+
+      input.addEventListener('focus', () => {
+        input.select();
+      });
+
+      // Handle paste
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasteData = e.clipboardData.getData('text').replace(/[^0-9]/g, '').slice(0, 6);
+        pasteData.split('').forEach((char, i) => {
+          if (otpInputs[i]) {
+            otpInputs[i].value = char;
+            otpInputs[i].classList.add('filled');
+          }
+        });
+        if (pasteData.length > 0) {
+          const focusIndex = Math.min(pasteData.length, otpInputs.length - 1);
+          otpInputs[focusIndex].focus();
+        }
+      });
+    });
+
+    // Auto focus first input with stagger delay
+    setTimeout(() => {
+      otpInputs[0].focus();
+    }, 800);
+
+    // Countdown timer
+    let seconds = 59;
+    const countdownEl = document.getElementById('countdown');
+    const resendLink = document.getElementById('resendLink');
+
+    const timer = setInterval(() => {
+      seconds--;
+      if (seconds <= 0) {
+        clearInterval(timer);
+        countdownEl.textContent = '';
+        resendLink.textContent = 'Resend code';
+        resendLink.classList.add('active');
+      } else {
+        countdownEl.textContent = `(00:${seconds.toString().padStart(2, '0')})`;
+      }
+    }, 1000);
+
+    resendLink.addEventListener('click', () => {
+      if (resendLink.classList.contains('active')) {
+        // Reset timer
+        seconds = 59;
+        resendLink.classList.remove('active');
+        resendLink.innerHTML = 'Resend code <span id="countdown">(00:59)</span>';
+        // Restart countdown (reuse reference)
+        const newCountdown = document.getElementById('countdown');
+        const newTimer = setInterval(() => {
+          seconds--;
+          if (seconds <= 0) {
+            clearInterval(newTimer);
+            newCountdown.textContent = '';
+            resendLink.textContent = 'Resend code';
+            resendLink.classList.add('active');
+          } else {
+            newCountdown.textContent = `(00:${seconds.toString().padStart(2, '0')})`;
+          }
+        }, 1000);
+      }
+    });
+  </script>
+</body>
+</html>

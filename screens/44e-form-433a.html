@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Form 433-A (Individual)</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+    .d10 { animation-delay: 0.9s; }
+
+    .prefilled-field {
+      background: #F8FAFC;
+      border: 1.5px solid #F3F4F6;
+      border-radius: 12px;
+      padding: 12px 16px;
+      position: relative;
+    }
+    .prefilled-field .lock-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #CBD5E1;
+      font-size: 12px;
+    }
+
+    .section-card {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid #F3F4F6;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      padding-bottom: 12px;
+    }
+
+    .section-body {
+      display: none;
+    }
+    .section-body.open {
+      display: block;
+    }
+
+    .field-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #64748B;
+      margin-bottom: 6px;
+    }
+
+    .field-input-sm {
+      width: 100%;
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border: 1.5px solid #F1F5F9;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #0A1628;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    .field-input-sm:focus {
+      border-color: #0A1628;
+      background: white;
+      box-shadow: 0 0 0 2px rgba(10,22,40,0.06);
+    }
+
+    .asset-row-sm {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #F8FAFC;
+    }
+    .asset-row-sm:last-child { border-bottom: none; }
+
+    .expense-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #F8FAFC;
+    }
+    .expense-row:last-child { border-bottom: none; }
+
+    .chevron-toggle {
+      transition: transform 0.3s ease;
+      font-size: 10px;
+      color: #CBD5E1;
+    }
+    .chevron-toggle.open {
+      transform: rotate(180deg);
+    }
+
+    .btn-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .btn-hover:hover {
+      transform: translateY(-2px);
+    }
+    .btn-hover:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen">
+
+      <!-- Header -->
+      <div class="screen-header" style="padding:14px 20px 12px;">
+        <div onclick="window.location.href='43-resolution-plan.html'" style="width:36px; height:36px; border-radius:12px; background:#F8FAFC; border:1px solid #F3F4F6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s ease; flex-shrink:0;">
+          <i class="fas fa-arrow-left" style="font-size:14px; color:#64748B;"></i>
+        </div>
+        <div style="flex:1; font-size:0.95rem; font-weight:800; color:#0A1628; text-align:center;">Form 433-A</div>
+        <div style="width:36px; flex-shrink:0;"></div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="stagger-item d1" style="padding:0 20px 4px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:0.7rem; font-weight:600; color:#94A3B8;">Step 1 of 4</span>
+          <span style="font-size:0.7rem; font-weight:700; color:#0A1628;">25%</span>
+        </div>
+        <div style="height:5px; background:#F1F5F9; border-radius:9999px; overflow:hidden;">
+          <div style="width:25%; height:100%; background:#0A1628; border-radius:9999px; position:relative; transition:width 0.8s ease;">
+            <div style="position:absolute; right:0; top:-1px; width:7px; height:7px; background:#2563EB; border-radius:50%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 20px; gap: 14px; padding-top:8px;">
+
+        <!-- Heading -->
+        <div class="stagger-item d2">
+          <div style="font-size:1.25rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; line-height:1.3;">Collection Information Statement</div>
+          <div style="font-size:0.78rem; color:#94A3B8; margin-top:4px; line-height:1.5;">IRS Form 433-A &mdash; Individual Financial Statement</div>
+        </div>
+
+        <!-- Info banner -->
+        <div class="stagger-item d2" style="display:flex; align-items:flex-start; gap:10px; padding:12px 14px; background:#EBF0FF; border:1px solid rgba(37,99,235,0.1); border-radius:14px;">
+          <i class="fas fa-info-circle" style="font-size:13px; color:#2563EB; flex-shrink:0; margin-top:2px;"></i>
+          <div style="font-size:0.75rem; color:#1E40AF; line-height:1.5;">
+            This form is required for Non-Streamlined IAs ($50K+), PPIA, and CNC requests. We've pre-filled data from your financial analysis.
+          </div>
+        </div>
+
+        <!-- SECTION 1: Personal Information -->
+        <div class="stagger-item d3 section-card">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:30px; height:30px; border-radius:8px; background:#EFF4FF; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-user" style="font-size:12px; color:#2563EB;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">Section 1: Personal Information</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Pre-filled from profile</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="display:inline-flex; padding:2px 8px; background:#E6F9EE; border-radius:9999px; font-size:0.58rem; font-weight:700; color:#00A651;">COMPLETE</span>
+              <i class="fas fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+          <div class="section-body">
+            <div style="margin-bottom:10px;">
+              <div class="field-label">Full Name</div>
+              <div class="prefilled-field">
+                <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">Jane M. Doe</span>
+                <i class="fas fa-lock lock-icon"></i>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; margin-bottom:10px;">
+              <div style="flex:1;">
+                <div class="field-label">SSN</div>
+                <div class="prefilled-field">
+                  <span style="font-size:0.82rem; font-weight:600; color:#0A1628; letter-spacing:0.03em;">***-**-4589</span>
+                  <i class="fas fa-lock lock-icon"></i>
+                </div>
+              </div>
+              <div style="flex:1;">
+                <div class="field-label">Date of Birth</div>
+                <div class="prefilled-field">
+                  <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">04/15/1984</span>
+                  <i class="fas fa-lock lock-icon"></i>
+                </div>
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <div class="field-label">Address</div>
+              <div class="prefilled-field">
+                <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">1234 Elm Street, Austin, TX 78701</span>
+                <i class="fas fa-lock lock-icon"></i>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <div style="flex:1;">
+                <div class="field-label">Home Phone</div>
+                <div class="prefilled-field">
+                  <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">(512) 555-0147</span>
+                </div>
+              </div>
+              <div style="flex:1;">
+                <div class="field-label">Cell Phone</div>
+                <div class="prefilled-field">
+                  <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">(512) 555-0199</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: Employment Information -->
+        <div class="stagger-item d4 section-card">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:30px; height:30px; border-radius:8px; background:#F5F0FF; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-briefcase" style="font-size:12px; color:#7C3AED;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">Section 2: Employment</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Current employer details</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="display:inline-flex; padding:2px 8px; background:#E6F9EE; border-radius:9999px; font-size:0.58rem; font-weight:700; color:#00A651;">COMPLETE</span>
+              <i class="fas fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+          <div class="section-body">
+            <div style="margin-bottom:10px;">
+              <div class="field-label">Employer Name</div>
+              <div class="prefilled-field">
+                <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">Acme Technology Inc.</span>
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <div class="field-label">Employer Address</div>
+              <div class="prefilled-field">
+                <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">500 Tech Blvd, Austin, TX 78702</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; margin-bottom:10px;">
+              <div style="flex:1;">
+                <div class="field-label">How Long Employed</div>
+                <div class="prefilled-field">
+                  <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">3 years, 4 months</span>
+                </div>
+              </div>
+              <div style="flex:1;">
+                <div class="field-label">Pay Frequency</div>
+                <select class="field-input-sm" style="appearance:none; background-image:url('data:image/svg+xml,%3Csvg width=%2712%27 height=%278%27 fill=%27none%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cpath d=%27M1 1.5L6 6.5L11 1.5%27 stroke=%27%238585A0%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E'); background-repeat:no-repeat; background-position:right 10px center; padding-right:28px;">
+                  <option>Bi-weekly</option>
+                  <option>Weekly</option>
+                  <option>Semi-monthly</option>
+                  <option>Monthly</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <div class="field-label">Occupation</div>
+              <div class="prefilled-field">
+                <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">Software Engineer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: Other Income -->
+        <div class="stagger-item d5 section-card">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:30px; height:30px; border-radius:8px; background:#F0FDFA; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-hand-holding-dollar" style="font-size:12px; color:#0D9488;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">Section 3: Other Income</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Spouse employment &amp; other sources</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <i class="fas fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+          <div class="section-body">
+            <div style="font-size:0.68rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Spouse Employment</div>
+            <div style="margin-bottom:10px;">
+              <div class="field-label">Spouse Employer Name</div>
+              <input type="text" class="field-input-sm" placeholder="Employer name (if applicable)">
+            </div>
+            <div style="display:flex; gap:10px; margin-bottom:10px;">
+              <div style="flex:1;">
+                <div class="field-label">Occupation</div>
+                <input type="text" class="field-input-sm" placeholder="Occupation">
+              </div>
+              <div style="flex:1;">
+                <div class="field-label">Monthly Income</div>
+                <input type="text" class="field-input-sm" placeholder="$0">
+              </div>
+            </div>
+            <div style="font-size:0.68rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin:14px 0 8px;">Other Income Sources</div>
+            <div style="margin-bottom:10px;">
+              <div class="field-label">Social Security / Pension</div>
+              <input type="text" class="field-input-sm" value="$0" placeholder="$0">
+            </div>
+            <div style="display:flex; gap:10px;">
+              <div style="flex:1;">
+                <div class="field-label">Rental Income</div>
+                <input type="text" class="field-input-sm" value="$0" placeholder="$0">
+              </div>
+              <div style="flex:1;">
+                <div class="field-label">Other</div>
+                <input type="text" class="field-input-sm" value="$0" placeholder="$0">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: Asset Summary -->
+        <div class="stagger-item d6 section-card">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:30px; height:30px; border-radius:8px; background:#E6F9EE; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-piggy-bank" style="font-size:12px; color:#00A651;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">Section 4: Asset Summary</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">From Screen 27 asset data</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">$68,600</span>
+              <i class="fas fa-chevron-down chevron-toggle open"></i>
+            </div>
+          </div>
+          <div class="section-body open">
+            <!-- Bank Accounts -->
+            <div style="font-size:0.68rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Bank Accounts</div>
+            <div class="asset-row-sm">
+              <div>
+                <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Chase Checking ****3421</div>
+                <div style="font-size:0.65rem; color:#94A3B8;">Full balance reported</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem; font-weight:700; color:#0A1628;">$3,400</div>
+              </div>
+            </div>
+            <div class="asset-row-sm">
+              <div>
+                <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Ally Savings ****7890</div>
+                <div style="font-size:0.65rem; color:#94A3B8;">Full balance reported</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem; font-weight:700; color:#0A1628;">$800</div>
+              </div>
+            </div>
+
+            <!-- Investments -->
+            <div style="font-size:0.68rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin:12px 0 8px;">Investments</div>
+            <div class="asset-row-sm">
+              <div>
+                <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Brokerage &mdash; Schwab</div>
+                <div style="font-size:0.65rem; color:#94A3B8;">Stocks, bonds, mutual funds</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem; font-weight:700; color:#0A1628;">$0</div>
+              </div>
+            </div>
+
+            <!-- Retirement -->
+            <div style="font-size:0.68rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin:12px 0 8px;">Retirement Accounts</div>
+            <div class="asset-row-sm">
+              <div>
+                <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">401(k) &mdash; Fidelity</div>
+                <div style="font-size:0.65rem; color:#94A3B8;">Balance reported at FMV</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem; font-weight:700; color:#0A1628;">$42,000</div>
+              </div>
+            </div>
+
+            <!-- Real Estate -->
+            <div style="font-size:0.68rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin:12px 0 8px;">Real Estate</div>
+            <div class="asset-row-sm">
+              <div>
+                <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Primary Residence</div>
+                <div style="font-size:0.65rem; color:#94A3B8;">FMV $320K &minus; $285K mtg &minus; $20K HELOC</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem; font-weight:700; color:#0A1628;">$15,000</div>
+              </div>
+            </div>
+
+            <!-- Vehicles -->
+            <div style="font-size:0.68rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin:12px 0 8px;">Vehicles</div>
+            <div class="asset-row-sm">
+              <div>
+                <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">2020 Honda Civic</div>
+                <div style="font-size:0.65rem; color:#94A3B8;">FMV $18.5K &minus; $13.3K loan</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem; font-weight:700; color:#0A1628;">$5,200</div>
+              </div>
+            </div>
+
+            <!-- Life Insurance -->
+            <div style="font-size:0.68rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin:12px 0 8px;">Life Insurance</div>
+            <div class="asset-row-sm">
+              <div>
+                <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Whole Life &mdash; Net CSV</div>
+                <div style="font-size:0.65rem; color:#94A3B8;">CSV $4,500 &minus; $1,300 policy loans</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem; font-weight:700; color:#0A1628;">$3,200</div>
+              </div>
+            </div>
+
+            <!-- Other -->
+            <div style="font-size:0.68rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin:12px 0 8px;">Other Assets</div>
+            <div class="asset-row-sm">
+              <div>
+                <div style="font-size:0.78rem; font-weight:600; color:#64748B;">No other assets reported</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem; font-weight:700; color:#0A1628;">$0</div>
+              </div>
+            </div>
+
+            <!-- Total -->
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 14px; background:#0A1628; border-radius:12px; margin-top:10px;">
+              <span style="font-size:0.65rem; font-weight:600; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.06em;">Total Asset Equity</span>
+              <span style="font-size:1rem; font-weight:900; color:white;">$68,600</span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:6px; margin-top:8px; font-size:0.68rem; color:#94A3B8;">
+              <i class="fas fa-wand-magic-sparkles" style="font-size:9px; color:#2563EB;"></i>
+              Auto-calculated from Screen 27 asset data
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 5: Monthly Income -->
+        <div class="stagger-item d7 section-card">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:30px; height:30px; border-radius:8px; background:#E6F9EE; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-wallet" style="font-size:12px; color:#00A651;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">Section 5: Monthly Income</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">All sources, per-person</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:0.78rem; font-weight:700; color:#00A651;">$5,200/mo</span>
+              <i class="fas fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+          <div class="section-body">
+            <div style="font-size:0.68rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Taxpayer &mdash; Jane Doe</div>
+            <div class="expense-row">
+              <span style="font-size:0.78rem; color:#64748B;">Gross wages/salary</span>
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">$6,250</span>
+            </div>
+            <div class="expense-row">
+              <span style="font-size:0.78rem; color:#64748B;">Federal tax withheld</span>
+              <span style="font-size:0.78rem; font-weight:600; color:#E63946;">-$625</span>
+            </div>
+            <div class="expense-row">
+              <span style="font-size:0.78rem; color:#64748B;">State tax withheld</span>
+              <span style="font-size:0.78rem; font-weight:600; color:#E63946;">$0</span>
+            </div>
+            <div class="expense-row">
+              <span style="font-size:0.78rem; color:#64748B;">FICA (SS + Medicare)</span>
+              <span style="font-size:0.78rem; font-weight:600; color:#E63946;">-$425</span>
+            </div>
+            <div class="expense-row" style="border-bottom:none; padding-top:6px;">
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">Net monthly income</span>
+              <span style="font-size:0.82rem; font-weight:800; color:#0A1628;">$5,200</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 6: Monthly Expenses -->
+        <div class="stagger-item d8 section-card">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:30px; height:30px; border-radius:8px; background:#FFF0F1; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-receipt" style="font-size:12px; color:#E63946;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">Section 6: Monthly Expenses</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">IRS standards comparison</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:0.78rem; font-weight:700; color:#E63946;">$4,689/mo</span>
+              <i class="fas fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="expense-row">
+              <div>
+                <span style="font-size:0.78rem; color:#64748B;">Food, clothing, misc</span>
+                <div style="font-size:0.6rem; color:#CBD5E1;">IRS standard: $785/mo</div>
+              </div>
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">$785</span>
+            </div>
+            <div class="expense-row">
+              <div>
+                <span style="font-size:0.78rem; color:#64748B;">Housing &amp; utilities</span>
+                <div style="font-size:0.6rem; color:#CBD5E1;">IRS standard: $2,138/mo</div>
+              </div>
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">$1,850</span>
+            </div>
+            <div class="expense-row">
+              <span style="font-size:0.78rem; color:#64748B;">Transportation (ownership)</span>
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">$662</span>
+            </div>
+            <div class="expense-row">
+              <span style="font-size:0.78rem; color:#64748B;">Transportation (operating)</span>
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">$294</span>
+            </div>
+            <div class="expense-row">
+              <div>
+                <span style="font-size:0.78rem; color:#64748B;">Healthcare</span>
+                <div style="font-size:0.6rem; color:#CBD5E1;">Under 65: $84/person</div>
+              </div>
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">$84</span>
+            </div>
+            <div class="expense-row">
+              <span style="font-size:0.78rem; color:#64748B;">Health insurance</span>
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">$450</span>
+            </div>
+            <div class="expense-row">
+              <span style="font-size:0.78rem; color:#64748B;">Court-ordered payments</span>
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">$0</span>
+            </div>
+            <div class="expense-row">
+              <span style="font-size:0.78rem; color:#64748B;">Child/dependent care</span>
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">$564</span>
+            </div>
+            <div class="expense-row" style="border-bottom:none; padding-top:6px; background:#F8FAFC; border-radius:10px; padding:10px 12px; margin-top:4px;">
+              <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">Total allowable expenses</span>
+              <span style="font-size:0.85rem; font-weight:800; color:#E63946;">$4,689</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 7: Monthly Net Income (MDI) -->
+        <div class="stagger-item d9 section-card" style="border:1.5px solid #E6F9EE;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <div style="width:30px; height:30px; border-radius:8px; background:#E6F9EE; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-calculator" style="font-size:12px; color:#00A651;"></i>
+            </div>
+            <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">Section 7: Monthly Disposable Income</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:10px 14px; background:#F8FAFC; border-radius:10px; margin-bottom:6px;">
+            <span style="font-size:0.78rem; color:#64748B;">Net monthly income</span>
+            <span style="font-size:0.78rem; font-weight:700; color:#0A1628;">$5,200</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:10px 14px; background:#F8FAFC; border-radius:10px; margin-bottom:6px;">
+            <span style="font-size:0.78rem; color:#64748B;">Total allowable expenses</span>
+            <span style="font-size:0.78rem; font-weight:700; color:#E63946;">-$4,689</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:12px 14px; background:#E6F9EE; border-radius:10px;">
+            <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">Monthly Disposable Income (MDI)</span>
+            <span style="font-size:0.95rem; font-weight:900; color:#00A651;">$511</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; margin-top:10px; padding:10px 12px; background:#FFFBEB; border-radius:10px;">
+            <i class="fas fa-lightbulb" style="font-size:10px; color:#D97706;"></i>
+            <span style="font-size:0.7rem; color:#92400E; line-height:1.4;">This MDI determines your monthly IA payment amount or CNC eligibility.</span>
+          </div>
+        </div>
+
+        <!-- Signature Section -->
+        <div class="stagger-item d10 section-card">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <div style="width:30px; height:30px; border-radius:8px; background:#F5F0FF; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-signature" style="font-size:12px; color:#7C3AED;"></i>
+            </div>
+            <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">Signature &amp; Certification</div>
+          </div>
+          <div style="font-size:0.72rem; color:#64748B; line-height:1.6; margin-bottom:14px;">
+            Under penalties of perjury, I declare that I have examined this statement and, to the best of my knowledge and belief, it is true, correct, and complete.
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <input type="checkbox" id="certify433a" style="width:20px; height:20px; accent-color:#0A1628; flex-shrink:0;">
+            <label for="certify433a" style="font-size:0.78rem; font-weight:600; color:#0A1628; cursor:pointer;">I certify this information is accurate</label>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <div style="flex:1;">
+              <div class="field-label">Taxpayer Signature</div>
+              <div style="height:48px; background:#F8FAFC; border:1.5px dashed #CBD5E1; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+                <span style="font-size:0.72rem; color:#CBD5E1;">Tap to sign</span>
+              </div>
+            </div>
+            <div style="width:100px;">
+              <div class="field-label">Date</div>
+              <div class="prefilled-field" style="padding:10px 12px;">
+                <span style="font-size:0.78rem; font-weight:600; color:#0A1628;">03/17/2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="stagger-item d10" style="display:flex; flex-direction:column; gap:12px; padding-top:4px;">
+          <div class="btn-hover" onclick="window.location.href='45-submission-checklist.html'" style="padding:16px; background:#00A651; border-radius:9999px; text-align:center; color:white; font-size:0.88rem; font-weight:700; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            Continue to Submission <i class="fas fa-arrow-right" style="margin-left:6px; font-size:12px;"></i>
+          </div>
+          <div class="btn-hover" style="padding:12px; text-align:center; color:#94A3B8; font-size:0.82rem; font-weight:600;">
+            <i class="fas fa-bookmark" style="margin-right:6px; font-size:11px;"></i> Save & Exit
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='43-resolution-plan.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function toggleSection(header) {
+      const card = header.parentElement;
+      const body = card.querySelector('.section-body');
+      const chevron = header.querySelector('.chevron-toggle');
+      if (body) {
+        body.classList.toggle('open');
+        if (chevron) chevron.classList.toggle('open');
+      }
+    }
+  </script>
+</body>
+</html>

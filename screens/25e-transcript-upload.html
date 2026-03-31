@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Transcript Upload</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .upload-option {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: none;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .upload-option.animate-in {
+      animation: cardIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .upload-option:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      border-color: var(--brand-blue);
+    }
+
+    .upload-option.selected {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      box-shadow: 0 0 0 2px rgba(10, 22, 40, 0.06);
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .option-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .drop-zone {
+      border: 2px dashed var(--color-border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.dragover {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+    }
+
+    .drop-zone-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--color-surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 20px;
+      color: var(--color-muted);
+    }
+
+    .guide-steps {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .guide-steps.show {
+      display: block;
+    }
+
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .guide-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--brand-blue-light);
+      color: var(--brand-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .file-preview {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--color-success-light);
+      border: 1px solid var(--color-success-border);
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+
+    .file-preview.show {
+      display: flex;
+    }
+
+    .file-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--brand-red);
+      flex-shrink: 0;
+    }
+
+    .expandable-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 10px 0;
+    }
+
+    .expandable-content {
+      display: none;
+      padding-bottom: 8px;
+    }
+
+    .expandable-content.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Progress Bar -->
+      <div style="padding: 0 20px;">
+        <div class="progress-bar-wrapper" style="margin-top: 4px;">
+          <div class="progress-bar-fill" style="width: 35%;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+          <span style="font-size: 12px; font-weight: 600; color: var(--color-muted-light);">Step 3 of 6</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--brand-blue);">Transcript</span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="padding-top: 16px;">
+        <!-- Heading -->
+        <div style="margin-bottom: 6px; opacity: 0; animation: fadeInUp 0.5s 0.2s ease forwards;">
+          <h1 style="font-size: 1.3rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">Upload Your IRS Transcript</h1>
+          <p style="font-size: 13px; color: var(--color-muted-light); margin-top: 4px; line-height: 1.5;">Your transcript helps us verify your tax account details and find all penalties, payments, and assessments</p>
+        </div>
+
+        <!-- Option 1: Download from IRS -->
+        <div class="upload-option" id="opt1" onclick="selectOption(this, 1)">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="option-icon" style="background: var(--color-info-light); color: var(--color-info);">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Download from IRS.gov</div>
+              <div style="font-size: 12px; color: var(--color-muted-light);">Step-by-step guide</div>
+            </div>
+            <i class="fa-solid fa-chevron-down" style="font-size: 11px; color: var(--color-disabled); transition: transform 0.3s ease;" id="guideChevron"></i>
+          </div>
+
+          <div class="guide-steps" id="guideSteps">
+            <div class="guide-step">
+              <div class="guide-step-num">1</div>
+              <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5;">Go to <strong style="color: var(--brand-blue);">irs.gov/transcripts</strong></div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step-num">2</div>
+              <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5;">Sign in with your ID.me or IRS account</div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step-num">3</div>
+              <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5;">Select <strong>"Account Transcript"</strong> for each year</div>
+            </div>
+            <div class="guide-step">
+              <div class="guide-step-num">4</div>
+              <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5;">Download as PDF and upload below</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option 2: Upload PDF -->
+        <div class="upload-option" id="opt2" onclick="selectOption(this, 2)">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="option-icon" style="background: var(--color-success-light); color: var(--color-success);">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Upload PDF</div>
+              <div style="font-size: 12px; color: var(--color-muted-light);">Drag and drop or browse</div>
+            </div>
+          </div>
+
+          <!-- Drop Zone (shown when selected) -->
+          <div id="dropZone" style="display: none;">
+            <div class="drop-zone" ondragover="event.preventDefault(); this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleDrop(event)">
+              <div class="drop-zone-icon">
+                <i class="fa-solid fa-file-arrow-up"></i>
+              </div>
+              <div style="font-size: 14px; font-weight: 700; color: var(--color-foreground); margin-bottom: 4px;">Drop your transcript here</div>
+              <div style="font-size: 12px; color: var(--color-muted-light);">or tap to browse</div>
+              <div style="font-size: 11px; color: var(--color-placeholder); margin-top: 8px;">Accepts PDF, PNG, JPG</div>
+            </div>
+
+            <!-- File Preview -->
+            <div class="file-preview" id="filePreview">
+              <div class="file-icon">
+                <i class="fa-solid fa-file-pdf"></i>
+              </div>
+              <div style="flex: 1;">
+                <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">account_transcript_2022.pdf</div>
+                <div style="font-size: 11px; color: var(--color-muted-light);">245 KB</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-circle-check" style="color: var(--color-success); font-size: 16px;"></i>
+                <button onclick="removeFile(event)" style="font-size: 12px; color: var(--brand-red); font-weight: 600; background: none; border: none; cursor: pointer; font-family: var(--font-sans);">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option 3: Connect e-Services -->
+        <div class="upload-option" id="opt3" onclick="selectOption(this, 3)">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="option-icon" style="background: var(--color-violet-bg); color: var(--color-violet);">
+              <i class="fa-solid fa-link"></i>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Connect IRS e-Services</div>
+              <div style="font-size: 12px; color: var(--color-muted-light);">Automatically retrieve your transcript</div>
+            </div>
+          </div>
+          <div id="connectBtn" style="display: none; margin-top: 12px;">
+            <button class="btn btn-secondary" style="font-size: 13px; padding: 12px 20px;" onclick="event.stopPropagation()">
+              <i class="fa-solid fa-plug" style="font-size: 12px;"></i>
+              Connect to IRS
+            </button>
+          </div>
+        </div>
+
+        <!-- Info Alert -->
+        <div style="margin-top: 4px; opacity: 0; animation: fadeInUp 0.5s 1.0s ease forwards;">
+          <div class="alert alert-info">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>We look for Transaction Codes (TC) that determine your eligibility for each resolution type</span>
+          </div>
+        </div>
+
+        <!-- FAQ Expandable -->
+        <div style="margin-top: 10px; opacity: 0; animation: fadeInUp 0.5s 1.2s ease forwards;">
+          <div class="expandable-header" onclick="toggleFAQ()">
+            <i class="fa-solid fa-question-circle" style="font-size: 14px; color: var(--color-muted);"></i>
+            <span style="font-size: 13px; font-weight: 600; color: var(--color-muted);">What is a tax transcript?</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: var(--color-disabled); margin-left: auto;" id="faqChevron"></i>
+          </div>
+          <div class="expandable-content" id="faqContent">
+            <div style="font-size: 12px; color: var(--color-muted-light); line-height: 1.6; padding: 0 0 8px 28px;">
+              A tax transcript is an official IRS document that shows your tax account activity. It includes all assessments, payments, penalties, and transaction codes for each tax year. It's different from your tax return - it shows what the IRS has on record for your account.
+            </div>
+          </div>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1; min-height: 12px;"></div>
+
+        <!-- Continue -->
+        <div style="padding: 12px 0 20px; opacity: 0; animation: fadeInUp 0.5s 1.4s ease forwards;">
+          <button class="btn btn-primary" id="continueBtn" onclick="window.location.href='26-case-info.html'" style="font-size: 15px; padding: 16px 28px; transition: all 0.3s ease;">
+            Continue
+            <i class="fa-solid fa-arrow-right" style="font-size: 13px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Stagger animations
+    const options = document.querySelectorAll('.upload-option');
+    options.forEach((opt, index) => {
+      setTimeout(() => {
+        opt.classList.add('animate-in');
+      }, 400 + (index * 150));
+    });
+
+    let selectedOption = 0;
+
+    function selectOption(el, num) {
+      // Toggle guide steps for option 1
+      if (num === 1) {
+        const guide = document.getElementById('guideSteps');
+        const chevron = document.getElementById('guideChevron');
+        guide.classList.toggle('show');
+        chevron.style.transform = guide.classList.contains('show') ? 'rotate(180deg)' : '';
+        return;
+      }
+
+      // Show drop zone for option 2
+      if (num === 2) {
+        document.getElementById('dropZone').style.display = document.getElementById('dropZone').style.display === 'none' ? 'block' : 'none';
+      }
+
+      // Show connect for option 3
+      if (num === 3) {
+        document.getElementById('connectBtn').style.display = document.getElementById('connectBtn').style.display === 'none' ? 'block' : 'none';
+        enableContinue();
+      }
+
+      selectedOption = num;
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      showFilePreview();
+    }
+
+    // Simulate file upload on drop zone click
+    document.querySelector('.drop-zone')?.addEventListener('click', function(e) {
+      e.stopPropagation();
+      showFilePreview();
+    });
+
+    function showFilePreview() {
+      document.getElementById('filePreview').classList.add('show');
+      enableContinue();
+    }
+
+    function removeFile(e) {
+      e.stopPropagation();
+      document.getElementById('filePreview').classList.remove('show');
+      disableContinue();
+    }
+
+    function enableContinue() {
+      const btn = document.getElementById('continueBtn');
+      btn.style.opacity = '1';
+      btn.style.pointerEvents = 'auto';
+    }
+
+    function disableContinue() {
+      const btn = document.getElementById('continueBtn');
+      btn.style.opacity = '0.5';
+      btn.style.pointerEvents = 'none';
+    }
+
+    function toggleFAQ() {
+      const content = document.getElementById('faqContent');
+      const chevron = document.getElementById('faqChevron');
+      content.classList.toggle('show');
+      chevron.style.transform = content.classList.contains('show') ? 'rotate(180deg)' : '';
+    }
+  </script>
+</body>
+</html>

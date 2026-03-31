@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Screening Results</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    /* Animated checkmark */
+    .check-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #00A651;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      opacity: 0;
+      transform: scale(0);
+      animation: checkPop 0.8s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .check-circle i {
+      color: white;
+      font-size: 28px;
+      opacity: 0;
+      animation: fadeIn 0.3s 0.7s ease forwards;
+    }
+
+    /* Ring pulse animation */
+    .check-circle::before {
+      content: '';
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 166, 81, 0.3);
+      animation: ringPulse 2s 0.8s ease-out infinite;
+    }
+
+    @keyframes ringPulse {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    .section-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .section-card.animate-in {
+      animation: cardIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border);
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+    }
+
+    .result-item.animate-in {
+      animation: resultSlide 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes resultSlide {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .result-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .category-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .banner.animate-in {
+      animation: cardIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .banner-danger {
+      background: var(--color-danger-light);
+      border: 1.5px solid var(--color-danger-border);
+      color: #991B1B;
+    }
+
+    .banner-warning {
+      background: var(--color-warning-light);
+      border: 1.5px solid var(--color-warning-border);
+      color: #92400E;
+    }
+
+    .banner i {
+      font-size: 16px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .stat-highlight {
+      opacity: 0;
+      animation: fadeInUp 0.5s 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .detail-link {
+      opacity: 0;
+      animation: fadeIn 0.5s 2.4s ease forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Progress Bar -->
+      <div style="padding: 0 20px;">
+        <div class="progress-bar-wrapper" style="margin-top: 4px;">
+          <div class="progress-bar-fill" style="width: 30%;"></div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="padding-top: 24px;">
+        <!-- Animated Checkmark -->
+        <div style="text-align: center; position: relative;">
+          <div class="check-circle">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h1 style="font-size: 1.3rem; font-weight: 800; color: var(--color-foreground); opacity: 0; animation: fadeInUp 0.5s 0.5s ease forwards;">
+            Screening Complete
+          </h1>
+          <p style="font-size: 13px; color: var(--color-muted-light); margin-top: 4px; opacity: 0; animation: fadeInUp 0.5s 0.7s ease forwards;">
+            Here's a summary of your answers
+          </p>
+        </div>
+
+        <!-- Disqualifying Flags (conditional banners) -->
+        <div id="bannerContainer" style="margin-top: 16px;"></div>
+
+        <!-- SECTION: Compliance (Q1-Q3, Q15) -->
+        <div class="section-card" id="cat-compliance">
+          <div class="category-label">
+            <i class="fa-solid fa-file-lines" style="font-size: 12px; color: var(--color-info);"></i>
+            Compliance (4 questions)
+          </div>
+          <div class="result-item ri" data-q="q1" data-yes-label="All federal returns filed" data-no-label="Unfiled federal returns" data-warn="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q1: All federal returns filed</span></div>
+          </div>
+          <div class="result-item ri" data-q="q2" data-yes-label="Current on estimated tax payments" data-no-label="Behind on estimated payments" data-warn="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q2: Current on estimated tax payments</span></div>
+          </div>
+          <div class="result-item ri" data-q="q3" data-yes-label="Current on payroll deposits" data-no-label="Behind on payroll deposits" data-warn="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q3: Current on payroll deposits (if applicable)</span></div>
+          </div>
+          <div class="result-item ri" data-q="q15" data-yes-label="All state returns filed" data-no-label="Unfiled state returns" data-warn="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q15: All state returns filed</span></div>
+          </div>
+        </div>
+
+        <!-- SECTION: Urgency (Q4-Q8, Q16-Q19) -->
+        <div class="section-card" id="cat-urgency">
+          <div class="category-label">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size: 12px; color: var(--color-danger);"></i>
+            Urgency / Collection Status (9 questions)
+          </div>
+          <div class="result-item ri" data-q="q4" data-yes-label="Received IRS notice in last 30 days" data-no-label="No recent IRS notices" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q4: No recent IRS notices</span></div>
+          </div>
+          <div class="result-item ri" data-q="q5" data-yes-label="Revenue Officer assigned to case" data-no-label="No Revenue Officer assigned" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q5: No Revenue Officer assigned</span></div>
+          </div>
+          <div class="result-item ri" data-q="q6" data-yes-label="Passport revocation/denial notice" data-no-label="No passport issues" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q6: No passport revocation issues</span></div>
+          </div>
+          <div class="result-item ri" data-q="q7" data-yes-label="Prior installment agreement defaulted" data-no-label="No prior IA default" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q7: No prior IA default</span></div>
+          </div>
+          <div class="result-item ri" data-q="q8" data-yes-label="Prior OIC rejected or defaulted" data-no-label="No prior OIC issues" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q8: No prior OIC rejection/default</span></div>
+          </div>
+          <div class="result-item ri" data-q="q16" data-yes-label="Notice of Federal Tax Lien (NFTL) received" data-no-label="No Federal Tax Lien" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q16: No Federal Tax Lien</span></div>
+          </div>
+          <div class="result-item ri" data-q="q17" data-yes-label="Final Notice of Intent to Levy received" data-no-label="No levy notices" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q17: No levy notices</span></div>
+          </div>
+          <div class="result-item ri" data-q="q18" data-yes-label="Active wage garnishment" data-no-label="No wage garnishment" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q18: No wage garnishment</span></div>
+          </div>
+          <div class="result-item ri" data-q="q19" data-yes-label="Bank levy pending or issued" data-no-label="No bank levy" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q19: No bank levy</span></div>
+          </div>
+        </div>
+
+        <!-- SECTION: Residency / Eligibility (Q9-Q14, Q20-Q21, bankruptcy, audit, balance, fed_employee) -->
+        <div class="section-card" id="cat-residency">
+          <div class="category-label">
+            <i class="fa-solid fa-shield-halved" style="font-size: 12px; color: var(--color-success);"></i>
+            Residency &amp; Eligibility (8 questions)
+          </div>
+          <div class="result-item ri" data-q="q9" data-yes-label="Prior IA in last 5 years" data-no-label="No prior IA in 5 years" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q9: No prior IA in 5 years</span></div>
+          </div>
+          <div class="result-item ri" data-q="q20" data-yes-label="US citizen or resident alien" data-no-label="Not a US citizen or resident alien" data-warn="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q20: US citizen or resident alien</span></div>
+          </div>
+          <div class="result-item ri" data-q="q21" data-yes-label="Living outside the US" data-no-label="Residing in the US" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q21: Residing in the US</span></div>
+          </div>
+          <div class="result-item ri" data-q="bankruptcy" data-yes-label="Active bankruptcy (TC 520)" data-no-label="Not in active bankruptcy" data-warn-yes="true" data-disqualify="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Not in active bankruptcy</span></div>
+          </div>
+          <div class="result-item ri" data-q="audit" data-yes-label="Open audit (TC 420/424)" data-no-label="No open audit" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">No open audit</span></div>
+          </div>
+          <div class="result-item ri" data-q="balance_over_50k" data-yes-label="Balance over $50,000" data-no-label="Balance under $50,000" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-warning-light); color: var(--color-warning);"><i class="fa-solid fa-exclamation"></i></div>
+            <div style="flex: 1;">
+              <span style="font-size: 13px; font-weight: 500; color: var(--color-foreground); display: block;">Balance over $50,000</span>
+              <span style="font-size: 11px; color: var(--color-muted-light);">Limits streamlined IA options</span>
+            </div>
+          </div>
+          <div class="result-item ri" data-q="fed_employee" data-yes-label="Federal employee with delinquent debt" data-no-label="Not a federal employee with delinquent debt">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Not a federal employee with delinquent debt</span></div>
+          </div>
+          <div class="result-item ri" data-q="q14" data-yes-label="Innocent spouse situation" data-no-label="No innocent spouse issue">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q14: No innocent spouse issue</span></div>
+          </div>
+        </div>
+
+        <!-- SECTION: Special Circumstances (Q10-Q13, Q22-Q24) -->
+        <div class="section-card" id="cat-special">
+          <div class="category-label">
+            <i class="fa-solid fa-star" style="font-size: 12px; color: var(--color-warning);"></i>
+            Special Circumstances (7 questions)
+          </div>
+          <div class="result-item ri" data-q="q10" data-yes-label="Economic hardship / unable to meet basic expenses" data-no-label="No current economic hardship" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q10: No current economic hardship</span></div>
+          </div>
+          <div class="result-item ri" data-q="q11" data-yes-label="Disability or serious medical condition" data-no-label="No disability or serious medical condition">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q11: No disability or serious medical condition</span></div>
+          </div>
+          <div class="result-item ri" data-q="q12" data-yes-label="Community property state resident" data-no-label="Non-community property state" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q12: Non-community property state</span></div>
+          </div>
+          <div class="result-item ri" data-q="q13" data-yes-label="Self-employed or business owner" data-no-label="Not self-employed" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q13: Not self-employed</span></div>
+          </div>
+          <div class="result-item ri" data-q="q22" data-yes-label="Asset transfers over $10K in past 12 months" data-no-label="No large asset transfers" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q22: No large asset transfers</span></div>
+          </div>
+          <div class="result-item ri" data-q="q23" data-yes-label="Pending tax litigation" data-no-label="No pending tax litigation" data-warn-yes="true">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q23: No pending tax litigation</span></div>
+          </div>
+          <div class="result-item ri" data-q="q24" data-yes-label="Filed extensions for delinquent years" data-no-label="No extensions filed for delinquent years">
+            <div class="result-icon" style="background: var(--color-success-light); color: var(--color-success);"><i class="fa-solid fa-check"></i></div>
+            <div style="flex:1;"><span style="font-size: 13px; font-weight: 500; color: var(--color-foreground);">Q24: No extensions filed for delinquent years</span></div>
+          </div>
+        </div>
+
+        <!-- Per-Program Eligibility Mapping -->
+        <div class="section-card" id="cat-programs">
+          <div class="category-label">
+            <i class="fa-solid fa-list-check" style="font-size: 12px; color: var(--brand-blue);"></i>
+            Program Eligibility Map
+          </div>
+          <div style="font-size: 11px; color: var(--color-muted-light); margin-bottom: 10px;">Which programs are blocked by which answers</div>
+
+          <!-- Program rows -->
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">Guaranteed IA</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-success-light); color: var(--color-success);">ELIGIBLE</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted-light); margin-top: 2px;">Requires: Q1=Yes, Q9=No, balance &le; $10K</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">Streamlined IA</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-warning-light); color: #92400E;">BLOCKED</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-danger); margin-top: 2px;"><i class="fa-solid fa-xmark" style="font-size: 8px; margin-right: 3px;"></i> Balance over $50K (needs Expanded Streamlined)</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">Expanded Streamlined IA</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-success-light); color: var(--color-success);">ELIGIBLE</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted-light); margin-top: 2px;">Requires: Q1=Yes, balance $50K-$100K, DDIA mandatory</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">OIC (DATC)</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-success-light); color: var(--color-success);">ELIGIBLE</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted-light); margin-top: 2px;">Requires: Q1=Yes, no bankruptcy, no open audit, no pending OIC</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">OIC (ETA)</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-success-light); color: var(--color-success);">ELIGIBLE</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted-light); margin-top: 2px;">Requires: Q1=Yes, no bankruptcy, exceptional hardship</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">Currently Not Collectible (CNC)</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-success-light); color: var(--color-success);">ELIGIBLE</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted-light); margin-top: 2px;">Requires: Q1=Yes, MDI &le; $0</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">Penalty Abatement (FTA)</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-success-light); color: var(--color-success);">ELIGIBLE</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted-light); margin-top: 2px;">Requires: Clean 3-year compliance history</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">PPIA</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-success-light); color: var(--color-success);">ELIGIBLE</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted-light); margin-top: 2px;">Requires: Q1=Yes, can't full-pay before CSED</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">CDP Hearing</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-success-light); color: var(--color-success);">ELIGIBLE</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted-light); margin-top: 2px;">Requires: Q16=Yes or Q17=Yes (within 30 days of notice)</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">Innocent Spouse (Form 8857)</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-success-light); color: var(--color-success);">ELIGIBLE</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted-light); margin-top: 2px;">Requires: Q14=Yes (joint return with erroneous items by spouse)</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">Short-Term Payment Plan</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-success-light); color: var(--color-success);">ELIGIBLE</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted-light); margin-top: 2px;">Requires: Balance &le; $100K, can pay within 180 days</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid var(--color-border);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">Lien Withdrawal (Form 12277)</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-warning-light); color: #92400E;">BLOCKED</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-danger); margin-top: 2px;"><i class="fa-solid fa-xmark" style="font-size: 8px; margin-right: 3px;"></i> Balance over $25K (requires balance &le; $25K + DDIA)</div>
+          </div>
+
+          <div style="padding: 8px 0;">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">Bankruptcy Discharge</span>
+              <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: var(--color-success-light); color: var(--color-success);">ELIGIBLE</span>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted-light); margin-top: 2px;">Requires: 3-year, 2-year, 240-day rules met per tax period</div>
+          </div>
+        </div>
+
+        <!-- Stat Highlight (computed) -->
+        <div class="stat-highlight" style="margin-top: 8px; text-align: center; padding: 20px; background: white; border-radius: 16px; border: 1px solid rgba(10, 22, 40, 0.1);">
+          <div style="display: flex; align-items: baseline; justify-content: center; gap: 6px;">
+            <span class="computed-value" data-bind="eligible-count" style="font-size: 2rem; font-weight: 900; color: var(--brand-blue); letter-spacing: -0.02em;">10</span>
+            <span style="font-size: 14px; font-weight: 600; color: var(--color-muted);">of</span>
+            <span class="computed-value" data-bind="total-resolution-types" style="font-size: 2rem; font-weight: 900; color: var(--brand-blue); letter-spacing: -0.02em;">13</span>
+          </div>
+          <span style="font-size: 13px; font-weight: 600; color: var(--color-muted); margin-top: 4px; display: block;">resolution types you may qualify for</span>
+          <span style="font-size: 11px; color: var(--color-muted-light); margin-top: 2px; display: block;">Based on your 24 screening answers</span>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1; min-height: 16px;"></div>
+
+        <!-- CTA -->
+        <div style="padding: 8px 0 8px; opacity: 0; animation: fadeInUp 0.5s 2.6s ease forwards;">
+          <button class="btn btn-primary" onclick="window.location.href='25c-penalty-screening.html'" style="font-size: 15px; padding: 16px 28px;">
+            Continue to Penalty Analysis
+            <i class="fa-solid fa-arrow-right" style="font-size: 13px;"></i>
+          </button>
+        </div>
+
+        <!-- Continue to Case Info -->
+        <div style="display: flex; flex-direction: column; gap: 10px; opacity: 0; animation: fadeInUp 0.5s 2.8s ease forwards;">
+          <button class="btn btn-outline" onclick="window.location.href='20-cases-list.html'" style="font-size: 14px; padding: 14px 28px;">
+            <i class="fa-solid fa-bookmark" style="margin-right: 6px;"></i>
+            Save & Come Back Later
+          </button>
+        </div>
+
+        <!-- Reassurance -->
+        <div style="text-align: center; padding: 12px 0 20px; opacity: 0; animation: fadeIn 0.5s 3.0s ease forwards;">
+          <div style="display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-shield-halved" style="font-size: 12px; color: var(--color-success);"></i>
+            <span style="font-size: 12px; color: var(--color-muted-light); font-weight: 500;">Your screening results have been saved</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Load screening answers from localStorage
+    const screeningAnswers = JSON.parse(localStorage.getItem('screening_answers') || '{}');
+
+    // Default state for demo (simulates previously answered screening questions -- all 24)
+    const demoDefaults = {
+      q1: true,       // All federal returns filed
+      q2: true,       // Current on estimated tax payments
+      q3: true,       // Current on payroll deposits
+      q4: false,      // No recent IRS notice
+      q5: false,      // No Revenue Officer
+      q6: false,      // No passport issues
+      q7: false,      // No prior IA default
+      q8: false,      // No prior OIC issues
+      q9: false,      // No prior IA in 5 years
+      q10: false,     // No economic hardship
+      q11: false,     // No disability
+      q12: false,     // Non-community property state
+      q13: false,     // Not self-employed
+      q14: false,     // No innocent spouse
+      q15: true,      // All state returns filed
+      q16: false,     // No NFTL
+      q17: false,     // No levy notice
+      q18: false,     // No wage garnishment
+      q19: false,     // No bank levy
+      q20: true,      // US citizen
+      q21: false,     // Not living abroad
+      q22: false,     // No large transfers
+      q23: false,     // No litigation
+      q24: false,     // No extensions
+      bankruptcy: false,
+      audit: false,
+      balance_over_50k: true,
+      fed_employee: false
+    };
+
+    // Merge localStorage with defaults
+    const answers = Object.assign({}, demoDefaults, screeningAnswers);
+
+    // Render all result items based on answers
+    function renderResults() {
+      const items = document.querySelectorAll('.result-item.ri');
+      items.forEach(item => {
+        const q = item.dataset.q;
+        const val = answers[q];
+        const yesLabel = item.dataset.yesLabel;
+        const noLabel = item.dataset.noLabel;
+        const warnIfYes = item.dataset.warnYes === 'true';
+        const warnIfNo = item.dataset.warn === 'true';
+
+        const isYes = val === true;
+        const isWarning = (isYes && warnIfYes) || (!isYes && warnIfNo);
+
+        const icon = item.querySelector('.result-icon');
+        const textEl = item.querySelector('span') || item.querySelector('div > span');
+
+        if (isWarning) {
+          icon.style.background = 'var(--color-warning-light)';
+          icon.style.color = 'var(--color-warning)';
+          icon.innerHTML = '<i class="fa-solid fa-exclamation"></i>';
+          if (textEl) textEl.textContent = isYes ? yesLabel : noLabel;
+        } else if (isYes && !warnIfYes) {
+          icon.style.background = 'var(--color-success-light)';
+          icon.style.color = 'var(--color-success)';
+          icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+          if (textEl) textEl.textContent = yesLabel;
+        } else {
+          icon.style.background = 'var(--color-success-light)';
+          icon.style.color = 'var(--color-success)';
+          icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+          if (textEl) textEl.textContent = noLabel;
+        }
+      });
+    }
+
+    // Render conditional banners
+    function renderBanners() {
+      const container = document.getElementById('bannerContainer');
+      let html = '';
+
+      // Bankruptcy banner
+      if (answers.bankruptcy === true) {
+        html += `
+          <div class="banner banner-danger" id="banner-bankruptcy">
+            <i class="fa-solid fa-gavel"></i>
+            <div>
+              <div style="font-weight: 700; margin-bottom: 2px;">Bankruptcy Detected</div>
+              <div style="font-size: 12px;">Active bankruptcy limits available resolution options. Consult with your tax professional before proceeding.</div>
+            </div>
+          </div>`;
+      }
+
+      // NFTL / Levy urgency banner
+      if (answers.q16 === true || answers.q17 === true) {
+        html += `
+          <div class="banner banner-warning" id="banner-urgency">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <div style="font-weight: 700; margin-bottom: 2px;">URGENT: Possible CDP Deadline</div>
+              <div style="font-size: 12px;">You may have a 30-day deadline to request a Collection Due Process (CDP) hearing. Act immediately.</div>
+            </div>
+          </div>`;
+      }
+
+      // Wage garnishment / bank levy banner
+      if (answers.q18 === true || answers.q19 === true) {
+        html += `
+          <div class="banner banner-warning" id="banner-collection">
+            <i class="fa-solid fa-hand"></i>
+            <div>
+              <div style="font-weight: 700; margin-bottom: 2px;">Active Collection Actions</div>
+              <div style="font-size: 12px;">You have active garnishment or levy actions. Expedited resolution may be needed.</div>
+            </div>
+          </div>`;
+      }
+
+      container.innerHTML = html;
+
+      // Animate banners
+      setTimeout(() => {
+        container.querySelectorAll('.banner').forEach((b, i) => {
+          setTimeout(() => b.classList.add('animate-in'), i * 150);
+        });
+      }, 900);
+    }
+
+    // Compute eligible resolution types
+    function computeEligibility() {
+      const totalTypes = 13;
+      let disqualified = 0;
+      if (answers.bankruptcy === true) disqualified += 3;
+      if (answers.q1 !== true) disqualified += 2;
+      if (answers.balance_over_50k === true) disqualified += 1;
+      if (answers.q23 === true) disqualified += 1;
+
+      const eligible = Math.max(totalTypes - disqualified, 0);
+      const countEl = document.querySelector('[data-bind="eligible-count"]');
+      const totalEl = document.querySelector('[data-bind="total-resolution-types"]');
+      if (countEl) countEl.textContent = eligible;
+      if (totalEl) totalEl.textContent = totalTypes;
+    }
+
+    // Initialize
+    renderResults();
+    renderBanners();
+    computeEligibility();
+
+    // Stagger result item animations
+    const sectionCards = document.querySelectorAll('.section-card');
+    sectionCards.forEach((card, ci) => {
+      setTimeout(() => {
+        card.classList.add('animate-in');
+        const items = card.querySelectorAll('.result-item');
+        items.forEach((item, i) => {
+          setTimeout(() => item.classList.add('animate-in'), 100 + (i * 100));
+        });
+      }, 900 + (ci * 250));
+    });
+  </script>
+</body>
+</html>

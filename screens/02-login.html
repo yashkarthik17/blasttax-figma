@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Sign In</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    /* Floating soft shapes (light mode) */
+    .float-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .float-orb {
+      display: none;
+    }
+
+    .orb-1 {
+      width: 200px;
+      height: 200px;
+      background: rgba(10, 22, 40, 0.06);
+      top: -60px;
+      right: -40px;
+      animation-delay: 0.3s;
+    }
+
+    .orb-2 {
+      width: 180px;
+      height: 180px;
+      background: rgba(230, 57, 70, 0.04);
+      bottom: 15%;
+      left: -50px;
+      animation-delay: 0.5s;
+    }
+
+    .orb-3 {
+      width: 140px;
+      height: 140px;
+      background: rgba(0, 166, 81, 0.04);
+      top: 45%;
+      right: -30px;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes orbFadeIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Stagger entrance */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: staggerIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes staggerIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+    .delay-6 { animation-delay: 0.6s; }
+    .delay-7 { animation-delay: 0.7s; }
+    .delay-8 { animation-delay: 0.8s; }
+    .delay-9 { animation-delay: 0.9s; }
+    .delay-10 { animation-delay: 1.0s; }
+
+    /* Input wrapper with icon */
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #CBD5E1;
+      font-size: 15px;
+      transition: color 0.2s ease;
+      pointer-events: none;
+    }
+
+    .input-wrapper input {
+      padding-left: 46px;
+    }
+
+    .input-wrapper input:focus ~ .input-icon,
+    .input-wrapper input:focus + .input-icon {
+      color: #0A1628;
+    }
+
+    .input-wrapper .eye-toggle {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #CBD5E1;
+      font-size: 15px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .input-wrapper .eye-toggle:hover {
+      color: #64748B;
+    }
+
+    /* Social buttons */
+    .social-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 16px;
+      background: white;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 9999px;
+      font-family: 'DM Sans', 'Geist', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #0A1628;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .social-btn:hover {
+      border-color: #CBD5E1;
+      box-shadow: none;
+      transform: translateY(-1px);
+    }
+
+    .social-btn:active {
+      transform: scale(0.97);
+    }
+
+    .social-btn img {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Divider with text */
+    .divider-text {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .divider-text::before,
+    .divider-text::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #E2E8F0;
+    }
+
+    .divider-text span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    /* Reassurance bar */
+    .reassurance-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    .reassurance-bar i {
+      font-size: 11px;
+      color: #00A651;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen" style="position: relative;">
+      <!-- Background shapes -->
+      <div class="float-bg">
+        <div class="float-orb orb-1"></div>
+        <div class="float-orb orb-2"></div>
+        <div class="float-orb orb-3"></div>
+      </div>
+
+      <div class="screen-content" style="position: relative; z-index: 1; padding-top: 24px;">
+        <!-- Logo section -->
+        <div class="stagger-item delay-1" style="text-align: center; margin-bottom: 8px;">
+          <div style="font-size: 1.7rem; font-weight: 900; letter-spacing: -0.02em;">
+            <span class="logo-blast">Blast</span><span class="logo-tax">Tax</span>
+          </div>
+        </div>
+
+        <div class="stagger-item delay-2" style="text-align: center; margin-bottom: 4px;">
+          <h1 style="font-size: 1.5rem; font-weight: 800; color: #0A1628; letter-spacing: -0.01em;">Welcome back</h1>
+        </div>
+
+        <div class="stagger-item delay-3" style="text-align: center; margin-bottom: 32px;">
+          <p style="font-size: 0.85rem; color: #94A3B8; font-weight: 400; line-height: 1.5;">Sign in to continue your tax resolution journey</p>
+        </div>
+
+        <!-- Email input -->
+        <div class="stagger-item delay-4 input-group">
+          <div class="input-wrapper">
+            <input type="email" class="input" placeholder="Email address" id="emailInput">
+            <i class="fas fa-envelope input-icon"></i>
+          </div>
+        </div>
+
+        <!-- Password input -->
+        <div class="stagger-item delay-5 input-group">
+          <div class="input-wrapper">
+            <input type="password" class="input" placeholder="Password" id="passwordInput" style="padding-right: 46px;">
+            <i class="fas fa-lock input-icon"></i>
+            <button class="eye-toggle" id="eyeToggle" type="button" aria-label="Toggle password visibility">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Forgot password -->
+        <div class="stagger-item delay-5" style="text-align: right; margin-top: -8px; margin-bottom: 24px;">
+          <a href="02d-password-reset.html" style="font-size: 0.8rem; font-weight: 600; color: #0A1628; text-decoration: none;">Forgot password?</a>
+        </div>
+
+        <!-- Sign In Button -->
+        <div class="stagger-item delay-6" style="margin-bottom: 28px;">
+          <button class="btn btn-primary" style="font-size: 0.95rem; padding: 15px 28px;">
+            Sign In
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="stagger-item delay-7 divider-text" style="margin-bottom: 24px;">
+          <span>or continue with</span>
+        </div>
+
+        <!-- Social auth -->
+        <div class="stagger-item delay-8" style="display: flex; gap: 12px; margin-bottom: 28px;">
+          <button class="social-btn">
+            <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0124 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 01-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+            Google
+          </button>
+          <button class="social-btn">
+            <i class="fab fa-apple" style="font-size: 20px; color: #0A1628;"></i>
+            Apple
+          </button>
+        </div>
+
+        <!-- Sign up link -->
+        <div class="stagger-item delay-9" style="text-align: center; margin-bottom: 20px;">
+          <p style="font-size: 0.82rem; color: #94A3B8; font-weight: 400;">
+            Don't have an account? <a href="02b-register.html" style="font-weight: 700; color: #0A1628; text-decoration: none;">Sign up</a>
+          </p>
+        </div>
+
+        <!-- Spacer to push reassurance down -->
+        <div style="flex: 1;"></div>
+
+        <!-- Reassurance -->
+        <div class="stagger-item delay-10 reassurance-bar" style="margin-bottom: 16px; padding-bottom: 10px;">
+          <i class="fas fa-lock"></i>
+          <span>Your data is encrypted and secure</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'"><i class="fas fa-house"></i><span>Home</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'"><i class="fas fa-headset"></i><span>Expert</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'"><i class="fas fa-scale-balanced"></i><span>Resolve</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'"><i class="fas fa-folder"></i><span>Cases</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'"><i class="fas fa-user"></i><span>Account</span></button>
+    </div>
+  </div>
+
+  <script>
+    // Eye toggle for password
+    const eyeToggle = document.getElementById('eyeToggle');
+    const passwordInput = document.getElementById('passwordInput');
+
+    eyeToggle.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      eyeToggle.querySelector('i').classList.toggle('fa-eye');
+      eyeToggle.querySelector('i').classList.toggle('fa-eye-slash');
+    });
+
+    // Focus animations for inputs
+    document.querySelectorAll('.input').forEach(input => {
+      input.addEventListener('focus', () => {
+        const icon = input.parentElement.querySelector('.input-icon');
+        if (icon) icon.style.color = '#0A1628';
+      });
+      input.addEventListener('blur', () => {
+        const icon = input.parentElement.querySelector('.input-icon');
+        if (icon) icon.style.color = '#CBD5E1';
+      });
+    });
+  </script>
+</body>
+</html>

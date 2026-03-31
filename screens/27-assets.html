@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Assets</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .asset-section {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .asset-section.animate-in {
+      animation: assetIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes assetIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .asset-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .asset-header:hover {
+      background: var(--color-surface-alt);
+    }
+
+    .asset-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .asset-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .asset-body {
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .asset-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .asset-row:last-child {
+      border-bottom: none;
+    }
+
+    .add-btn-sm {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--brand-blue-light);
+      color: var(--brand-blue);
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.2s ease;
+    }
+
+    .add-btn-sm:hover {
+      background: #dbe4ff;
+    }
+
+    .plaid-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: white;
+      border: 1.5px dashed rgba(10, 22, 40, 0.2);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 12px;
+    }
+
+    .plaid-card:hover {
+      border-color: var(--brand-blue);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .total-footer {
+      background: #0A1628;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .chevron-toggle {
+      transition: transform 0.3s ease;
+      font-size: 12px;
+      color: var(--color-placeholder);
+    }
+
+    .chevron-toggle.open {
+      transform: rotate(180deg);
+    }
+
+    .field-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .field-group {
+      flex: 1;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 8px 10px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-foreground);
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .field-input:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: 0 0 0 2px rgba(10, 22, 40, 0.06);
+    }
+
+    .field-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238585A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px;
+    }
+
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .toggle-switch input[type="checkbox"] {
+      width: 36px;
+      height: 20px;
+      appearance: none;
+      background: var(--color-border-strong);
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input[type="checkbox"]::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-switch input[type="checkbox"]:checked {
+      background: var(--brand-blue);
+    }
+
+    .toggle-switch input[type="checkbox"]:checked::after {
+      transform: translateX(16px);
+    }
+
+    .toggle-switch span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-muted);
+    }
+
+    .qsv-note {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #FFFBEB;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #92400E;
+      margin-top: 8px;
+    }
+
+    .computed-display {
+      padding: 8px 10px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-foreground);
+      text-align: right;
+    }
+
+    .age-note {
+      font-size: 10px;
+      color: var(--color-muted);
+      line-height: 1.5;
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: var(--color-surface-alt);
+      border-radius: 8px;
+    }
+
+    .radio-pill-sm {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .radio-pill-sm:hover { border-color: var(--brand-blue); color: var(--brand-blue); }
+    .radio-pill-sm.selected { background: var(--brand-blue-light); border-color: var(--brand-blue); color: var(--brand-blue); }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Progress Bar -->
+      <div style="padding: 0 20px;">
+        <div class="progress-bar-wrapper" style="margin-top: 4px;">
+          <div class="progress-bar-fill" style="width: 55%;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+          <span style="font-size: 12px; font-weight: 600; color: var(--color-muted-light);">Step 4 of 6</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--brand-blue);">Asset Analysis</span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="padding-top: 14px;">
+        <!-- Heading -->
+        <div style="margin-bottom: 4px; opacity: 0; animation: fadeInUp 0.5s 0.2s ease forwards;">
+          <h1 style="font-size: 1.3rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">Let's look at your assets</h1>
+          <p style="font-size: 12.5px; color: var(--color-muted-light); margin-top: 3px; line-height: 1.4;">This helps us calculate your Reasonable Collection Potential (RCP)</p>
+        </div>
+
+        <!-- Plaid Integration -->
+        <div class="plaid-card" style="opacity: 0; animation: fadeInUp 0.5s 0.3s ease forwards;">
+          <div style="width: 40px; height: 40px; border-radius: 10px; background: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(0,0,0,0.03); flex-shrink: 0;">
+            <i class="fa-solid fa-building-columns" style="color: var(--brand-blue); font-size: 16px;"></i>
+          </div>
+          <div style="flex: 1;">
+            <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground); display: block;">Connect your bank</span>
+            <span style="font-size: 11.5px; color: var(--color-muted-light);">Automatic import via secure connection</span>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color: var(--color-placeholder); font-size: 11px;"></i>
+        </div>
+
+        <!-- Asset Sections -->
+
+        <!-- Bank Accounts -->
+        <div class="asset-section" id="sec1">
+          <div class="asset-header" onclick="toggleSection(this)">
+            <div class="asset-header-left">
+              <div class="asset-icon" style="background: var(--brand-blue-light); color: var(--brand-blue);">
+                <i class="fa-solid fa-piggy-bank"></i>
+              </div>
+              <div>
+                <span style="font-size: 13.5px; font-weight: 700; color: var(--color-foreground); display: block;">Bank Accounts</span>
+                <span style="font-size: 11.5px; color: var(--color-muted-light);">2 accounts</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">$4,200</span>
+              <i class="fa-solid fa-chevron-down chevron-toggle open"></i>
+            </div>
+          </div>
+          <div class="asset-body">
+            <div class="asset-row">
+              <div style="flex: 1;">
+                <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Chase Checking</span>
+                <span style="font-size: 11px; color: var(--color-muted-light); display: block;">Checking &middot; ****3421</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">$3,400</span>
+              </div>
+            </div>
+            <div class="field-row" style="margin-top: 4px;">
+              <div class="field-group">
+                <label>Last 4 of Account #</label>
+                <input type="text" class="field-input" value="3421" maxlength="4" placeholder="0000" style="width: 80px;">
+              </div>
+              <div class="field-group" style="flex: none;">
+                <div class="toggle-switch" style="margin-top: 16px;">
+                  <input type="checkbox" id="joint-chase">
+                  <span>Joint account?</span>
+                </div>
+              </div>
+            </div>
+            <div class="asset-row" style="margin-top: 6px;">
+              <div style="flex: 1;">
+                <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Ally Savings</span>
+                <span style="font-size: 11px; color: var(--color-muted-light); display: block;">Savings &middot; ****7890</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">$800</span>
+              </div>
+            </div>
+            <div class="field-row" style="margin-top: 4px;">
+              <div class="field-group">
+                <label>Last 4 of Account #</label>
+                <input type="text" class="field-input" value="7890" maxlength="4" placeholder="0000" style="width: 80px;">
+              </div>
+              <div class="field-group" style="flex: none;">
+                <div class="toggle-switch" style="margin-top: 16px;">
+                  <input type="checkbox" id="joint-ally">
+                  <span>Joint account?</span>
+                </div>
+              </div>
+            </div>
+            <div style="padding-top: 8px;">
+              <button class="add-btn-sm"><i class="fa-solid fa-plus" style="font-size: 10px;"></i> Add Account</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Estate -->
+        <div class="asset-section" id="sec2">
+          <div class="asset-header" onclick="toggleSection(this)">
+            <div class="asset-header-left">
+              <div class="asset-icon" style="background: #F5F0FF; color: #7C3AED;">
+                <i class="fa-solid fa-house"></i>
+              </div>
+              <div>
+                <span style="font-size: 13.5px; font-weight: 700; color: var(--color-foreground); display: block;">Real Estate</span>
+                <span style="font-size: 11.5px; color: var(--color-muted-light);">1 property</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">$15,000</span>
+              <i class="fa-solid fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+          <div class="asset-body" style="display: none;">
+            <div class="asset-row">
+              <div>
+                <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Primary Residence</span>
+                <span style="font-size: 11px; color: var(--color-muted-light); display: block;">1234 Desert Rd, Phoenix, AZ</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Fair Market Value</label>
+                <input type="text" class="field-input" value="$320,000">
+              </div>
+              <div class="field-group">
+                <label>Mortgage Balance</label>
+                <input type="text" class="field-input" value="$285,000">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>HELOC Balance</label>
+                <input type="text" class="field-input" value="$20,000" placeholder="$0">
+              </div>
+              <div class="field-group">
+                <label>Date Purchased</label>
+                <input type="date" class="field-input" value="2019-06-15">
+              </div>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="homestead">
+              <span>Homestead exemption filed?</span>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="joint-realestate">
+              <span>Joint ownership?</span>
+            </div>
+            <div class="qsv-note">
+              <i class="fa-solid fa-calculator" style="font-size: 10px;"></i>
+              IRS Quick Sale Value = 80% of FMV. QSV Equity: $15,000
+            </div>
+            <div style="padding-top: 8px;">
+              <button class="add-btn-sm"><i class="fa-solid fa-plus" style="font-size: 10px;"></i> Add Property</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicles -->
+        <div class="asset-section" id="sec3">
+          <div class="asset-header" onclick="toggleSection(this)">
+            <div class="asset-header-left">
+              <div class="asset-icon" style="background: #F0FDFA; color: #0D9488;">
+                <i class="fa-solid fa-car"></i>
+              </div>
+              <div>
+                <span style="font-size: 13.5px; font-weight: 700; color: var(--color-foreground); display: block;">Vehicles</span>
+                <span style="font-size: 11.5px; color: var(--color-muted-light);">1 vehicle</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">$4,200</span>
+              <i class="fa-solid fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+          <div class="asset-body" style="display: none;">
+            <div class="asset-row">
+              <div>
+                <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">2020 Honda Civic</span>
+                <span style="font-size: 11px; color: var(--color-muted-light); display: block;">Primary vehicle</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Fair Market Value</label>
+                <input type="text" class="field-input" value="$18,500">
+              </div>
+              <div class="field-group">
+                <label>Loan Balance</label>
+                <input type="text" class="field-input" value="$13,300">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Mileage</label>
+                <input type="number" class="field-input" value="47200" placeholder="0">
+              </div>
+              <div class="field-group">
+                <label>Lease vs Own</label>
+                <div style="display: flex; gap: 6px; margin-top: 0;">
+                  <div class="radio-pill-sm" onclick="selectRadioSm(this)">Leased</div>
+                  <div class="radio-pill-sm selected" onclick="selectRadioSm(this)">Owned</div>
+                </div>
+              </div>
+            </div>
+            <div class="qsv-note">
+              <i class="fa-solid fa-calculator" style="font-size: 10px;"></i>
+              IRS Quick Sale Value = 80% of FMV. QSV Equity: $1,500
+            </div>
+            <div style="padding-top: 8px;">
+              <button class="add-btn-sm"><i class="fa-solid fa-plus" style="font-size: 10px;"></i> Add Vehicle</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Retirement Accounts -->
+        <div class="asset-section" id="sec4">
+          <div class="asset-header" onclick="toggleSection(this)">
+            <div class="asset-header-left">
+              <div class="asset-icon" style="background: var(--color-warning-light); color: var(--color-warning);">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <div>
+                <span style="font-size: 13.5px; font-weight: 700; color: var(--color-foreground); display: block;">Retirement Accounts</span>
+                <span style="font-size: 11.5px; color: var(--color-muted-light);">1 account</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">$42,000</span>
+              <i class="fa-solid fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+          <div class="asset-body" style="display: none;">
+            <div class="asset-row">
+              <div>
+                <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">401(k) - Fidelity</span>
+                <span style="font-size: 11px; color: var(--color-muted-light); display: block;">Employer retirement plan</span>
+              </div>
+              <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">$42,000</span>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Account Holder Age</label>
+                <input type="number" class="field-input" value="42" placeholder="Age">
+              </div>
+              <div class="field-group">
+                <label>Account Balance</label>
+                <input type="text" class="field-input" value="$42,000">
+              </div>
+            </div>
+            <div class="age-note">
+              <strong>Under 59 1/2:</strong> 10% early withdrawal penalty applies.<br>
+              <strong>59 1/2 - 65:</strong> No early withdrawal penalty.<br>
+              <strong>65+:</strong> May exclude reasonably needed amounts for retirement.<br><br>
+              <span style="color: var(--brand-blue); font-weight: 600;">Computed QSV:</span> Balance ($42,000) - 10% penalty ($4,200) - ~25% tax ($9,450) = <strong>$28,350</strong> net liquidation value
+            </div>
+            <div style="padding-top: 8px;">
+              <button class="add-btn-sm"><i class="fa-solid fa-plus" style="font-size: 10px;"></i> Add Account</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Life Insurance (NEW) -->
+        <div class="asset-section" id="sec5">
+          <div class="asset-header" onclick="toggleSection(this)">
+            <div class="asset-header-left">
+              <div class="asset-icon" style="background: #FDF2F8; color: #DB2777;">
+                <i class="fa-solid fa-shield-heart"></i>
+              </div>
+              <div>
+                <span style="font-size: 13.5px; font-weight: 700; color: var(--color-foreground); display: block;">Life Insurance</span>
+                <span style="font-size: 11.5px; color: var(--color-muted-light);">1 policy</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">$3,200</span>
+              <i class="fa-solid fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+          <div class="asset-body" style="display: none;">
+            <div class="field-row">
+              <div class="field-group">
+                <label>Policy Type</label>
+                <select class="field-input field-select">
+                  <option selected>Whole</option>
+                  <option>Term</option>
+                  <option>Universal</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Face Value</label>
+                <input type="text" class="field-input" value="$250,000">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Cash Surrender Value (CSV)</label>
+                <input type="text" class="field-input" value="$4,500">
+              </div>
+              <div class="field-group">
+                <label>Policy Loans</label>
+                <input type="text" class="field-input" value="$1,300">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Net CSV (IRS Asset Value)</label>
+                <div class="computed-display">$3,200</div>
+              </div>
+            </div>
+            <div style="font-size: 10px; color: var(--color-muted); margin-top: 6px; padding: 6px 10px; background: var(--color-surface-alt); border-radius: 6px;">
+              <i class="fa-solid fa-info-circle" style="font-size: 9px; color: var(--brand-blue);"></i>
+              Net CSV = Cash Surrender Value minus Policy Loans. This is what the IRS counts as an asset.
+            </div>
+            <div style="padding-top: 8px;">
+              <button class="add-btn-sm"><i class="fa-solid fa-plus" style="font-size: 10px;"></i> Add Policy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Interests (NEW) -->
+        <div class="asset-section" id="sec6">
+          <div class="asset-header" onclick="toggleSection(this)">
+            <div class="asset-header-left">
+              <div class="asset-icon" style="background: #FEF3C7; color: #D97706;">
+                <i class="fa-solid fa-briefcase"></i>
+              </div>
+              <div>
+                <span style="font-size: 13.5px; font-weight: 700; color: var(--color-foreground); display: block;">Business Interests</span>
+                <span style="font-size: 11.5px; color: var(--color-muted-light);">None added</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-placeholder);">$0</span>
+              <i class="fa-solid fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+          <div class="asset-body" style="display: none;">
+            <div class="field-row">
+              <div class="field-group">
+                <label>Business Name</label>
+                <input type="text" class="field-input" placeholder="Business name">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Ownership %</label>
+                <input type="number" class="field-input" placeholder="100" max="100">
+              </div>
+              <div class="field-group">
+                <label>Estimated Value</label>
+                <input type="text" class="field-input" placeholder="$0">
+              </div>
+            </div>
+            <div style="padding-top: 8px;">
+              <button class="add-btn-sm"><i class="fa-solid fa-plus" style="font-size: 10px;"></i> Add Business</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cryptocurrency (NEW) -->
+        <div class="asset-section" id="sec7">
+          <div class="asset-header" onclick="toggleSection(this)">
+            <div class="asset-header-left">
+              <div class="asset-icon" style="background: #F0FDFA; color: #0D9488;">
+                <i class="fa-brands fa-bitcoin"></i>
+              </div>
+              <div>
+                <span style="font-size: 13.5px; font-weight: 700; color: var(--color-foreground); display: block;">Cryptocurrency</span>
+                <span style="font-size: 11.5px; color: var(--color-muted-light);">None added</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-placeholder);">$0</span>
+              <i class="fa-solid fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+          <div class="asset-body" style="display: none;">
+            <div class="field-row">
+              <div class="field-group">
+                <label>Exchange / Wallet</label>
+                <input type="text" class="field-input" placeholder="e.g., Coinbase, Ledger">
+              </div>
+              <div class="field-group">
+                <label>Estimated Value</label>
+                <input type="text" class="field-input" placeholder="$0">
+              </div>
+            </div>
+            <div style="padding-top: 8px;">
+              <button class="add-btn-sm"><i class="fa-solid fa-plus" style="font-size: 10px;"></i> Add Wallet</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Assets -->
+        <div class="asset-section" id="sec8">
+          <div class="asset-header" onclick="toggleSection(this)">
+            <div class="asset-header-left">
+              <div class="asset-icon" style="background: var(--color-surface-alt); color: var(--color-muted);">
+                <i class="fa-solid fa-box-open"></i>
+              </div>
+              <div>
+                <span style="font-size: 13.5px; font-weight: 700; color: var(--color-foreground); display: block;">Other Assets</span>
+                <span style="font-size: 11.5px; color: var(--color-muted-light);">None added</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-placeholder);">$0</span>
+              <i class="fa-solid fa-chevron-down chevron-toggle"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Running Total -->
+        <div class="total-footer" style="opacity: 0; animation: fadeInUp 0.5s 1.0s ease forwards;">
+          <div>
+            <span style="font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.06em;">Total Asset Equity</span>
+            <div style="font-size: 1.3rem; font-weight: 900; color: white; letter-spacing: -0.02em; margin-top: 2px;">$26,600</div>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 11px; color: rgba(255,255,255,0.4);">Used for RCP</span>
+            <div style="margin-top: 4px;">
+              <span class="ai-badge" style="font-size: 10px; padding: 3px 8px; background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-calculated
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1; min-height: 12px;"></div>
+
+        <!-- Continue -->
+        <div style="padding: 12px 0 20px; opacity: 0; animation: fadeInUp 0.5s 1.2s ease forwards;">
+          <button class="btn btn-primary" onclick="window.location.href='28-income-expenses.html'" style="font-size: 15px; padding: 16px 28px;">
+            Continue
+            <i class="fa-solid fa-arrow-right" style="font-size: 13px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Stagger section animations
+    const sections = document.querySelectorAll('.asset-section');
+    sections.forEach((sec, index) => {
+      setTimeout(() => {
+        sec.classList.add('animate-in');
+      }, 400 + (index * 100));
+    });
+
+    function toggleSection(header) {
+      const section = header.parentElement;
+      const body = section.querySelector('.asset-body');
+      const chevron = header.querySelector('.chevron-toggle');
+
+      if (body) {
+        if (body.style.display === 'none') {
+          body.style.display = 'block';
+          chevron.classList.add('open');
+        } else {
+          body.style.display = 'none';
+          chevron.classList.remove('open');
+        }
+      } else {
+        chevron.classList.toggle('open');
+      }
+    }
+
+    function selectRadioSm(pill) {
+      const group = pill.parentElement;
+      group.querySelectorAll('.radio-pill-sm').forEach(p => p.classList.remove('selected'));
+      pill.classList.add('selected');
+    }
+  </script>
+</body>
+</html>

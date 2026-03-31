@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Disaster Relief</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: { 'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)' },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.15s; }
+    .d3 { animation-delay: 0.25s; }
+    .d4 { animation-delay: 0.35s; }
+    .d5 { animation-delay: 0.50s; }
+    .d6 { animation-delay: 0.65s; }
+    .d7 { animation-delay: 0.80s; }
+    .d8 { animation-delay: 0.95s; }
+    .d9 { animation-delay: 1.10s; }
+
+    .field-select {
+      width: 100%;
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 10px;
+      font-family: 'DM Sans', 'Geist', system-ui, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0A1628;
+      outline: none;
+      transition: all 0.2s ease;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238585A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+    .field-select:focus {
+      border-color: #0A1628;
+      background-color: white;
+      box-shadow: 0 0 0 3px rgba(0,61,165,0.08);
+    }
+
+    .disaster-card {
+      background: white;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .coverage-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+    }
+
+    .check-btn {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .check-btn:hover {
+      transform: translateY(-1px);
+    }
+    .check-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes resultSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .result-animate {
+      animation: resultSlide 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header" style="padding:14px 20px 12px;">
+        <div onclick="history.back()" style="width:36px; height:36px; border-radius:12px; background:#F8FAFC; border:1px solid #E2E8F0; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s ease; flex-shrink:0;">
+          <i class="fas fa-arrow-left" style="font-size:14px; color:#64748B;"></i>
+        </div>
+        <div style="flex:1; font-size:0.95rem; font-weight:800; color:#0A1628; text-align:center;">Disaster Relief</div>
+        <div style="width:36px; flex-shrink:0;"></div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 32px; gap: 14px;">
+
+        <!-- Heading -->
+        <div class="stagger-item d1" style="text-align:center; padding:4px 0 4px;">
+          <div style="display:inline-flex; align-items:center; gap:5px; padding:4px 12px; background:#FFF7ED; border-radius:9999px; font-size:0.65rem; font-weight:700; color:#D97706; margin-bottom:10px;">
+            <i class="fas fa-house-tsunami" style="font-size:9px;"></i> FEMA RELIEF
+          </div>
+          <h1 style="font-size:1.3rem; font-weight:800; color:#0A1628; line-height:1.2; letter-spacing:-0.01em;">
+            Tax Relief for Disaster Areas
+          </h1>
+        </div>
+
+        <!-- Explanation -->
+        <div class="stagger-item d2" style="background:#F8FAFC; border-radius:14px; padding:14px 16px;">
+          <p style="font-size:0.78rem; color:#64748B; line-height:1.65; margin:0;">
+            When FEMA declares a federal disaster area, the IRS automatically extends deadlines and may abate penalties for taxpayers in affected regions.
+          </p>
+        </div>
+
+        <!-- Check Your Area -->
+        <div class="stagger-item d3" style="background:white; border:1px solid #E2E8F0; border-radius:18px; padding:18px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+            <div style="width:30px; height:30px; border-radius:8px; background:#FFF7ED; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-map-location-dot" style="font-size:12px; color:#D97706;"></i>
+            </div>
+            <div style="font-size:0.85rem; font-weight:700; color:#0A1628;">Check Your Area</div>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label style="display:block; font-size:0.68rem; font-weight:600; color:#94A3B8; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px;">State</label>
+            <select class="field-select" id="stateSelect" onchange="updateCounties()">
+              <option value="">Select your state...</option>
+              <option value="FL">Florida</option>
+              <option value="TX">Texas</option>
+              <option value="CA">California</option>
+              <option value="LA">Louisiana</option>
+              <option value="NC">North Carolina</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label style="display:block; font-size:0.68rem; font-weight:600; color:#94A3B8; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px;">County</label>
+            <select class="field-select" id="countySelect" disabled>
+              <option value="">Select state first...</option>
+            </select>
+          </div>
+
+          <div class="check-btn" onclick="checkEligibility()" style="padding:12px; background:#0A1628; border-radius:12px; text-align:center; color:white; font-size:0.82rem; font-weight:700;">
+            <i class="fas fa-search" style="margin-right:6px; font-size:11px;"></i> Check Eligibility
+          </div>
+
+          <!-- Result -->
+          <div id="eligibilityResult" style="display:none; margin-top:14px; border-radius:12px; padding:12px 14px;">
+          </div>
+        </div>
+
+        <!-- Current Declarations -->
+        <div class="stagger-item d4" style="font-size:0.7rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; padding:0 4px;">
+          Current Disaster Declarations
+        </div>
+
+        <!-- Disaster 1 -->
+        <div class="stagger-item d5 disaster-card">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <div style="width:28px; height:28px; border-radius:8px; background:#FFF0F1; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-hurricane" style="font-size:12px; color:#E63946;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">Hurricane Milton</div>
+              <div style="font-size:0.68rem; color:#94A3B8;">FL, TX &mdash; Extended to Oct 15, 2026</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span style="padding:3px 8px; background:#FFF0F1; border-radius:6px; font-size:0.62rem; font-weight:600; color:#E63946;">FEMA-4831</span>
+            <span style="padding:3px 8px; background:#E6F9EE; border-radius:6px; font-size:0.62rem; font-weight:600; color:#00A651;">Active</span>
+          </div>
+        </div>
+
+        <!-- Disaster 2 -->
+        <div class="stagger-item d5 disaster-card">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <div style="width:28px; height:28px; border-radius:8px; background:#FFF7ED; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-fire" style="font-size:12px; color:#F5A623;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">California Wildfires</div>
+              <div style="font-size:0.68rem; color:#94A3B8;">CA &mdash; Extended to Jun 15, 2026</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span style="padding:3px 8px; background:#FFF7ED; border-radius:6px; font-size:0.62rem; font-weight:600; color:#D97706;">FEMA-4815</span>
+            <span style="padding:3px 8px; background:#E6F9EE; border-radius:6px; font-size:0.62rem; font-weight:600; color:#00A651;">Active</span>
+          </div>
+        </div>
+
+        <!-- What's Covered -->
+        <div class="stagger-item d6" style="background:white; border:1px solid #E2E8F0; border-radius:18px; padding:18px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+          <div style="font-size:0.7rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">What's Covered</div>
+
+          <div class="coverage-row">
+            <div style="width:20px; height:20px; border-radius:6px; background:#00A651; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+            </div>
+            <span style="font-size:0.78rem; font-weight:500; color:#0A1628;">Filing deadline extensions</span>
+          </div>
+
+          <div class="coverage-row">
+            <div style="width:20px; height:20px; border-radius:6px; background:#00A651; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+            </div>
+            <span style="font-size:0.78rem; font-weight:500; color:#0A1628;">Payment deadline extensions</span>
+          </div>
+
+          <div class="coverage-row">
+            <div style="width:20px; height:20px; border-radius:6px; background:#00A651; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+            </div>
+            <span style="font-size:0.78rem; font-weight:500; color:#0A1628;">FTF and FTP penalty abatement</span>
+          </div>
+
+          <div class="coverage-row">
+            <div style="width:20px; height:20px; border-radius:6px; background:#00A651; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+            </div>
+            <span style="font-size:0.78rem; font-weight:500; color:#0A1628;">Interest abatement (sometimes)</span>
+          </div>
+
+          <div class="coverage-row">
+            <div style="width:20px; height:20px; border-radius:6px; background:#00A651; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-check" style="font-size:10px; color:white;"></i>
+            </div>
+            <span style="font-size:0.78rem; font-weight:500; color:#0A1628;">Estimated tax penalty waiver</span>
+          </div>
+        </div>
+
+        <!-- No Action Needed Callout -->
+        <div class="stagger-item d7" style="display:flex; align-items:flex-start; gap:10px; padding:14px 16px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:14px;">
+          <i class="fas fa-circle-check" style="font-size:14px; color:#10B981; margin-top:1px; flex-shrink:0;"></i>
+          <div style="font-size:0.75rem; color:#065F46; line-height:1.6; font-weight:500;">
+            <strong>No action needed:</strong> Relief is automatic if your address on file with the IRS is in the declared disaster area.
+          </div>
+        </div>
+
+        <!-- What If Not Automatic -->
+        <div class="stagger-item d8" style="display:flex; align-items:flex-start; gap:10px; padding:14px 16px; background:#EBF0FF; border:1px solid #C5D5F5; border-radius:14px;">
+          <i class="fas fa-circle-info" style="font-size:14px; color:#2563EB; margin-top:1px; flex-shrink:0;"></i>
+          <div style="font-size:0.75rem; color:#1E40AF; line-height:1.6; font-weight:500;">
+            <strong>Not applied automatically?</strong> Call the IRS at 866-562-5227 or submit Form 4506-T to verify your address is linked to the disaster area.
+          </div>
+        </div>
+
+        <!-- Learn More Link -->
+        <div class="stagger-item d9" style="text-align:center; padding:4px 0;">
+          <a href="https://www.irs.gov/newsroom/tax-relief-in-disaster-situations" target="_blank" style="font-size:0.78rem; color:#2563EB; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
+            <i class="fas fa-external-link-alt" style="font-size:10px;"></i> View IRS Disaster Relief Page
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const countyData = {
+      FL: ['Miami-Dade', 'Broward', 'Palm Beach', 'Hillsborough', 'Orange', 'Pinellas', 'Lee', 'Sarasota'],
+      TX: ['Harris', 'Dallas', 'Tarrant', 'Bexar', 'Travis', 'Galveston', 'Jefferson', 'Chambers'],
+      CA: ['Los Angeles', 'San Bernardino', 'Ventura', 'Santa Barbara', 'San Diego', 'Riverside', 'Butte', 'Sonoma'],
+      LA: ['Orleans', 'Jefferson', 'East Baton Rouge', 'Caddo', 'Calcasieu', 'St. Tammany'],
+      NC: ['Buncombe', 'Henderson', 'Mecklenburg', 'Wake', 'Watauga', 'Avery']
+    };
+
+    const disasterCounties = {
+      FL: ['Miami-Dade', 'Broward', 'Palm Beach', 'Hillsborough', 'Pinellas', 'Lee', 'Sarasota'],
+      TX: ['Harris', 'Galveston', 'Jefferson', 'Chambers'],
+      CA: ['Los Angeles', 'San Bernardino', 'Ventura', 'Santa Barbara', 'Butte', 'Sonoma'],
+      LA: ['Orleans', 'Jefferson', 'Calcasieu', 'St. Tammany'],
+      NC: ['Buncombe', 'Henderson', 'Watauga', 'Avery']
+    };
+
+    function updateCounties() {
+      const state = document.getElementById('stateSelect').value;
+      const countySelect = document.getElementById('countySelect');
+      countySelect.innerHTML = '';
+
+      if (state && countyData[state]) {
+        countySelect.disabled = false;
+        countySelect.innerHTML = '<option value="">Select your county...</option>';
+        countyData[state].forEach(county => {
+          const opt = document.createElement('option');
+          opt.value = county;
+          opt.textContent = county;
+          countySelect.appendChild(opt);
+        });
+      } else {
+        countySelect.disabled = true;
+        countySelect.innerHTML = '<option value="">Select state first...</option>';
+      }
+
+      document.getElementById('eligibilityResult').style.display = 'none';
+    }
+
+    function checkEligibility() {
+      const state = document.getElementById('stateSelect').value;
+      const county = document.getElementById('countySelect').value;
+      const resultDiv = document.getElementById('eligibilityResult');
+
+      if (!state || !county) {
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result-animate';
+        resultDiv.style.background = '#FFF7ED';
+        resultDiv.style.border = '1px solid #FED7AA';
+        resultDiv.innerHTML = '<div style="display:flex;align-items:center;gap:8px;"><i class="fas fa-exclamation-triangle" style="font-size:14px;color:#D97706;"></i><span style="font-size:0.78rem;font-weight:600;color:#92400E;">Please select both state and county.</span></div>';
+        return;
+      }
+
+      const isDisaster = disasterCounties[state] && disasterCounties[state].includes(county);
+
+      resultDiv.style.display = 'block';
+      resultDiv.className = 'result-animate';
+
+      if (isDisaster) {
+        resultDiv.style.background = '#ECFDF5';
+        resultDiv.style.border = '1px solid #A7F3D0';
+        resultDiv.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <i class="fas fa-circle-check" style="font-size:14px;color:#10B981;"></i>
+            <span style="font-size:0.82rem;font-weight:700;color:#065F46;">Your county IS in a declared disaster area</span>
+          </div>
+          <div style="font-size:0.72rem;color:#065F46;line-height:1.5;">
+            ${county} County, ${state} qualifies for automatic tax deadline extensions and penalty relief.
+          </div>`;
+      } else {
+        resultDiv.style.background = '#FEF2F2';
+        resultDiv.style.border = '1px solid #FECACA';
+        resultDiv.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <i class="fas fa-circle-xmark" style="font-size:14px;color:#EF4444;"></i>
+            <span style="font-size:0.82rem;font-weight:700;color:#991B1B;">Your county is NOT in a declared disaster area</span>
+          </div>
+          <div style="font-size:0.72rem;color:#991B1B;line-height:1.5;">
+            ${county} County, ${state} is not currently covered. Check other penalty relief options.
+          
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>`;
+      }
+    }
+  </script>
+</body>
+</html>

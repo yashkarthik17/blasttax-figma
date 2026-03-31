@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Payment Successful</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <style>
+    body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #F1F5F9; }
+    .stagger-item { opacity: 0; transform: translateY(18px); animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    @keyframes staggerFadeUp { to { opacity: 1; transform: translateY(0); } }
+    .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.12s; } .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; } .d5 { animation-delay: 0.4s; } .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; } .d8 { animation-delay: 0.7s; } .d9 { animation-delay: 0.8s; }
+
+    /* Checkmark pop animation */
+    @keyframes checkPop {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.15); }
+      70% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .check-circle {
+      opacity: 0;
+      animation: checkPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
+    }
+
+    /* Confetti dots */
+    .confetti-container { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .confetti-dot {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: confettiFall 3s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { opacity: 0; transform: translateY(-20px) scale(0); }
+      15% { opacity: 0.7; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(120px) scale(0.3); }
+    }
+
+    /* Ring pulse on checkmark */
+    @keyframes ringPulse {
+      0% { transform: scale(0.8); opacity: 0.6; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .ring-pulse {
+      position: absolute;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 2px solid #00A651;
+      animation: ringPulse 1.2s ease-out 0.4s forwards;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- NO bottom nav — full screen celebration -->
+    <div class="screen" style="position: relative;">
+
+      <!-- Confetti dots (CSS only, subtle) -->
+      <div class="confetti-container">
+        <div class="confetti-dot" style="width:6px; height:6px; background:#00A651; top:12%; left:15%; animation-delay:0.3s;"></div>
+        <div class="confetti-dot" style="width:5px; height:5px; background:#2563EB; top:8%; left:70%; animation-delay:0.5s;"></div>
+        <div class="confetti-dot" style="width:7px; height:7px; background:#F59E0B; top:15%; left:40%; animation-delay:0.4s;"></div>
+        <div class="confetti-dot" style="width:4px; height:4px; background:#E63946; top:10%; left:85%; animation-delay:0.7s;"></div>
+        <div class="confetti-dot" style="width:6px; height:6px; background:#7C3AED; top:5%; left:55%; animation-delay:0.2s;"></div>
+        <div class="confetti-dot" style="width:5px; height:5px; background:#0D9488; top:18%; left:25%; animation-delay:0.6s;"></div>
+        <div class="confetti-dot" style="width:4px; height:4px; background:#2563EB; top:6%; left:35%; animation-delay:0.8s;"></div>
+        <div class="confetti-dot" style="width:6px; height:6px; background:#00A651; top:12%; left:90%; animation-delay:0.35s;"></div>
+        <div class="confetti-dot" style="width:5px; height:5px; background:#F59E0B; top:20%; left:60%; animation-delay:0.55s;"></div>
+        <div class="confetti-dot" style="width:7px; height:7px; background:#E63946; top:3%; left:48%; animation-delay:0.45s;"></div>
+        <div class="confetti-dot" style="width:4px; height:4px; background:#7C3AED; top:16%; left:78%; animation-delay:0.65s;"></div>
+        <div class="confetti-dot" style="width:5px; height:5px; background:#0D9488; top:9%; left:10%; animation-delay:0.75s;"></div>
+      </div>
+
+      <div class="screen-content" style="justify-content: center; align-items: center; gap: 20px; padding: 24px; position: relative; z-index: 1;">
+
+        <!-- Checkmark Circle -->
+        <div style="position: relative; display: flex; align-items: center; justify-content: center;">
+          <div class="ring-pulse"></div>
+          <div class="check-circle" style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #00A651 0%, #008C44 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0, 166, 81, 0.25);">
+            <i class="fas fa-check" style="font-size: 32px; color: white;"></i>
+          </div>
+        </div>
+
+        <!-- Heading -->
+        <div class="stagger-item d2" style="text-align: center;">
+          <h1 style="font-size: 1.5rem; font-weight: 800; color: #0A1628; margin-bottom: 4px;">Payment Successful!</h1>
+          <p style="font-size: 0.875rem; color: #64748B; font-weight: 500;">Your Pro Plan is now active</p>
+        </div>
+
+        <!-- Receipt Summary Card -->
+        <div class="card stagger-item d3" style="width: 100%; padding: 18px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+            <i class="fas fa-receipt" style="font-size: 13px; color: #2563EB;"></i>
+            <span style="font-size: 0.8125rem; font-weight: 700; color: #0A1628;">Receipt Summary</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.8125rem; color: #64748B;">Plan</span>
+              <span style="font-size: 0.8125rem; font-weight: 600; color: #0A1628;">Pro Plan</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.8125rem; color: #64748B;">Amount</span>
+              <span style="font-size: 0.8125rem; font-weight: 600; color: #0A1628;">$49.00/mo</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.8125rem; color: #64748B;">Next billing date</span>
+              <span style="font-size: 0.8125rem; font-weight: 600; color: #0A1628;">Apr 16, 2026</span>
+            </div>
+            <div style="height: 1px; background: #F1F5F9;"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.8125rem; color: #64748B;">Payment method</span>
+              <span style="font-size: 0.8125rem; font-weight: 600; color: #0A1628;">Visa ****4242</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Receipt Email Note -->
+        <div class="stagger-item d4" style="text-align: center;">
+          <div style="display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fas fa-envelope" style="font-size: 12px; color: #94A3B8;"></i>
+            <span style="font-size: 0.75rem; color: #94A3B8; font-weight: 500;">Receipt sent to jane@email.com</span>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="stagger-item d5" style="width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 4px;">
+          <button class="btn btn-primary" style="font-size: 0.9375rem; font-weight: 700; padding: 16px 28px;" onclick="window.location.href='10-dashboard.html'">
+            Go to Dashboard
+          </button>
+          <button class="btn btn-outline" style="font-size: 0.875rem; font-weight: 600; padding: 14px 28px;" onclick="window.location.href='14-billing.html'">
+            View Billing
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- NO bottom nav for this screen -->
+  </div>
+</body>
+</html>

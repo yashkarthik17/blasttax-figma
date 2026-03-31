@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Special Circumstances</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toggle-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: white;
+      border: 1px solid #F3F4F6;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    .toggle-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .toggle-card:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .toggle-card.selected {
+      border-color: #0A1628;
+      background: #EFF4FF;
+      box-shadow: 0 0 0 2px rgba(10, 22, 40, 0.06);
+    }
+
+    .toggle-card.selected .card-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .card-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0A1628;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card-check i {
+      font-size: 10px;
+      color: white;
+    }
+
+    .none-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      background: none;
+      border: none;
+      font-family: inherit;
+      padding: 0;
+    }
+    .none-link:hover {
+      color: var(--color-foreground);
+    }
+
+    .question-text {
+      opacity: 0;
+      animation: fadeInUp 0.5s 0.15s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .context-text {
+      opacity: 0;
+      animation: fadeInUp 0.5s 0.25s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Progress Bar -->
+      <div style="padding: 0 20px;">
+        <div class="progress-bar-wrapper" style="margin-top: 4px;">
+          <div class="progress-bar-fill" style="width: 45%;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; margin-bottom: 4px;">
+          <span style="font-size: 12px; font-weight: 600; color: var(--color-muted-light);">Step 3 of 6</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--brand-blue);">Special Circumstances</span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="padding-top: 16px; padding-bottom: 20px;">
+        <!-- Question -->
+        <div class="question-text" style="margin-bottom: 6px;">
+          <h1 style="font-size: 1.4rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25; letter-spacing: -0.01em;">
+            Do any of these apply to you?
+          </h1>
+        </div>
+
+        <!-- Context -->
+        <div class="context-text" style="margin-bottom: 20px;">
+          <p style="font-size: 13px; color: var(--color-muted-light); line-height: 1.5;">
+            These help us find additional relief options. Select all that apply.
+          </p>
+        </div>
+
+        <!-- Toggle Cards -->
+        <div style="display: flex; flex-direction: column; gap: 10px;" id="cardsContainer">
+
+          <!-- 1. Tax Lien or Levy -->
+          <div class="toggle-card stagger-item" data-specialty="lien-levy" onclick="toggleCard(this)">
+            <div class="card-icon" style="background: #FEF2F2; color: #E63946;">
+              <i class="fa-solid fa-link-slash"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground); display: block; line-height: 1.3;">Tax Lien or Levy</span>
+              <span style="font-size: 11.5px; color: var(--color-muted-light); line-height: 1.4;">Received notice of federal tax lien or bank levy</span>
+            </div>
+            <div class="card-check">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+
+          <!-- 2. Active-Duty Military -->
+          <div class="toggle-card stagger-item" data-specialty="military" onclick="toggleCard(this)">
+            <div class="card-icon" style="background: #EFF4FF; color: #0A1628;">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground); display: block; line-height: 1.3;">Active-Duty Military</span>
+              <span style="font-size: 11.5px; color: var(--color-muted-light); line-height: 1.4;">Currently serving or recently returned from deployment</span>
+            </div>
+            <div class="card-check">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+
+          <!-- 3. Foreign Bank Accounts -->
+          <div class="toggle-card stagger-item" data-specialty="fbar" onclick="toggleCard(this)">
+            <div class="card-icon" style="background: #F0FDFA; color: #0D9488;">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground); display: block; line-height: 1.3;">Foreign Bank Accounts</span>
+              <span style="font-size: 11.5px; color: var(--color-muted-light); line-height: 1.4;">Accounts over $10,000 combined in foreign banks</span>
+            </div>
+            <div class="card-check">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+
+          <!-- 4. Deceased Taxpayer -->
+          <div class="toggle-card stagger-item" data-specialty="deceased" onclick="toggleCard(this)">
+            <div class="card-icon" style="background: #F1F5F9; color: #64748B;">
+              <i class="fa-solid fa-scroll"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground); display: block; line-height: 1.3;">Deceased Taxpayer</span>
+              <span style="font-size: 11.5px; color: var(--color-muted-light); line-height: 1.4;">Handling tax matters for someone who has passed</span>
+            </div>
+            <div class="card-check">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+
+          <!-- 5. IRS Filed My Return -->
+          <div class="toggle-card stagger-item" data-specialty="sfr" onclick="toggleCard(this)">
+            <div class="card-icon" style="background: #FFFBEB; color: #D97706;">
+              <i class="fa-solid fa-file-circle-exclamation"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground); display: block; line-height: 1.3;">IRS Filed My Return</span>
+              <span style="font-size: 11.5px; color: var(--color-muted-light); line-height: 1.4;">IRS created a Substitute for Return (SFR)</span>
+            </div>
+            <div class="card-check">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+
+          <!-- 6. Passport Issue -->
+          <div class="toggle-card stagger-item" data-specialty="passport" onclick="toggleCard(this)">
+            <div class="card-icon" style="background: #FFFBEB; color: #D97706;">
+              <i class="fa-solid fa-passport"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground); display: block; line-height: 1.3;">Passport Issue</span>
+              <span style="font-size: 11.5px; color: var(--color-muted-light); line-height: 1.4;">Passport denied or revoked due to tax debt</span>
+            </div>
+            <div class="card-check">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+
+          <!-- 7. Injured Spouse -->
+          <div class="toggle-card stagger-item" data-specialty="injured-spouse" onclick="toggleCard(this)">
+            <div class="card-icon" style="background: #FDF2F8; color: #DB2777;">
+              <i class="fa-solid fa-heart-crack"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground); display: block; line-height: 1.3;">Injured Spouse</span>
+              <span style="font-size: 11.5px; color: var(--color-muted-light); line-height: 1.4;">Want to protect your refund from spouse's debt</span>
+            </div>
+            <div class="card-check">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+
+          <!-- 8. Audited by IRS -->
+          <div class="toggle-card stagger-item" data-specialty="audit" onclick="toggleCard(this)">
+            <div class="card-icon" style="background: #FFFBEB; color: #D97706;">
+              <i class="fa-solid fa-rotate-left"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground); display: block; line-height: 1.3;">Audited by IRS</span>
+              <span style="font-size: 11.5px; color: var(--color-muted-light); line-height: 1.4;">Received an audit notice or disagreed with results</span>
+            </div>
+            <div class="card-check">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- None of these apply -->
+        <div style="text-align: center; margin-top: 18px; opacity: 0; animation: fadeInUp 0.5s 1.3s cubic-bezier(0.25,0.1,0.25,1) forwards;">
+          <button class="none-link" id="noneBtn" onclick="selectNone()">None of these apply</button>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1;"></div>
+
+        <!-- Navigation Buttons -->
+        <div style="padding: 16px 0 20px; display: flex; gap: 12px; opacity: 0; animation: fadeInUp 0.5s 1.5s cubic-bezier(0.25,0.1,0.25,1) forwards;">
+          <button onclick="window.location.href='25g-business-screening.html'" style="width: 48px; height: 48px; border-radius: 14px; border: 1.5px solid var(--color-border); background: white; color: var(--color-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s ease;">
+            <i class="fa-solid fa-arrow-left" style="font-size: 14px;"></i>
+          </button>
+          <button class="btn btn-primary" id="continueBtn" onclick="navigateNext()" style="flex: 1; opacity: 0.5; pointer-events: none; transition: all 0.3s ease;">
+            Continue
+            <i class="fa-solid fa-arrow-right" style="font-size: 13px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Stagger card animations (120ms apart)
+    const cards = document.querySelectorAll('.toggle-card.stagger-item');
+    cards.forEach((card, index) => {
+      card.style.animationDelay = (0.35 + index * 0.12) + 's';
+    });
+
+    let selectedSpecialties = new Set();
+    let noneSelected = false;
+
+    function toggleCard(card) {
+      // If "none" was selected, clear it
+      if (noneSelected) {
+        noneSelected = false;
+        document.getElementById('noneBtn').style.color = '';
+      }
+
+      const specialty = card.getAttribute('data-specialty');
+
+      if (card.classList.contains('selected')) {
+        card.classList.remove('selected');
+        selectedSpecialties.delete(specialty);
+      } else {
+        card.classList.add('selected');
+        selectedSpecialties.add(specialty);
+      }
+
+      updateContinueButton();
+      saveToStorage();
+    }
+
+    function selectNone() {
+      // Deselect all cards
+      document.querySelectorAll('.toggle-card.selected').forEach(card => {
+        card.classList.remove('selected');
+      });
+      selectedSpecialties.clear();
+      noneSelected = true;
+
+      // Visual feedback on "none" link
+      document.getElementById('noneBtn').style.color = '#0A1628';
+
+      updateContinueButton();
+      saveToStorage();
+    }
+
+    function updateContinueButton() {
+      const btn = document.getElementById('continueBtn');
+      if (selectedSpecialties.size > 0 || noneSelected) {
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
+      } else {
+        btn.style.opacity = '0.5';
+        btn.style.pointerEvents = 'none';
+      }
+    }
+
+    function saveToStorage() {
+      const specialties = Array.from(selectedSpecialties);
+      localStorage.setItem('blasttax_specialties', JSON.stringify(specialties));
+    }
+
+    function navigateNext() {
+      if (selectedSpecialties.size === 0 && !noneSelected) return;
+      saveToStorage();
+      window.location.href = '25d-household-info.html';
+    }
+  </script>
+</body>
+</html>

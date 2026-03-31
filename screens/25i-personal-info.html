@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Personal Information</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+
+    .field-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #64748B;
+      margin-bottom: 6px;
+    }
+
+    .field-input-sm {
+      width: 100%;
+      padding: 12px 14px;
+      background: #F8FAFC;
+      border: 1.5px solid #F1F5F9;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0A1628;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+    .field-input-sm:focus {
+      border-color: #0A1628;
+      background: white;
+      box-shadow: 0 0 0 2px rgba(10,22,40,0.06);
+    }
+    .field-input-sm::placeholder {
+      color: #CBD5E1;
+      font-weight: 400;
+    }
+
+    .field-select-sm {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238585A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    .section-divider {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #CBD5E1;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+      padding-top: 4px;
+    }
+
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toggle-switch input[type="checkbox"] {
+      width: 40px;
+      height: 22px;
+      appearance: none;
+      background: #E2E8F0;
+      border-radius: 11px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+    .toggle-switch input[type="checkbox"]::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+    .toggle-switch input[type="checkbox"]:checked {
+      background: #0A1628;
+    }
+    .toggle-switch input[type="checkbox"]:checked::after {
+      transform: translateX(18px);
+    }
+
+    .spouse-section {
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+
+    .btn-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .btn-hover:hover {
+      transform: translateY(-2px);
+    }
+    .btn-hover:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen" style="">
+
+      <!-- Progress Bar (wizard style matching existing) -->
+      <div style="padding: 0 20px;">
+        <div class="progress-bar-wrapper" style="margin-top: 4px;">
+          <div class="progress-bar-fill" style="width: 30%;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+          <span style="font-size: 12px; font-weight: 600; color: var(--color-muted-light);">Step 2 of 6</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--brand-blue);">Personal Info</span>
+        </div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 20px; gap: 14px; padding-top: 14px;">
+
+        <!-- Heading -->
+        <div class="stagger-item d1">
+          <div style="font-size:1.3rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; line-height:1.25;">Tell us about yourself</div>
+          <div style="font-size:0.78rem; color:#94A3B8; margin-top:4px; line-height:1.5;">This information is required by every IRS form</div>
+        </div>
+
+        <!-- Info note -->
+        <div class="stagger-item d1" style="display:flex; align-items:center; gap:10px; padding:10px 14px; background:#EBF0FF; border:1px solid rgba(37,99,235,0.1); border-radius:12px;">
+          <i class="fas fa-shield-halved" style="font-size:12px; color:#2563EB; flex-shrink:0;"></i>
+          <span style="font-size:0.72rem; color:#1E40AF; line-height:1.4;">Your data is encrypted and only used for IRS form generation.</span>
+        </div>
+
+        <!-- ═══ Taxpayer Name ═══ -->
+        <div class="stagger-item d2">
+          <div class="section-divider">Your Legal Name</div>
+          <div style="display:flex; gap:10px; margin-bottom:10px;">
+            <div style="flex:2;">
+              <div class="field-label">First Name</div>
+              <input type="text" class="field-input-sm" value="Jane" placeholder="First name">
+            </div>
+            <div style="width:60px;">
+              <div class="field-label">M.I.</div>
+              <input type="text" class="field-input-sm" value="M" maxlength="1" placeholder="M" style="text-align:center;">
+            </div>
+            <div style="flex:2;">
+              <div class="field-label">Last Name</div>
+              <input type="text" class="field-input-sm" value="Doe" placeholder="Last name">
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ SSN & DOB ═══ -->
+        <div class="stagger-item d3">
+          <div style="display:flex; gap:10px; margin-bottom:10px;">
+            <div style="flex:1;">
+              <div class="field-label">Social Security Number</div>
+              <input type="text" class="field-input-sm" value="***-**-4589" placeholder="XXX-XX-XXXX" maxlength="11">
+            </div>
+            <div style="flex:1;">
+              <div class="field-label">Date of Birth</div>
+              <input type="date" class="field-input-sm" value="1984-04-15">
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ Current Address ═══ -->
+        <div class="stagger-item d4">
+          <div class="section-divider">Current Address</div>
+          <div style="margin-bottom:10px;">
+            <div class="field-label">Street Address</div>
+            <input type="text" class="field-input-sm" value="1234 Elm Street" placeholder="Street address">
+          </div>
+          <div style="margin-bottom:10px;">
+            <div class="field-label">Apartment / Suite / Unit</div>
+            <input type="text" class="field-input-sm" placeholder="Apt, Suite, Unit (optional)">
+          </div>
+          <div style="display:flex; gap:10px; margin-bottom:10px;">
+            <div style="flex:2;">
+              <div class="field-label">City</div>
+              <input type="text" class="field-input-sm" value="Austin" placeholder="City">
+            </div>
+            <div style="width:70px;">
+              <div class="field-label">State</div>
+              <select class="field-input-sm field-select-sm">
+                <option value="TX" selected>TX</option>
+                <option value="CA">CA</option>
+                <option value="NY">NY</option>
+                <option value="FL">FL</option>
+                <option value="AZ">AZ</option>
+              </select>
+            </div>
+            <div style="width:90px;">
+              <div class="field-label">ZIP</div>
+              <input type="text" class="field-input-sm" value="78701" maxlength="10" placeholder="ZIP">
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous Address Toggle -->
+        <div class="stagger-item d5">
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:white; border:1px solid #F3F4F6; border-radius:14px; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            <div>
+              <div style="font-size:0.82rem; font-weight:600; color:#0A1628;">Previous address?</div>
+              <div style="font-size:0.68rem; color:#94A3B8;">Required if &lt; 3 years at current</div>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="prevAddrToggle" onchange="togglePrevAddress()">
+            </div>
+          </div>
+          <div id="prevAddressSection" class="spouse-section" style="max-height:0; padding-top:0;">
+            <div style="padding-top:12px;">
+              <div style="margin-bottom:10px;">
+                <div class="field-label">Previous Street Address</div>
+                <input type="text" class="field-input-sm" placeholder="Previous street address">
+              </div>
+              <div style="display:flex; gap:10px;">
+                <div style="flex:2;">
+                  <div class="field-label">City</div>
+                  <input type="text" class="field-input-sm" placeholder="City">
+                </div>
+                <div style="width:70px;">
+                  <div class="field-label">State</div>
+                  <select class="field-input-sm field-select-sm">
+                    <option value="">--</option>
+                    <option value="TX">TX</option>
+                    <option value="CA">CA</option>
+                    <option value="NY">NY</option>
+                  </select>
+                </div>
+                <div style="width:90px;">
+                  <div class="field-label">ZIP</div>
+                  <input type="text" class="field-input-sm" maxlength="10" placeholder="ZIP">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ Phone Numbers ═══ -->
+        <div class="stagger-item d6">
+          <div class="section-divider">Contact Information</div>
+          <div style="display:flex; gap:10px; margin-bottom:10px;">
+            <div style="flex:1;">
+              <div class="field-label">Home Phone</div>
+              <input type="tel" class="field-input-sm" value="(512) 555-0147" placeholder="(000) 000-0000">
+            </div>
+            <div style="flex:1;">
+              <div class="field-label">Cell Phone</div>
+              <input type="tel" class="field-input-sm" value="(512) 555-0199" placeholder="(000) 000-0000">
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-bottom:10px;">
+            <div style="flex:1;">
+              <div class="field-label">Work Phone</div>
+              <input type="tel" class="field-input-sm" placeholder="(000) 000-0000">
+            </div>
+            <div style="flex:1;">
+              <div class="field-label">Email Address</div>
+              <input type="email" class="field-input-sm" value="jane.doe@email.com" placeholder="email@example.com">
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ Spouse Section (conditional on MFJ) ═══ -->
+        <div class="stagger-item d7">
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:white; border:1px solid #F3F4F6; border-radius:14px; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            <div>
+              <div style="font-size:0.82rem; font-weight:600; color:#0A1628;">Filing jointly (MFJ)?</div>
+              <div style="font-size:0.68rem; color:#94A3B8;">Add spouse information</div>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="spouseToggle" onchange="toggleSpouse()">
+            </div>
+          </div>
+          <div id="spouseSection" class="spouse-section" style="max-height:0; padding-top:0;">
+            <div style="padding-top:14px;">
+              <div style="font-size:0.75rem; font-weight:700; color:#7C3AED; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; display:flex; align-items:center; gap:6px;">
+                <i class="fas fa-user-group" style="font-size:10px;"></i> Spouse Information
+              </div>
+              <div style="display:flex; gap:10px; margin-bottom:10px;">
+                <div style="flex:2;">
+                  <div class="field-label">First Name</div>
+                  <input type="text" class="field-input-sm" placeholder="Spouse first name">
+                </div>
+                <div style="width:60px;">
+                  <div class="field-label">M.I.</div>
+                  <input type="text" class="field-input-sm" maxlength="1" placeholder="M" style="text-align:center;">
+                </div>
+                <div style="flex:2;">
+                  <div class="field-label">Last Name</div>
+                  <input type="text" class="field-input-sm" placeholder="Spouse last name">
+                </div>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <div style="flex:1;">
+                  <div class="field-label">Spouse SSN</div>
+                  <input type="text" class="field-input-sm" placeholder="XXX-XX-XXXX" maxlength="11">
+                </div>
+                <div style="flex:1;">
+                  <div class="field-label">Spouse Date of Birth</div>
+                  <input type="date" class="field-input-sm">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="stagger-item d8" style="display:flex; flex-direction:column; gap:12px; padding-top:8px;">
+          <div class="btn-hover" onclick="window.location.href='25j-employment-info.html'" style="padding:16px; background:#00A651; border-radius:9999px; text-align:center; color:white; font-size:0.88rem; font-weight:700; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            Continue <i class="fas fa-arrow-right" style="margin-left:6px; font-size:12px;"></i>
+          </div>
+          <div class="btn-hover" style="padding:12px; text-align:center; color:#94A3B8; font-size:0.82rem; font-weight:600;">
+            <i class="fas fa-bookmark" style="margin-right:6px; font-size:11px;"></i> Save & Exit
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function togglePrevAddress() {
+      const section = document.getElementById('prevAddressSection');
+      const checked = document.getElementById('prevAddrToggle').checked;
+      if (checked) {
+        section.style.maxHeight = '200px';
+        section.style.paddingTop = '0px';
+      } else {
+        section.style.maxHeight = '0';
+        section.style.paddingTop = '0';
+      }
+    }
+
+    function toggleSpouse() {
+      const section = document.getElementById('spouseSection');
+      const checked = document.getElementById('spouseToggle').checked;
+      if (checked) {
+        section.style.maxHeight = '400px';
+        section.style.paddingTop = '0px';
+      } else {
+        section.style.maxHeight = '0';
+        section.style.paddingTop = '0';
+      }
+    }
+  </script>
+</body>
+</html>

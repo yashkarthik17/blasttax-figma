@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlastTax - Filing Compliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{primary:"#0A1628","primary-dark":"#060D17","primary-light":"#EFF4FF","primary-vivid":"#2563EB",accent:"#E63946","accent-light":"#FFF0F1","cta-green":"#00A651","cta-green-dark":"#008C44","cta-green-light":"#E6F9EE",background:"#F8FAFC",foreground:"#0A1628",muted:"#64748B","muted-light":"#94A3B8",placeholder:"#CBD5E1",surface:"#FFFFFF","surface-alt":"#F8FAFC",border:"#F1F5F9","border-strong":"#E2E8F0",success:"#00A651",warning:"#F59E0B",danger:"#E63946",info:"#2563EB",violet:"#7C3AED",teal:"#0D9488"},fontFamily:{sans:["DM Sans","Geist","system-ui","sans-serif"]},borderRadius:{sm:"6px",md:"8px",lg:"14px",xl:"16px","2xl":"20px","3xl":"24px"},boxShadow:{card:"0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)"}}}}
+</script>
+<link rel="stylesheet" href="../css/design-system.css">
+<style>
+body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#F1F5F9;}
+.section-card{background:white;border:1px solid var(--color-border);border-radius:16px;padding:16px;margin-bottom:12px;opacity:0;transform:translateY(12px);}
+.section-card.animate-in{animation:cardIn 0.5s cubic-bezier(0.25,0.1,0.25,1) forwards;}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.field-row{display:flex;gap:10px;margin-top:12px;}.field-group{flex:1;}
+.field-group label{display:block;font-size:11px;font-weight:600;color:var(--color-muted-light);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:5px;}
+.field-input{width:100%;padding:10px 12px;background:var(--color-surface-alt);border:1.5px solid var(--color-border);border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;color:var(--color-foreground);outline:none;transition:all 0.2s ease;box-sizing:border-box;}
+.field-input:focus{border-color:var(--brand-blue);background:white;box-shadow:0 0 0 2px rgba(10,22,40,0.06);}
+.field-input::placeholder{color:var(--color-placeholder);font-weight:400;}
+.field-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238585A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+.radio-pill{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:var(--color-surface-alt);border:1.5px solid var(--color-border);border-radius:8px;font-size:12px;font-weight:600;color:var(--color-muted);cursor:pointer;transition:all 0.2s ease;}
+.radio-pill:hover{border-color:var(--brand-blue);color:var(--brand-blue);}
+.radio-pill.selected{background:var(--brand-blue-light);border-color:var(--brand-blue);color:var(--brand-blue);}
+.summary-bar{background:#0A1628;border-radius:14px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;margin-top:16px;}
+.toggle-switch{display:flex;align-items:center;gap:8px;margin-top:10px;}
+.toggle-switch input[type="checkbox"]{width:36px;height:20px;appearance:none;background:var(--color-border-strong);border-radius:10px;position:relative;cursor:pointer;transition:background 0.2s ease;flex-shrink:0;}
+.toggle-switch input[type="checkbox"]::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:white;border-radius:50%;transition:transform 0.2s ease;}
+.toggle-switch input[type="checkbox"]:checked{background:var(--brand-blue);}
+.toggle-switch input[type="checkbox"]:checked::after{transform:translateX(16px);}
+.toggle-switch span{font-size:12px;font-weight:500;color:var(--color-muted);}
+.add-btn-sm{display:flex;align-items:center;gap:6px;padding:8px 14px;background:var(--brand-blue-light);color:var(--brand-blue);border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.2s ease;}
+.add-btn-sm:hover{background:#dbe4ff;}
+
+</style>
+</head>
+<body>
+<div class="phone-frame">
+<div class="phone-status-bar"><span>9:41</span><div class="phone-status-icons"><i class="fa-solid fa-signal" style="font-size:12px"></i><i class="fa-solid fa-wifi" style="font-size:12px"></i><i class="fa-solid fa-battery-full" style="font-size:12px"></i></div></div>
+<div class="screen">
+<div style="padding:0 20px;"><div class="progress-bar-wrapper" style="margin-top:4px;"><div class="progress-bar-fill" style="width:20%"></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;"><span style="font-size:12px;font-weight:600;color:var(--color-muted-light);">Step 2 of 8</span><span style="font-size:12px;font-weight:600;color:var(--brand-blue);">Filing Compliance</span></div></div>
+<div class="screen-content" style="padding-top:16px;">
+<div style="margin-bottom:6px;opacity:0;animation:fadeInUp 0.5s 0.2s ease forwards;"><h1 style="font-size:1.3rem;font-weight:800;color:var(--color-foreground);line-height:1.25;">Filing Compliance Check</h1><p style="font-size:13px;color:var(--color-muted-light);margin-top:4px;line-height:1.5;">IRS requires all returns filed before any resolution. Check each item below.</p></div>
+<div class="alert alert-danger" style="margin-bottom:14px;opacity:0;animation:fadeInUp 0.5s 0.3s ease forwards;"><i class="fa-solid fa-triangle-exclamation"></i><span>Filing compliance is the FIRST gate. IRS will not process any resolution request until the business is in compliance.</span></div>
+<div class="section-card"><div style="font-size:14px;font-weight:700;color:var(--color-foreground);margin-bottom:12px;"><i class="fa-solid fa-file-lines" style="font-size:12px;color:var(--brand-blue);"></i> Operating Business Checklist</div><div class="toggle-switch"><input type="checkbox" id="chk941"><span>All Form 941s filed for all quarters?</span></div><div class="toggle-switch"><input type="checkbox" id="chk940"><span>All Form 940s filed for all years?</span></div><div class="toggle-switch"><input type="checkbox" id="chkCurrent"><span>Current quarter 941 filed (or not yet due)?</span></div><div class="toggle-switch"><input type="checkbox" id="chkIncome"><span>All income returns filed (1120/1120-S/1065)?</span></div></div>
+<div class="section-card"><div style="font-size:14px;font-weight:700;color:var(--color-foreground);margin-bottom:12px;"><i class="fa-solid fa-door-closed" style="font-size:12px;color:#92400E;"></i> Out-of-Business Checklist</div><div class="toggle-switch"><input type="checkbox" id="chkFinal941"><span>Final 941 filed with "Final Return" checked?</span></div><div class="toggle-switch"><input type="checkbox" id="chkFinal940"><span>Final 940 filed and marked as final?</span></div><div class="toggle-switch"><input type="checkbox" id="chkW3"><span>Form W-3 and W-2s issued for final year?</span></div><div class="toggle-switch"><input type="checkbox" id="chkFinalIncome"><span>Final income return filed and marked final?</span></div></div>
+<div class="section-card"><div style="font-size:14px;font-weight:700;color:var(--color-foreground);margin-bottom:12px;"><i class="fa-solid fa-table" style="font-size:12px;color:var(--brand-blue);"></i> Per-Quarter 941 Filing Status</div><div style="overflow-x:auto;"><table style="width:100%;font-size:12px;border-collapse:collapse;"><thead><tr style="background:var(--color-surface-alt);"><th style="padding:8px;text-align:left;font-weight:600;color:var(--color-muted-light);">Quarter</th><th style="padding:8px;text-align:left;font-weight:600;color:var(--color-muted-light);">Filed?</th><th style="padding:8px;text-align:left;font-weight:600;color:var(--color-muted-light);">TC 150</th><th style="padding:8px;text-align:left;font-weight:600;color:var(--color-muted-light);">SFR?</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--color-border);"><td style="padding:8px;font-weight:600;">Q1 2025</td><td style="padding:8px;"><span style="color:var(--color-success);font-weight:700;">Yes</span></td><td style="padding:8px;">04/30/2025</td><td style="padding:8px;">No</td></tr><tr style="border-bottom:1px solid var(--color-border);"><td style="padding:8px;font-weight:600;">Q2 2025</td><td style="padding:8px;"><span style="color:var(--color-success);font-weight:700;">Yes</span></td><td style="padding:8px;">07/31/2025</td><td style="padding:8px;">No</td></tr><tr style="border-bottom:1px solid var(--color-border);"><td style="padding:8px;font-weight:600;">Q3 2025</td><td style="padding:8px;"><span style="color:var(--color-danger);font-weight:700;">No</span></td><td style="padding:8px;">--</td><td style="padding:8px;">--</td></tr><tr><td style="padding:8px;font-weight:600;">Q4 2025</td><td style="padding:8px;"><span style="color:var(--color-danger);font-weight:700;">No</span></td><td style="padding:8px;">--</td><td style="padding:8px;">--</td></tr></tbody></table></div></div>
+<div id="complianceResult" style="padding:14px;background:var(--color-danger-light);border:1px solid var(--color-danger-border);border-radius:12px;margin-bottom:12px;opacity:0;animation:fadeInUp 0.5s 1.0s ease forwards;"><div style="display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-circle-xmark" style="color:var(--color-danger);font-size:16px;"></i><div><span style="font-size:13px;font-weight:700;color:#991B1B;">Not in Compliance</span><p style="font-size:11.5px;color:#991B1B;margin-top:2px;">2 unfiled quarterly returns detected. Must resolve before proceeding with any resolution request.</p></div></div></div>
+<div style="flex:1;min-height:16px;"></div>
+<div style="padding:12px 0 20px;opacity:0;animation:fadeInUp 0.5s 1.6s ease forwards;"><button class="btn btn-primary" onclick="window.location.href='25g4-deposit-compliance.html'" style="font-size:15px;padding:16px 28px;">Continue <i class="fa-solid fa-arrow-right" style="font-size:13px"></i></button></div>
+</div>
+</div>
+<nav class="bottom-nav"><button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'"><i class="fas fa-house"></i><span>Home</span></button><button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'"><i class="fas fa-headset"></i><span>Expert</span></button><button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'"><i class="fas fa-scale-balanced"></i><span>Resolve</span></button><button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'"><i class="fas fa-folder"></i><span>Cases</span></button><button class="bottom-nav-item" onclick="window.location.href='15-account.html'"><i class="fas fa-user"></i><span>Account</span></button></nav>
+</div>
+<script>
+document.querySelectorAll(".section-card").forEach(function(c,i){setTimeout(function(){c.classList.add("animate-in")},300+i*150)});
+
+</script>
+</body>
+</html>

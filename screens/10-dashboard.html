@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    /* Stagger animation system */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+    .d10 { animation-delay: 0.9s; }
+    .d11 { animation-delay: 1.0s; }
+    .d12 { animation-delay: 1.1s; }
+
+    /* Animated debt counter */
+    .debt-counter {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #E63946;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      animation: countReveal 0.8s 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+    }
+    @keyframes countReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sparkline */
+    .sparkline-path {
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+      animation: drawLine 1.5s 0.8s ease-out forwards;
+    }
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Quick action cards hover */
+    .quick-action {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .quick-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .quick-action:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Activity items */
+    .activity-item {
+      transition: all 0.25s ease;
+    }
+    .activity-item:hover {
+      background: #F8FAFC;
+      border-radius: 12px;
+      margin: 0 -8px;
+      padding: 10px 8px;
+    }
+
+    /* AI card — flat */
+    .ai-card-bg {
+      background: #F9FAFB;
+      border: 1px solid #F3F4F6;
+    }
+
+    /* Prompt chip hover */
+    .prompt-chip {
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .prompt-chip:hover {
+      background: #EFF4FF;
+      color: #0A1628;
+      border-color: #0A1628;
+      transform: translateY(-1px);
+    }
+
+    /* Notification bell animation */
+    .bell-ring {
+      animation: bellSwing 2s 1.5s ease-in-out forwards;
+    }
+    @keyframes bellSwing {
+      0% { transform: rotate(0); }
+      5% { transform: rotate(12deg); }
+      10% { transform: rotate(-10deg); }
+      15% { transform: rotate(8deg); }
+      20% { transform: rotate(-6deg); }
+      25% { transform: rotate(0); }
+      100% { transform: rotate(0); }
+    }
+
+    /* Floating AI button animation */
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Red notification dot pulse */
+    .notif-dot {
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(230,57,70,0.4); }
+      50% { box-shadow: 0 0 0 4px rgba(230,57,70,0); }
+    }
+
+    /* CSED warning badge */
+    .csed-badge {
+      animation: csedGlow 3s ease-in-out infinite;
+    }
+    @keyframes csedGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245,166,35,0.2); }
+      50% { box-shadow: 0 0 12px 2px rgba(245,166,35,0.15); }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen" style="">
+      <div class="screen-content" style="padding-bottom: 20px; gap: 20px;">
+
+        <!-- Sticky Header -->
+        <div class="stagger-item d1" style="display:flex; align-items:center; justify-content:space-between; padding-top:4px;">
+          <div>
+            <div style="font-size:0.8rem; color:#94A3B8; font-weight:500;">Good morning</div>
+            <div style="font-size:1.3rem; font-weight:800; color:#1F2937; letter-spacing:-0.01em;">Jane <span style="display:inline-block; animation: wave 2s 2s ease-in-out 2;">&#128075;</span></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="position:relative; cursor:pointer;">
+              <i class="far fa-bell bell-ring" style="font-size:20px; color:#64748B;"></i>
+              <div class="notif-dot" style="position:absolute; top:-2px; right:-2px; width:9px; height:9px; background:#E63946; border-radius:50%; border:2px solid #F8FAFC;"></div>
+            </div>
+            <div style="width:38px; height:38px; border-radius:50%; background:#0A1628; display:flex; align-items:center; justify-content:center; color:white; font-size:0.82rem; font-weight:700; cursor:pointer; box-shadow:none;">JD</div>
+          </div>
+        </div>
+
+        <!-- Next Step Card (for new users) -->
+        <div class="stagger-item d2" style="background: linear-gradient(135deg, #0A1628 0%, #2563EB 100%); border-radius: 20px; padding: 20px; position: relative; overflow: hidden;">
+          <div style="position:absolute; top:-20px; right:-20px; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,0.08);"></div>
+          <div style="position:absolute; bottom:-15px; left:-15px; width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,0.05);"></div>
+
+          <div style="position: relative; z-index: 1;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+              <div style="width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-route" style="font-size: 12px; color: white;"></i>
+              </div>
+              <span style="font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.06em;">Your Next Step</span>
+            </div>
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: white; margin-bottom: 6px;">Run Your Tax Analysis</h3>
+            <p style="font-size: 0.78rem; color: rgba(255,255,255,0.75); line-height: 1.5; margin-bottom: 16px;">Find out which IRS resolution options you qualify for and how much you could save.</p>
+            <button class="btn" onclick="location.href='23-analysis-type.html'" style="background: white; color: #0A1628; font-size: 0.82rem; font-weight: 700; padding: 12px 24px; border-radius: 9999px; width: auto;">
+              <i class="fas fa-play" style="font-size: 10px;"></i>
+              Start Analysis
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Card: Total Tax Debt -->
+        <div class="stagger-item d3" style="background:#EFF4FF; border-radius:20px; padding:24px; border:1px solid rgba(10,22,40,0.08); position:relative; overflow:hidden;">
+          <!-- Decorative circle -->
+          <div style="position:absolute; top:-30px; right:-30px; width:100px; height:100px; border-radius:50%; background:rgba(230,57,70,0.06);"></div>
+          <div style="position:absolute; bottom:-20px; left:-20px; width:80px; height:80px; border-radius:50%; background:rgba(10,22,40,0.05);"></div>
+
+          <div style="font-size:0.75rem; font-weight:600; color:#94A3B8; text-transform:uppercase; letter-spacing:0.06em;">Total Tax Debt</div>
+          <div class="debt-counter" style="margin-top:8px;">$47,250</div>
+          <div style="font-size:0.8rem; color:#64748B; margin-top:6px; font-weight:500;">across <strong style="color:#1F2937;">3 tax years</strong></div>
+
+          <!-- CSED Warning -->
+          <div class="csed-badge" style="display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:6px 12px; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.2); border-radius:9999px; font-size:0.7rem; font-weight:600; color:#D97706;">
+            <i class="fas fa-clock" style="font-size:10px;"></i>
+            Nearest expiration: Aug 2028
+          </div>
+
+          <!-- Sparkline chart -->
+          <div style="margin-top:16px; height:40px; position:relative;">
+            <svg width="100%" height="40" viewBox="0 0 280 40" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="sparkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#E63946;stop-opacity:0.15"/>
+                  <stop offset="100%" style="stop-color:#E63946;stop-opacity:0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,30 Q30,28 60,25 T120,20 T180,15 T240,18 T280,12" fill="none" stroke="#E63946" stroke-width="2" stroke-linecap="round" class="sparkline-path" opacity="0.7"/>
+              <path d="M0,30 Q30,28 60,25 T120,20 T180,15 T240,18 T280,12 L280,40 L0,40 Z" fill="url(#sparkGrad)" class="sparkline-path" style="stroke:none;"/>
+            </svg>
+            <div style="position:absolute; right:0; top:6px; width:8px; height:8px; background:#E63946; border-radius:50%; box-shadow:0 0 8px rgba(230,57,70,0.4); animation: pulse 2s ease-in-out infinite;"></div>
+          </div>
+        </div>
+
+        <!-- Quick Actions Grid -->
+        <div class="stagger-item d4">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; padding:0 4px;">Quick Actions</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <!-- New Analysis -->
+            <div class="quick-action stagger-item d5" style="background:white; border-radius:16px; padding:18px 16px; border:1px solid #F3F4F6; box-shadow:none;">
+              <div style="width:42px; height:42px; border-radius:14px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
+                <i class="fas fa-chart-line" style="font-size:16px; color:#0A1628;"></i>
+              </div>
+              <div style="font-size:0.85rem; font-weight:700; color:#1F2937; margin-bottom:3px;">New Analysis</div>
+              <div style="font-size:0.7rem; color:#94A3B8; font-weight:400; line-height:1.4;">Start a new resolution analysis</div>
+            </div>
+            <!-- My Cases -->
+            <div class="quick-action stagger-item d6" style="background:white; border-radius:16px; padding:18px 16px; border:1px solid #F3F4F6; box-shadow:none;">
+              <div style="width:42px; height:42px; border-radius:14px; background:#F5F0FF; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
+                <i class="fas fa-folder-open" style="font-size:16px; color:#7C3AED;"></i>
+              </div>
+              <div style="font-size:0.85rem; font-weight:700; color:#1F2937; margin-bottom:3px;">My Cases</div>
+              <div style="font-size:0.7rem; color:#94A3B8; font-weight:400; line-height:1.4;">Track your active cases</div>
+            </div>
+            <!-- Tax Filing -->
+            <div class="quick-action stagger-item d7" style="background:white; border-radius:16px; padding:18px 16px; border:1px solid #F3F4F6; box-shadow:none;">
+              <div style="width:42px; height:42px; border-radius:14px; background:#F0FDFA; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
+                <i class="fas fa-file-lines" style="font-size:16px; color:#0D9488;"></i>
+              </div>
+              <div style="font-size:0.85rem; font-weight:700; color:#1F2937; margin-bottom:3px;">Tax Filing</div>
+              <div style="font-size:0.7rem; color:#94A3B8; font-weight:400; line-height:1.4;">File or amend returns</div>
+            </div>
+            <!-- AI Assistant -->
+            <div class="quick-action stagger-item d8" style="background:white; border-radius:16px; padding:18px 16px; border:1px solid #F3F4F6; box-shadow:none;">
+              <div style="width:42px; height:42px; border-radius:14px; background:#EEF2FF; display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
+                <i class="fas fa-sparkles" style="font-size:16px; color:#4F46E5;"></i>
+              </div>
+              <div style="font-size:0.85rem; font-weight:700; color:#1F2937; margin-bottom:3px;">AI Assistant</div>
+              <div style="font-size:0.7rem; color:#94A3B8; font-weight:400; line-height:1.4;">Get instant help</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="stagger-item d9">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; padding:0 4px;">Recent Activity</div>
+          <div style="background:white; border-radius:16px; border:1px solid #F3F4F6; overflow:hidden; box-shadow:none;">
+            <!-- Activity 1 -->
+            <div class="activity-item" style="display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid #F1F5F9;">
+              <div style="width:36px; height:36px; border-radius:10px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-arrow-rotate-right" style="font-size:13px; color:#0A1628;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.82rem; font-weight:600; color:#1F2937; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Case #1042 — Status updated</div>
+                <div style="font-size:0.7rem; color:#94A3B8; margin-top:1px;">Moved to "In Review"</div>
+              </div>
+              <div style="font-size:0.65rem; color:#CBD5E1; font-weight:500; white-space:nowrap;">2h ago</div>
+            </div>
+            <!-- Activity 2 -->
+            <div class="activity-item" style="display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid #F1F5F9;">
+              <div style="width:36px; height:36px; border-radius:10px; background:#E6F9EE; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-file-check" style="font-size:13px; color:#00A651;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.82rem; font-weight:600; color:#1F2937; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">OIC Form 656 — Ready</div>
+                <div style="font-size:0.7rem; color:#94A3B8; margin-top:1px;">Ready for submission</div>
+              </div>
+              <div style="font-size:0.65rem; color:#CBD5E1; font-weight:500; white-space:nowrap;">5h ago</div>
+            </div>
+            <!-- Activity 3 -->
+            <div class="activity-item" style="display:flex; align-items:center; gap:12px; padding:14px 16px;">
+              <div style="width:36px; height:36px; border-radius:10px; background:#F5F0FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-credit-card" style="font-size:13px; color:#7C3AED;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.82rem; font-weight:600; color:#1F2937;">Payment of $250</div>
+                <div style="font-size:0.7rem; color:#94A3B8; margin-top:1px;">Processed successfully</div>
+              </div>
+              <div style="font-size:0.65rem; color:#CBD5E1; font-weight:500; white-space:nowrap;">1d ago</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Proof -->
+        <div class="stagger-item d10" style="display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #ECFDF5; border-radius: 14px; border: 1px solid #D1FAE5;">
+          <i class="fas fa-chart-line" style="font-size: 16px; color: #10B981;"></i>
+          <div>
+            <span style="font-size: 0.78rem; font-weight: 600; color: #065F46;">$127M+ in tax debt resolved</span>
+            <span style="font-size: 0.68rem; color: #6B7280; display: block;">Trusted by 15,000+ taxpayers nationwide</span>
+          </div>
+        </div>
+
+        <!-- AI Assistant Preview Card -->
+        <div class="stagger-item d11">
+          <div class="ai-card-bg" style="border-radius:20px; padding:20px; position:relative; overflow:hidden;">
+            <!-- Decorative shimmer — removed for flat design -->
+
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+              <div style="width:32px; height:32px; border-radius:10px; background:#2563EB; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-sparkles" style="font-size:14px; color:white;"></i>
+              </div>
+              <div style="font-size:0.9rem; font-weight:700; color:#1F2937;">BlastTax AI</div>
+              <div style="display:inline-flex; align-items:center; gap:4px; padding:3px 8px; background:rgba(99,102,241,0.1); border-radius:9999px; font-size:0.6rem; font-weight:600; color:#4F46E5;">
+                <i class="fas fa-bolt" style="font-size:8px;"></i> SMART
+              </div>
+            </div>
+
+            <div style="font-size:0.85rem; color:#64748B; font-weight:500; margin-bottom:14px;">How can I help you today?</div>
+
+            <!-- Quick prompt chips -->
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+              <div class="prompt-chip" style="padding:7px 14px; background:white; border:1px solid #F3F4F6; border-radius:9999px; font-size:0.72rem; font-weight:600; color:#64748B;">
+                <i class="fas fa-check-circle" style="font-size:10px; color:#2563EB; margin-right:2px;"></i> Check my eligibility
+              </div>
+              <div class="prompt-chip" style="padding:7px 14px; background:white; border:1px solid #F3F4F6; border-radius:9999px; font-size:0.72rem; font-weight:600; color:#64748B;">
+                <i class="fas fa-handshake" style="font-size:10px; color:#7C3AED; margin-right:2px;"></i> Explain OIC
+              </div>
+              <div class="prompt-chip" style="padding:7px 14px; background:white; border:1px solid #F3F4F6; border-radius:9999px; font-size:0.72rem; font-weight:600; color:#64748B;">
+                <i class="fas fa-arrow-right" style="font-size:10px; color:#0D9488; margin-right:2px;"></i> Next steps
+              </div>
+            </div>
+
+            <!-- Input bar -->
+            <div style="display:flex; align-items:center; gap:10px; background:white; border:1px solid #F3F4F6; border-radius:9999px; padding:8px 12px 8px 16px;">
+              <input type="text" placeholder="Ask anything..." style="flex:1; border:none; outline:none; font-family:inherit; font-size:0.8rem; color:#1F2937; background:transparent;" disabled>
+              <div style="width:32px; height:32px; border-radius:50%; background:#0A1628; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;">
+                <i class="fas fa-arrow-up" style="font-size:12px; color:white;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Floating AI Chat Button -->
+    <div style="position: absolute; bottom: 90px; right: 20px; z-index: 25; animation: fadeInScale 0.5s 1.5s cubic-bezier(0.25,0.1,0.25,1) both;">
+      <button onclick="location.href='12-ai-chat.html'" style="width: 56px; height: 56px; border-radius: 50%; background: #2563EB; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(37,99,235,0.3); transition: transform 0.2s ease;">
+        <i class="fas fa-sparkles" style="font-size: 22px; color: white;"></i>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item active" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Animated debt counter
+    function animateCounter(el, target, duration) {
+      const start = 0;
+      const startTime = performance.now();
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(start + (target - start) * eased);
+        el.textContent = '$' + current.toLocaleString();
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    // Start counter animation after a brief delay
+    setTimeout(() => {
+      const counter = document.querySelector('.debt-counter');
+      if (counter) animateCounter(counter, 47250, 1800);
+    }, 600);
+  </script>
+</body>
+</html>

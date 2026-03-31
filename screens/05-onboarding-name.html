@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax — Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+          'glow-blue': 'none',
+          'glow-green': 'none',
+        },
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <style>
+    .onboarding-header {
+      padding: 8px 20px 0;
+      flex-shrink: 0;
+    }
+    .onboarding-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: var(--color-surface-alt);
+      color: var(--color-foreground);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover { background: var(--color-border); }
+    .step-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+    }
+    .question-area {
+      padding: 24px 24px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .question-title {
+      font-size: 1.625rem;
+      font-weight: 800;
+      color: var(--color-foreground);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .question-subtitle {
+      font-size: 0.9375rem;
+      color: var(--color-muted);
+      line-height: 1.5;
+      margin-bottom: 32px;
+    }
+    .form-area {
+      padding: 0 24px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+    .input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-foreground);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+    .input-field::placeholder {
+      color: var(--color-placeholder);
+      font-weight: 400;
+    }
+    .input-field:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: none;
+    }
+    .bottom-action {
+      padding: 16px 24px 40px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-5" style="background: #F1F5F9;">
+
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen" style="position:relative;">
+      <!-- Floating shapes -->
+      <div class="floating-shapes">
+        <div class="float-shape float-shape-1" style="display:none"></div>
+        <div class="float-shape float-shape-2" style="display:none"></div>
+      </div>
+
+      <!-- Header: back + progress + step -->
+      <div class="onboarding-header">
+        <div class="onboarding-nav">
+          <button class="back-btn" onclick="window.location.href='03-onboarding-welcome.html'" aria-label="Go back">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <span class="step-label">Step 1 of 5</span>
+        </div>
+        <!-- Progress bar -->
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill" style="width: 20%;"></div>
+        </div>
+      </div>
+
+      <!-- Question -->
+      <div class="question-area anim-fade-up">
+        <h1 class="question-title">What's your name?</h1>
+        <p class="question-subtitle">We'll use this to personalize your experience</p>
+      </div>
+
+      <!-- Form -->
+      <div class="form-area">
+        <div style="margin-bottom:20px;" class="anim-fade-up stagger-2">
+          <label class="input-label" for="firstName">First Name</label>
+          <input type="text" id="firstName" class="input-field" placeholder="e.g. Alex" autofocus>
+        </div>
+        <div style="margin-bottom:20px;" class="anim-fade-up stagger-3">
+          <label class="input-label" for="lastName">Last Name</label>
+          <input type="text" id="lastName" class="input-field" placeholder="e.g. Johnson">
+        </div>
+
+        <!-- Reassurance -->
+        <div class="reassurance anim-fade-up stagger-4">
+          <i class="fas fa-lock"></i>
+          <span>We keep your information private and secure</span>
+        </div>
+      </div>
+
+      <!-- Continue button -->
+      <div class="bottom-action">
+        <button class="btn btn-primary" id="continueBtn" style="font-size:1rem; padding:16px 28px; opacity:0.5; pointer-events:none;" onclick="window.location.href='06-onboarding-dob.html'">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const firstName = document.getElementById('firstName');
+    const lastName = document.getElementById('lastName');
+    const continueBtn = document.getElementById('continueBtn');
+
+    function checkInputs() {
+      if (firstName.value.trim() && lastName.value.trim()) {
+        continueBtn.style.opacity = '1';
+        continueBtn.style.pointerEvents = 'auto';
+      } else {
+        continueBtn.style.opacity = '0.5';
+        continueBtn.style.pointerEvents = 'none';
+      }
+    }
+    firstName.addEventListener('input', checkInputs);
+    lastName.addEventListener('input', checkInputs);
+  </script>
+
+</body>
+</html>

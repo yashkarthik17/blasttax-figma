@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Screening</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .section-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: none;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .section-card.animate-in {
+      animation: cardIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    .question-row + .question-row {
+      border-top: 1px solid var(--color-border);
+    }
+
+    .question-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-foreground);
+      flex: 1;
+      padding-right: 12px;
+      line-height: 1.4;
+    }
+
+    .urgency-note {
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 3px;
+      line-height: 1.3;
+      display: none;
+    }
+
+    .urgency-note.urgency-red {
+      color: var(--color-danger);
+    }
+
+    .urgency-note.urgency-orange {
+      color: var(--color-warning);
+    }
+
+    .toggle-switch {
+      width: 48px;
+      min-width: 48px;
+      height: 28px;
+      background: var(--color-border-strong);
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch.active {
+      background: var(--brand-green);
+    }
+
+    .toggle-switch.active-danger {
+      background: var(--color-danger);
+    }
+
+    .toggle-switch.active-warning {
+      background: var(--color-warning);
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .toggle-switch.active::after,
+    .toggle-switch.active-danger::after,
+    .toggle-switch.active-warning::after {
+      transform: translateX(20px);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-foreground);
+    }
+
+    .section-subtitle {
+      font-size: 11px;
+      color: var(--color-muted-light);
+      margin-top: 1px;
+    }
+
+    .section-chevron {
+      font-size: 12px;
+      color: var(--color-muted-light);
+      transition: transform 0.3s ease;
+    }
+
+    .section-chevron.expanded {
+      transform: rotate(180deg);
+    }
+
+    .section-body {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.4s ease;
+    }
+
+    .section-body.expanded {
+      max-height: 600px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .answer-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      background: white;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .answer-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .answer-card:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .answer-card.selected {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      box-shadow: 0 0 0 2px rgba(10, 22, 40, 0.06);
+    }
+
+    .answer-card.animate-in {
+      animation: answerSlide 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes answerSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .answer-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .question-text {
+      opacity: 0;
+      animation: fadeInUp 0.5s 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .context-text {
+      opacity: 0;
+      animation: fadeInUp 0.5s 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .progress-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Progress Bar -->
+      <div style="padding: 0 20px;">
+        <div class="progress-bar-wrapper" style="margin-top: 4px;">
+          <div class="progress-bar-fill" id="progressFill" style="width: 15%;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; margin-bottom: 4px;">
+          <span style="font-size: 12px; font-weight: 600; color: var(--color-muted-light);">Step 1 of 5</span>
+          <span class="progress-count" id="answeredCount">0 of 14 answered</span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="padding-top: 16px;">
+        <!-- Question 1 — Filing Status (always visible) -->
+        <div class="question-text" style="margin-bottom: 8px;">
+          <h1 style="font-size: 1.3rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25; letter-spacing: -0.01em;">
+            Eligibility Screening
+          </h1>
+        </div>
+
+        <div class="context-text" style="margin-bottom: 20px;">
+          <p style="font-size: 13px; color: var(--color-muted-light); line-height: 1.5;">
+            Answer these questions to determine which resolution options you qualify for.
+          </p>
+        </div>
+
+        <!-- Q1 — Federal Filing (always visible) -->
+        <div class="section-card" id="sc-q1">
+          <div class="question-row" style="border: none; padding-top: 0;">
+            <div style="flex: 1; padding-right: 12px;">
+              <div class="question-label">Q1: Have you filed all required federal tax returns?</div>
+              <div style="font-size: 11px; color: var(--color-muted-light); margin-top: 2px;">IRS requires all returns filed before most resolutions</div>
+            </div>
+            <div class="toggle-switch" data-question="q1" onclick="toggleQuestion(this)"></div>
+          </div>
+        </div>
+
+        <!-- Compliance Section -->
+        <div class="section-card" id="sc-compliance">
+          <div class="section-header" onclick="toggleSection('compliance')">
+            <div class="section-header-left">
+              <div class="section-icon" style="background: var(--color-info-light); color: var(--color-info);">
+                <i class="fa-solid fa-file-lines"></i>
+              </div>
+              <div>
+                <div class="section-title">Compliance</div>
+                <div class="section-subtitle">State filing status</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="section-badge" id="badge-compliance" style="background: var(--color-surface-alt); color: var(--color-muted);">0/1</span>
+              <i class="fa-solid fa-chevron-down section-chevron" id="chevron-compliance"></i>
+            </div>
+          </div>
+          <div class="section-body" id="body-compliance">
+            <div style="padding-top: 4px;">
+              <div class="question-row">
+                <div style="flex: 1; padding-right: 12px;">
+                  <div class="question-label">Q15: Have you filed all required STATE tax returns?</div>
+                </div>
+                <div class="toggle-switch" data-question="q15" onclick="toggleQuestion(this)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Urgency / Collection Section -->
+        <div class="section-card" id="sc-urgency">
+          <div class="section-header" onclick="toggleSection('urgency')">
+            <div class="section-header-left">
+              <div class="section-icon" style="background: var(--color-danger-light); color: var(--color-danger);">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div>
+                <div class="section-title">Urgency / Collection</div>
+                <div class="section-subtitle">Liens, levies, garnishments</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="section-badge" id="badge-urgency" style="background: var(--color-surface-alt); color: var(--color-muted);">0/4</span>
+              <i class="fa-solid fa-chevron-down section-chevron" id="chevron-urgency"></i>
+            </div>
+          </div>
+          <div class="section-body" id="body-urgency">
+            <div style="padding-top: 4px;">
+              <!-- Q16 -->
+              <div class="question-row">
+                <div style="flex: 1; padding-right: 12px;">
+                  <div class="question-label">Q16: Have you received a Notice of Federal Tax Lien (NFTL)?</div>
+                  <div class="urgency-note urgency-red" id="urgency-q16">
+                    <i class="fa-solid fa-clock" style="font-size: 10px;"></i> If yes, you may have a 30-day CDP hearing deadline
+                  </div>
+                </div>
+                <div class="toggle-switch" data-question="q16" data-urgency="urgency-q16" data-urgency-style="active-danger" onclick="toggleQuestion(this)"></div>
+              </div>
+              <!-- Q17 -->
+              <div class="question-row">
+                <div style="flex: 1; padding-right: 12px;">
+                  <div class="question-label">Q17: Have you received a Final Notice of Intent to Levy (CP504 or LT11)?</div>
+                  <div class="urgency-note urgency-red" id="urgency-q17">
+                    <i class="fa-solid fa-clock" style="font-size: 10px;"></i> If yes, you have 30 days to request a CDP hearing
+                  </div>
+                </div>
+                <div class="toggle-switch" data-question="q17" data-urgency="urgency-q17" data-urgency-style="active-danger" onclick="toggleQuestion(this)"></div>
+              </div>
+              <!-- Q18 -->
+              <div class="question-row">
+                <div style="flex: 1; padding-right: 12px;">
+                  <div class="question-label">Q18: Do you currently have an active wage garnishment?</div>
+                </div>
+                <div class="toggle-switch" data-question="q18" data-urgency-style="active-warning" onclick="toggleQuestion(this)"></div>
+              </div>
+              <!-- Q19 -->
+              <div class="question-row">
+                <div style="flex: 1; padding-right: 12px;">
+                  <div class="question-label">Q19: Is there a bank levy pending or recently issued?</div>
+                </div>
+                <div class="toggle-switch" data-question="q19" data-urgency-style="active-warning" onclick="toggleQuestion(this)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Residency Section -->
+        <div class="section-card" id="sc-residency">
+          <div class="section-header" onclick="toggleSection('residency')">
+            <div class="section-header-left">
+              <div class="section-icon" style="background: var(--brand-blue-light); color: var(--brand-blue);">
+                <i class="fa-solid fa-earth-americas"></i>
+              </div>
+              <div>
+                <div class="section-title">Residency</div>
+                <div class="section-subtitle">Citizenship and location</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="section-badge" id="badge-residency" style="background: var(--color-surface-alt); color: var(--color-muted);">0/2</span>
+              <i class="fa-solid fa-chevron-down section-chevron" id="chevron-residency"></i>
+            </div>
+          </div>
+          <div class="section-body" id="body-residency">
+            <div style="padding-top: 4px;">
+              <!-- Q20 -->
+              <div class="question-row">
+                <div style="flex: 1; padding-right: 12px;">
+                  <div class="question-label">Q20: Are you a US citizen or resident alien?</div>
+                </div>
+                <div class="toggle-switch" data-question="q20" onclick="toggleQuestion(this)"></div>
+              </div>
+              <!-- Q21 -->
+              <div class="question-row">
+                <div style="flex: 1; padding-right: 12px;">
+                  <div class="question-label">Q21: Are you currently living outside the United States?</div>
+                </div>
+                <div class="toggle-switch" data-question="q21" onclick="toggleQuestion(this)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Special Circumstances Section -->
+        <div class="section-card" id="sc-special">
+          <div class="section-header" onclick="toggleSection('special')">
+            <div class="section-header-left">
+              <div class="section-icon" style="background: var(--color-warning-light); color: var(--color-warning);">
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <div>
+                <div class="section-title">Special Circumstances</div>
+                <div class="section-subtitle">Assets, litigation, extensions</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="section-badge" id="badge-special" style="background: var(--color-surface-alt); color: var(--color-muted);">0/3</span>
+              <i class="fa-solid fa-chevron-down section-chevron" id="chevron-special"></i>
+            </div>
+          </div>
+          <div class="section-body" id="body-special">
+            <div style="padding-top: 4px;">
+              <!-- Q22 -->
+              <div class="question-row">
+                <div style="flex: 1; padding-right: 12px;">
+                  <div class="question-label">Q22: Have you transferred any assets over $10,000 in the past 12 months?</div>
+                </div>
+                <div class="toggle-switch" data-question="q22" onclick="toggleQuestion(this)"></div>
+              </div>
+              <!-- Q23 -->
+              <div class="question-row">
+                <div style="flex: 1; padding-right: 12px;">
+                  <div class="question-label">Q23: Do you have any pending tax litigation?</div>
+                </div>
+                <div class="toggle-switch" data-question="q23" onclick="toggleQuestion(this)"></div>
+              </div>
+              <!-- Q24 -->
+              <div class="question-row">
+                <div style="flex: 1; padding-right: 12px;">
+                  <div class="question-label">Q24: Did you file an extension for any delinquent tax year?</div>
+                </div>
+                <div class="toggle-switch" data-question="q24" onclick="toggleQuestion(this)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Alert -->
+        <div style="margin-top: 4px; opacity: 0; animation: fadeInUp 0.5s 1.4s cubic-bezier(0.25,0.1,0.25,1) forwards;">
+          <div class="alert alert-info">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Tap each section to expand. Your answers are saved as you go.</span>
+          </div>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1; min-height: 16px;"></div>
+
+        <!-- Continue Button -->
+        <div style="padding: 12px 0 20px; opacity: 0; animation: fadeInUp 0.5s 1.6s cubic-bezier(0.25,0.1,0.25,1) forwards;">
+          <button class="btn btn-primary" id="continueBtn" onclick="navigateNext()" style="font-size: 15px; padding: 16px 28px;">
+            Continue
+            <i class="fa-solid fa-arrow-right" style="font-size: 13px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Stagger card animations
+    const cards = document.querySelectorAll('.section-card');
+    cards.forEach((card, index) => {
+      setTimeout(() => {
+        card.classList.add('animate-in');
+      }, 300 + (index * 150));
+    });
+
+    // Track answers
+    const answers = {};
+    const sectionQuestions = {
+      compliance: ['q15'],
+      urgency: ['q16', 'q17', 'q18', 'q19'],
+      residency: ['q20', 'q21'],
+      special: ['q22', 'q23', 'q24']
+    };
+
+    // Toggle section expand/collapse
+    function toggleSection(section) {
+      const body = document.getElementById('body-' + section);
+      const chevron = document.getElementById('chevron-' + section);
+      body.classList.toggle('expanded');
+      chevron.classList.toggle('expanded');
+    }
+
+    // Auto-expand first section
+    setTimeout(() => {
+      toggleSection('compliance');
+    }, 800);
+
+    // Toggle question yes/no
+    function toggleQuestion(el) {
+      const q = el.dataset.question;
+      const urgencyId = el.dataset.urgency;
+      const urgencyStyle = el.dataset.urgencyStyle;
+      const isActive = el.classList.contains('active') || el.classList.contains('active-danger') || el.classList.contains('active-warning');
+
+      // Remove all active states
+      el.classList.remove('active', 'active-danger', 'active-warning');
+
+      if (isActive) {
+        // Turn off
+        delete answers[q];
+        if (urgencyId) {
+          document.getElementById(urgencyId).style.display = 'none';
+        }
+      } else {
+        // Turn on
+        answers[q] = true;
+        if (urgencyStyle) {
+          el.classList.add(urgencyStyle);
+        } else {
+          el.classList.add('active');
+        }
+        if (urgencyId) {
+          document.getElementById(urgencyId).style.display = 'block';
+        }
+      }
+
+      // Save to localStorage
+      localStorage.setItem('screening_answers', JSON.stringify(answers));
+
+      updateProgress();
+      updateBadges();
+    }
+
+    // Update progress
+    function updateProgress() {
+      const total = 14; // q1 + 10 new + 3 existing (bankruptcy, audit, employee)
+      const answered = Object.keys(answers).length;
+      document.getElementById('answeredCount').textContent = answered + ' of ' + total + ' answered';
+      const pct = Math.round((answered / total) * 100);
+      document.getElementById('progressFill').style.width = Math.max(pct, 5) + '%';
+    }
+
+    // Update section badges
+    function updateBadges() {
+      Object.keys(sectionQuestions).forEach(section => {
+        const qs = sectionQuestions[section];
+        const answered = qs.filter(q => q in answers).length;
+        const badge = document.getElementById('badge-' + section);
+        badge.textContent = answered + '/' + qs.length;
+        if (answered === qs.length) {
+          badge.style.background = 'var(--color-success-light)';
+          badge.style.color = 'var(--color-success)';
+        } else if (answered > 0) {
+          badge.style.background = 'var(--brand-blue-light)';
+          badge.style.color = 'var(--brand-blue)';
+        } else {
+          badge.style.background = 'var(--color-surface-alt)';
+          badge.style.color = 'var(--color-muted)';
+        }
+      });
+    }
+
+    // Navigate
+    function navigateNext() {
+      localStorage.setItem('screening_answers', JSON.stringify(answers));
+      window.location.href = '25b-screening-result.html';
+    }
+  </script>
+</body>
+</html>

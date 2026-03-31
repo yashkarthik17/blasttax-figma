@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Cancel Subscription</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: { 'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)' },
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <style>
+    body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #F1F5F9; }
+    .stagger-item { opacity: 0; transform: translateY(18px); animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    @keyframes staggerFadeUp { to { opacity: 1; transform: translateY(0); } }
+    .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.12s; } .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; } .d5 { animation-delay: 0.4s; } .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; } .d8 { animation-delay: 0.7s; } .d9 { animation-delay: 0.8s; }
+
+    .reason-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: white;
+      border: 1.5px solid #F1F5F9;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reason-card:hover { border-color: #2563EB; }
+    .reason-card.selected { border-color: #2563EB; background: #EFF4FF; }
+    .reason-radio {
+      width: 20px; height: 20px;
+      border: 2px solid #E2E8F0;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .reason-card.selected .reason-radio {
+      border-color: #2563EB;
+      background: #2563EB;
+    }
+    .reason-card.selected .reason-radio::after {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="screen-header stagger-item d1">
+      <button class="btn-icon" onclick="window.location.href='14-billing.html'">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <div class="screen-header-title">Cancel Subscription</div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen">
+      <div class="screen-content" style="gap:20px; padding-bottom:28px;">
+
+        <!-- Warning Card -->
+        <div class="stagger-item d2" style="background:#FFFBEB; border:1.5px solid #FEF3C7; border-radius:14px; padding:16px; display:flex; gap:12px; align-items:flex-start;">
+          <div style="width:36px; height:36px; border-radius:10px; background:#FEF3C7; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <i class="fas fa-triangle-exclamation" style="font-size:14px; color:#D97706;"></i>
+          </div>
+          <div>
+            <div style="font-size:0.82rem; font-weight:700; color:#92400E; line-height:1.4;">You'll lose access to Pro features on April 15, 2026</div>
+            <div style="font-size:0.72rem; color:#B45309; margin-top:4px; line-height:1.5;">Your current billing cycle continues until then.</div>
+          </div>
+        </div>
+
+        <!-- What You'll Lose -->
+        <div class="stagger-item d3">
+          <div style="font-size:0.75rem; font-weight:700; color:#94A3B8; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">What you'll lose</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:white; border-radius:12px; border:1px solid #F1F5F9;">
+              <div style="width:28px; height:28px; border-radius:8px; background:#FFF0F1; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-xmark" style="font-size:11px; color:#E63946;"></i>
+              </div>
+              <span style="font-size:0.82rem; font-weight:500; color:#0A1628;">Expert consultation</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:white; border-radius:12px; border:1px solid #F1F5F9;">
+              <div style="width:28px; height:28px; border-radius:8px; background:#FFF0F1; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-xmark" style="font-size:11px; color:#E63946;"></i>
+              </div>
+              <span style="font-size:0.82rem; font-weight:500; color:#0A1628;">IRS representation</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:white; border-radius:12px; border:1px solid #F1F5F9;">
+              <div style="width:28px; height:28px; border-radius:8px; background:#FFF0F1; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-xmark" style="font-size:11px; color:#E63946;"></i>
+              </div>
+              <span style="font-size:0.82rem; font-weight:500; color:#0A1628;">Priority support</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:white; border-radius:12px; border:1px solid #F1F5F9;">
+              <div style="width:28px; height:28px; border-radius:8px; background:#FFF0F1; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-xmark" style="font-size:11px; color:#E63946;"></i>
+              </div>
+              <span style="font-size:0.82rem; font-weight:500; color:#0A1628;">Unlimited analyses</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why are you leaving? -->
+        <div class="stagger-item d4">
+          <div style="font-size:0.75rem; font-weight:700; color:#94A3B8; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Why are you leaving?</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="reason-card" onclick="selectReason(this)">
+              <i class="fas fa-dollar-sign" style="font-size:13px; color:#64748B; width:18px; text-align:center;"></i>
+              <span style="font-size:0.82rem; font-weight:500; color:#0A1628; flex:1;">Too expensive</span>
+              <div class="reason-radio"></div>
+            </div>
+            <div class="reason-card" onclick="selectReason(this)">
+              <i class="fas fa-arrow-right-arrow-left" style="font-size:13px; color:#64748B; width:18px; text-align:center;"></i>
+              <span style="font-size:0.82rem; font-weight:500; color:#0A1628; flex:1;">Found another service</span>
+              <div class="reason-radio"></div>
+            </div>
+            <div class="reason-card" onclick="selectReason(this)">
+              <i class="fas fa-circle-check" style="font-size:13px; color:#64748B; width:18px; text-align:center;"></i>
+              <span style="font-size:0.82rem; font-weight:500; color:#0A1628; flex:1;">Issue resolved</span>
+              <div class="reason-radio"></div>
+            </div>
+            <div class="reason-card" onclick="selectReason(this)">
+              <i class="fas fa-puzzle-piece" style="font-size:13px; color:#64748B; width:18px; text-align:center;"></i>
+              <span style="font-size:0.82rem; font-weight:500; color:#0A1628; flex:1;">Missing features</span>
+              <div class="reason-radio"></div>
+            </div>
+            <div class="reason-card" onclick="selectReason(this)">
+              <i class="fas fa-pause" style="font-size:13px; color:#64748B; width:18px; text-align:center;"></i>
+              <span style="font-size:0.82rem; font-weight:500; color:#0A1628; flex:1;">Just taking a break</span>
+              <div class="reason-radio"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Retention Offer -->
+        <div class="stagger-item d5" style="background:#EFF4FF; border:1.5px solid #2563EB; border-radius:16px; padding:18px; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, #2563EB, #7C3AED);"></div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+            <div style="width:28px; height:28px; border-radius:8px; background:white; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-gift" style="font-size:12px; color:#2563EB;"></i>
+            </div>
+            <span style="font-size:0.72rem; font-weight:700; color:#2563EB; text-transform:uppercase; letter-spacing:0.04em;">Special Offer</span>
+          </div>
+          <div style="font-size:0.88rem; font-weight:700; color:#0A1628; line-height:1.4; margin-bottom:4px;">Stay on Pro and get 30% off your next 3 months</div>
+          <div style="font-size:0.82rem; color:#64748B; margin-bottom:14px;">
+            <span style="font-size:1.1rem; font-weight:800; color:#2563EB;">$34.30</span>
+            <span style="font-weight:500;">/mo instead of $49.00</span>
+          </div>
+          <button style="width:100%; padding:12px 24px; background:transparent; color:#2563EB; border:1.5px solid #2563EB; border-radius:9999px; font-family:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; transition:all 0.3s ease;" onmouseover="this.style.background='#2563EB'; this.style.color='white'" onmouseout="this.style.background='transparent'; this.style.color='#2563EB'">
+            <i class="fas fa-tag" style="font-size:11px; margin-right:4px;"></i>
+            Accept Offer
+          </button>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="stagger-item d6" style="display:flex; flex-direction:column; gap:10px; padding-top:4px;">
+          <button onclick="window.location.href='14m-cancel-confirmed.html'" style="width:100%; padding:14px 28px; background:transparent; color:#E63946; border:1.5px solid #E63946; border-radius:9999px; font-family:inherit; font-size:0.875rem; font-weight:600; cursor:pointer; transition:all 0.3s ease;" onmouseover="this.style.background='#E63946'; this.style.color='white'" onmouseout="this.style.background='transparent'; this.style.color='#E63946'">
+            Continue Cancellation
+          </button>
+          <button onclick="window.location.href='14-billing.html'" style="width:100%; padding:14px 28px; background:#00A651; color:white; border:none; border-radius:9999px; font-family:inherit; font-size:0.875rem; font-weight:600; cursor:pointer; box-shadow:0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04); transition:all 0.3s ease;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
+            <i class="fas fa-shield-halved" style="font-size:13px; margin-right:4px;"></i>
+            Keep My Plan
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'"><i class="fas fa-house"></i><span>Home</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'"><i class="fas fa-headset"></i><span>Expert</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'"><i class="fas fa-scale-balanced"></i><span>Resolve</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'"><i class="fas fa-folder"></i><span>Cases</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'"><i class="fas fa-user"></i><span>Account</span></button>
+    </div>
+  </div>
+
+  <script>
+    function selectReason(card) {
+      document.querySelectorAll('.reason-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    }
+  </script>
+</body>
+</html>

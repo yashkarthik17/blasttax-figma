@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax — Business Income</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+          'glow-blue': 'none',
+          'glow-green': 'none',
+        },
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <style>
+    .onboarding-header {
+      padding: 8px 20px 0;
+      flex-shrink: 0;
+    }
+    .onboarding-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: var(--color-surface-alt);
+      color: var(--color-foreground);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover { background: var(--color-border); }
+    .step-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+    }
+    .question-area {
+      padding: 24px 24px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .question-title {
+      font-size: 1.625rem;
+      font-weight: 800;
+      color: var(--color-foreground);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .question-subtitle {
+      font-size: 0.9375rem;
+      color: var(--color-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .form-area {
+      padding: 0 24px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Yes/No Option cards */
+    .yn-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      background: white;
+      border: 1.5px solid var(--color-border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      margin-bottom: 10px;
+    }
+    .yn-card:hover {
+      border-color: var(--brand-blue);
+      transform: translateY(-1px);
+      box-shadow: 0 1px 2px rgba(10,22,40,0.04);
+    }
+    .yn-card.selected {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      box-shadow: none;
+    }
+    .yn-radio {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--color-border);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      margin-left: auto;
+    }
+    .yn-card.selected .yn-radio {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue);
+    }
+    .yn-card.selected .yn-radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    /* Business type cards */
+    .biz-type-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: white;
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-foreground);
+    }
+    .biz-type-card:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+    .biz-type-card.selected {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      color: var(--brand-blue);
+    }
+
+    /* Form inputs */
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--color-foreground);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .form-input::placeholder {
+      color: var(--color-placeholder);
+      font-weight: 400;
+    }
+    .form-input:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: none;
+    }
+
+    .field-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--color-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Currency input */
+    .currency-wrapper {
+      display: flex;
+      align-items: center;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      padding: 4px 16px;
+      transition: all 0.2s ease;
+    }
+    .currency-wrapper:focus-within {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: none;
+    }
+    .currency-prefix {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--color-muted-light);
+      margin-right: 4px;
+    }
+    .currency-wrapper:focus-within .currency-prefix {
+      color: var(--brand-blue);
+    }
+    .currency-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-foreground);
+      padding: 10px 0;
+      outline: none;
+    }
+    .currency-input::placeholder {
+      color: var(--color-placeholder);
+      font-weight: 400;
+    }
+
+    .info-box {
+      display: flex;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--color-info-light);
+      border: 1px solid rgba(37,99,235,0.12);
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #1E40AF;
+    }
+    .info-box i {
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--brand-blue-vivid);
+    }
+
+    .bottom-action {
+      padding: 16px 24px 40px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Business details section */
+    .biz-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--color-border-light);
+      animation: fadeInUp 0.5s ease forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-5" style="background: #F1F5F9;">
+
+  <div class="phone-frame">
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen" style="position:relative;">
+      <div class="floating-shapes">
+        <div class="float-shape float-shape-1" style="display:none"></div>
+        <div class="float-shape float-shape-2" style="display:none"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="onboarding-header">
+        <div class="onboarding-nav">
+          <button class="back-btn" onclick="window.location.href='08d-onboarding-income.html'">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <span class="step-label">Step 7 of 9</span>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill" style="width: 78%;"></div>
+        </div>
+      </div>
+
+      <!-- Question -->
+      <div class="question-area anim-fade-up">
+        <h1 class="question-title">Do you have business income?</h1>
+        <p class="question-subtitle">This helps us evaluate business-related resolution options</p>
+      </div>
+
+      <!-- Form -->
+      <div class="form-area">
+
+        <!-- Yes / No Cards -->
+        <div class="anim-fade-up stagger-1">
+          <div class="yn-card selected" onclick="selectYN(this, true)">
+            <div style="width:40px; height:40px; border-radius:12px; background:#E6F9EE; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-briefcase" style="font-size:16px; color:#00A651;"></i>
+            </div>
+            <div>
+              <div style="font-size:0.9rem; font-weight:700; color:var(--color-foreground);">Yes</div>
+              <div style="font-size:0.75rem; color:var(--color-muted-light);">I have self-employment or business income</div>
+            </div>
+            <div class="yn-radio"></div>
+          </div>
+
+          <div class="yn-card" onclick="selectYN(this, false)">
+            <div style="width:40px; height:40px; border-radius:12px; background:var(--color-surface-alt); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-times" style="font-size:16px; color:var(--color-muted-light);"></i>
+            </div>
+            <div>
+              <div style="font-size:0.9rem; font-weight:700; color:var(--color-foreground);">No</div>
+              <div style="font-size:0.75rem; color:var(--color-muted-light);">I only have W-2 employment income</div>
+            </div>
+            <div class="yn-radio"></div>
+          </div>
+        </div>
+
+        <!-- Business Details (shown when Yes) -->
+        <div class="biz-details anim-fade-up stagger-2" id="bizDetails">
+
+          <!-- Business Name -->
+          <div>
+            <div class="field-label">Business Name</div>
+            <input type="text" class="form-input" placeholder="Enter business name" value="">
+          </div>
+
+          <!-- Business Type -->
+          <div>
+            <div class="field-label">Business Type</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <div class="biz-type-card" onclick="selectBizType(this)">
+                <i class="fas fa-user" style="font-size:12px;"></i> Sole Prop
+              </div>
+              <div class="biz-type-card selected" onclick="selectBizType(this)">
+                <i class="fas fa-building" style="font-size:12px;"></i> LLC
+              </div>
+              <div class="biz-type-card" onclick="selectBizType(this)">
+                <i class="fas fa-chart-bar" style="font-size:12px;"></i> S-Corp
+              </div>
+              <div class="biz-type-card" onclick="selectBizType(this)">
+                <i class="fas fa-city" style="font-size:12px;"></i> C-Corp
+              </div>
+              <div class="biz-type-card" onclick="selectBizType(this)">
+                <i class="fas fa-handshake" style="font-size:12px;"></i> Partnership
+              </div>
+            </div>
+          </div>
+
+          <!-- EIN -->
+          <div>
+            <div class="field-label">EIN (Employer Identification Number)</div>
+            <input type="text" class="form-input" placeholder="XX-XXXXXXX" maxlength="10" id="einInput" oninput="formatEIN(this)">
+          </div>
+
+          <!-- Annual Business Revenue -->
+          <div>
+            <div class="field-label">Approximate Annual Business Revenue</div>
+            <div class="currency-wrapper">
+              <span class="currency-prefix">$</span>
+              <input type="text" class="currency-input" placeholder="0" inputmode="numeric" id="revenueInput" oninput="formatCurrency(this)">
+            </div>
+          </div>
+
+          <!-- Number of Employees -->
+          <div>
+            <div class="field-label">Number of Employees</div>
+            <input type="number" class="form-input" placeholder="0" min="0" style="width:120px;">
+          </div>
+
+          <!-- Info -->
+          <div class="info-box">
+            <i class="fas fa-lightbulb"></i>
+            <span>Business debt requires separate forms (433-B) and may affect resolution strategy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continue -->
+      <div class="bottom-action">
+        <button class="btn btn-primary" style="font-size:1rem; padding:16px 28px;" onclick="window.location.href='09-onboarding-address.html'">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectYN(el, hasBusiness) {
+      document.querySelectorAll('.yn-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+
+      const details = document.getElementById('bizDetails');
+      if (hasBusiness) {
+        details.style.display = 'flex';
+      } else {
+        details.style.display = 'none';
+      }
+    }
+
+    function selectBizType(el) {
+      document.querySelectorAll('.biz-type-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function formatEIN(input) {
+      let val = input.value.replace(/[^0-9]/g, '');
+      if (val.length > 2) {
+        val = val.substring(0, 2) + '-' + val.substring(2, 9);
+      }
+      input.value = val;
+    }
+
+    function formatCurrency(input) {
+      let raw = input.value.replace(/[^\d]/g, '');
+      if (raw.length > 0) {
+        input.value = parseInt(raw).toLocaleString('en-US');
+      } else {
+        input.value = '';
+      }
+    }
+  </script>
+
+</body>
+</html>

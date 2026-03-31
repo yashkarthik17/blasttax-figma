@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax — Address</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+          'glow-blue': 'none',
+          'glow-green': 'none',
+        },
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <style>
+    .onboarding-header {
+      padding: 8px 20px 0;
+      flex-shrink: 0;
+    }
+    .onboarding-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: var(--color-surface-alt);
+      color: var(--color-foreground);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover { background: var(--color-border); }
+    .step-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+    }
+    .question-area {
+      padding: 24px 24px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .question-title {
+      font-size: 1.625rem;
+      font-weight: 800;
+      color: var(--color-foreground);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .question-subtitle {
+      font-size: 0.9375rem;
+      color: var(--color-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .form-area {
+      padding: 0 24px;
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+      z-index: 2;
+    }
+    .input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-foreground);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+    .input-field::placeholder {
+      color: var(--color-placeholder);
+      font-weight: 400;
+    }
+    .input-field:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: none;
+    }
+    .select-field {
+      width: 100%;
+      padding: 13px 36px 13px 16px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-foreground);
+      transition: all 0.2s ease;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2394A3B8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      cursor: pointer;
+    }
+    .select-field:focus {
+      border-color: var(--brand-blue);
+      background-color: white;
+      box-shadow: none;
+    }
+    .input-group {
+      margin-bottom: 16px;
+    }
+    .input-row {
+      display: flex;
+      gap: 12px;
+    }
+    .optional-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-placeholder);
+      text-transform: none;
+      letter-spacing: normal;
+      margin-left: 4px;
+    }
+    .bottom-action {
+      padding: 16px 24px 40px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-5" style="background: #F1F5F9;">
+
+  <div class="phone-frame">
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen" style="position:relative;">
+      <div class="floating-shapes">
+        <div class="float-shape float-shape-1" style="display:none"></div>
+        <div class="float-shape float-shape-2" style="display:none"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="onboarding-header">
+        <div class="onboarding-nav">
+          <button class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <span class="step-label">Step 4 of 5</span>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill" style="width: 80%;"></div>
+        </div>
+      </div>
+
+      <!-- Question -->
+      <div class="question-area anim-fade-up">
+        <h1 class="question-title">Where do you live?</h1>
+        <p class="question-subtitle">We need this for IRS correspondence</p>
+      </div>
+
+      <!-- Form -->
+      <div class="form-area">
+        <!-- Street -->
+        <div class="input-group anim-fade-up stagger-1">
+          <label class="input-label" for="street">Street Address</label>
+          <input type="text" id="street" class="input-field" placeholder="123 Main Street" autofocus>
+        </div>
+
+        <!-- Apt -->
+        <div class="input-group anim-fade-up stagger-2">
+          <label class="input-label" for="apt">Apt / Suite / Unit <span class="optional-tag">(optional)</span></label>
+          <input type="text" id="apt" class="input-field" placeholder="Apt 4B">
+        </div>
+
+        <!-- City -->
+        <div class="input-group anim-fade-up stagger-3">
+          <label class="input-label" for="city">City</label>
+          <input type="text" id="city" class="input-field" placeholder="New York">
+        </div>
+
+        <!-- State + ZIP -->
+        <div class="input-row anim-fade-up stagger-4">
+          <div class="input-group" style="flex:1.2;">
+            <label class="input-label" for="state">State</label>
+            <select id="state" class="select-field">
+              <option value="" disabled selected>Select</option>
+              <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option>
+              <option>CO</option><option>CT</option><option>DE</option><option>FL</option><option>GA</option>
+              <option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option>
+              <option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option>
+              <option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option>
+              <option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option>
+              <option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option>
+              <option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option>
+              <option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option>
+              <option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option>
+              <option>DC</option>
+            </select>
+          </div>
+          <div class="input-group" style="flex:0.8;">
+            <label class="input-label" for="zip">ZIP Code</label>
+            <input type="text" id="zip" class="input-field" placeholder="10001" maxlength="10" inputmode="numeric">
+          </div>
+        </div>
+
+        <!-- Reassurance -->
+        <div class="reassurance anim-fade-up stagger-5" style="margin-top:4px;">
+          <i class="fas fa-map-pin"></i>
+          <span>Used only for IRS forms</span>
+        </div>
+      </div>
+
+      <!-- Complete Setup button -->
+      <div class="bottom-action">
+        <button class="btn btn-primary" id="continueBtn" style="font-size:1rem; padding:16px 28px; opacity:0.5; pointer-events:none;" onclick="window.location.href='04-onboarding-situation.html'">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Context-aware back navigation
+    document.getElementById('backBtn').addEventListener('click', () => {
+      const hasSelfEmployment = localStorage.getItem('has_self_employment');
+      if (hasSelfEmployment === 'true') {
+        window.location.href = '08e-onboarding-business.html';
+      } else {
+        window.location.href = '08d-onboarding-income.html';
+      }
+    });
+
+    const continueBtn = document.getElementById('continueBtn');
+    const requiredFields = ['street', 'city', 'state', 'zip'];
+
+    function checkForm() {
+      const allFilled = requiredFields.every(id => {
+        const el = document.getElementById(id);
+        return el.value.trim() !== '';
+      });
+      continueBtn.style.opacity = allFilled ? '1' : '0.5';
+      continueBtn.style.pointerEvents = allFilled ? 'auto' : 'none';
+    }
+
+    requiredFields.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', checkForm);
+      el.addEventListener('change', checkForm);
+    });
+
+  </script>
+
+</body>
+</html>

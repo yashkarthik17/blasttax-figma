@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Analyzing</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    /* Floating background shapes */
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      
+      opacity: 0;
+      animation: floatShapeIn 1.5s ease forwards;
+    }
+    .bg-shape-1 {
+      width: 180px; height: 180px;
+      background: transparent;
+      top: -30px; right: -50px;
+      animation-delay: 0.2s;
+    }
+    .bg-shape-2 {
+      width: 140px; height: 140px;
+      background: transparent;
+      bottom: 15%; left: -40px;
+      animation-delay: 0.5s;
+    }
+    .bg-shape-3 {
+      width: 100px; height: 100px;
+      background: transparent;
+      top: 35%; right: -20px;
+      animation-delay: 0.8s;
+    }
+    @keyframes floatShapeIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Progress ring */
+    .progress-ring {
+      transform: rotate(-90deg);
+    }
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.1s linear;
+      stroke-linecap: round;
+    }
+
+    /* Rotating glow around the ring */
+    @keyframes ringGlow {
+      0% { box-shadow: none; }
+      50% { box-shadow: none; }
+      100% { box-shadow: none; }
+    }
+    .ring-container {
+      border-radius: 50%;
+      
+    }
+
+    /* Step text fade */
+    .step-text {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .step-text.fade-out {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    .step-text.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Step dots */
+    .step-dot-indicator {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .step-dot-indicator.active {
+      background: #0A1628;
+      width: 24px;
+      border-radius: 9999px;
+    }
+    .step-dot-indicator.completed {
+      background: #10B981;
+    }
+
+    /* Completion state */
+    @keyframes checkmarkPop {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .completion-check {
+      opacity: 0;
+      transform: scale(0);
+    }
+    .completion-check.show {
+      animation: checkmarkPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes completionTextReveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .completion-text {
+      opacity: 0;
+    }
+    .completion-text.show {
+      animation: completionTextReveal 0.6s 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    /* Confetti for completion */
+    .mini-confetti {
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 2px;
+      opacity: 0;
+    }
+    @keyframes confettiBurst {
+      0% { opacity: 1; transform: translate(0,0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3); }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen" style="position:relative; overflow:hidden;">
+      <!-- Floating background shapes -->
+      <div class="bg-shape bg-shape-1"></div>
+      <div class="bg-shape bg-shape-2"></div>
+      <div class="bg-shape bg-shape-3"></div>
+
+      <!-- Centered content -->
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 30px; position:relative; z-index:5;">
+
+        <!-- Progress Ring Container -->
+        <div id="ringArea" style="position:relative; margin-bottom:32px;">
+          <div class="ring-container" style="position:relative; width:160px; height:160px; display:flex; align-items:center; justify-content:center;">
+            <!-- SVG Ring -->
+            <svg class="progress-ring" width="160" height="160" viewBox="0 0 160 160" id="progressRing">
+              <!-- Background circle -->
+              <circle cx="80" cy="80" r="68" fill="none" stroke="#F1F5F9" stroke-width="8"/>
+              <!-- Track shimmer -->
+              <circle cx="80" cy="80" r="68" fill="none" stroke="url(#shimmerGrad)" stroke-width="8" opacity="0.3"/>
+              <!-- Progress circle -->
+              <circle class="progress-ring-circle" id="progressCircle"
+                cx="80" cy="80" r="68" fill="none"
+                stroke="url(#progressGrad)" stroke-width="8"
+                stroke-dasharray="427.26" stroke-dashoffset="427.26"/>
+              <defs>
+                <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#0A1628"/>
+                  <stop offset="50%" style="stop-color:#2563EB"/>
+                  <stop offset="100%" style="stop-color:#7C3AED"/>
+                </linearGradient>
+                <linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#EFF4FF"/>
+                  <stop offset="50%" style="stop-color:#F5F0FF"/>
+                  <stop offset="100%" style="stop-color:#EFF4FF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <!-- Center text (percentage) -->
+            <div id="centerText" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <div id="percentText" style="font-size:2.2rem; font-weight:900; color:#0A1628; letter-spacing:-0.02em; line-height:1;">0%</div>
+              <div style="font-size:0.72rem; font-weight:600; color:#94A3B8; margin-top:4px;">Analyzing...</div>
+            </div>
+
+            <!-- Completion checkmark (hidden initially) -->
+            <div id="completionCheck" class="completion-check" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+              <div style="width:72px; height:72px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+                <i class="fas fa-check" style="font-size:32px; color:white;"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confetti container -->
+          <div id="confettiContainer" style="position:absolute; inset:-20px; pointer-events:none;"></div>
+        </div>
+
+        <!-- Step text (rotates) -->
+        <div id="stepTextWrapper" style="text-align:center; min-height:44px; margin-bottom:24px;">
+          <div id="stepText" class="step-text fade-in" style="font-size:0.88rem; font-weight:600; color:#64748B; line-height:1.5;">
+            Reviewing financial profile...
+          </div>
+        </div>
+
+        <!-- Completion text (hidden initially) -->
+        <div id="completionText" class="completion-text" style="text-align:center; margin-bottom:24px;">
+          <div style="font-size:1.3rem; font-weight:800; color:#0A1628; margin-bottom:6px;">Analysis Complete!</div>
+          <div style="font-size:0.82rem; color:#94A3B8; line-height:1.5;">Your personalized resolution plan is ready</div>
+        </div>
+
+        <!-- Step dots -->
+        <div id="stepDots" style="display:flex; align-items:center; gap:8px; margin-bottom:28px;">
+          <div class="step-dot-indicator active" id="dot0"></div>
+          <div class="step-dot-indicator" id="dot1"></div>
+          <div class="step-dot-indicator" id="dot2"></div>
+          <div class="step-dot-indicator" id="dot3"></div>
+          <div class="step-dot-indicator" id="dot4"></div>
+        </div>
+
+        <!-- Muted text -->
+        <div id="mutedText" style="font-size:0.72rem; color:#CBD5E1; font-weight:500;">
+          This may take a moment
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const steps = [
+      'Reviewing financial profile...',
+      'Calculating collection potential...',
+      'Checking for special circumstances...',
+      'Evaluating resolution eligibility...',
+      'Generating recommendations...'
+    ];
+
+    const circumference = 2 * Math.PI * 68; // ~427.26
+    const progressCircle = document.getElementById('progressCircle');
+    const percentText = document.getElementById('percentText');
+    const stepText = document.getElementById('stepText');
+    const stepDots = [
+      document.getElementById('dot0'),
+      document.getElementById('dot1'),
+      document.getElementById('dot2'),
+      document.getElementById('dot3'),
+      document.getElementById('dot4')
+    ];
+
+    let currentStep = 0;
+    let percent = 0;
+    const totalDuration = 8000; // 8 seconds total
+    const stepDuration = totalDuration / steps.length; // 2s per step
+    const frameInterval = 50; // update every 50ms
+    const totalFrames = totalDuration / frameInterval;
+    let currentFrame = 0;
+
+    // Update progress
+    function updateProgress() {
+      if (currentFrame >= totalFrames) {
+        completeAnimation();
+        return;
+      }
+
+      currentFrame++;
+      percent = Math.round((currentFrame / totalFrames) * 100);
+
+      // Update ring
+      const offset = circumference - (percent / 100) * circumference;
+      progressCircle.style.strokeDashoffset = offset;
+
+      // Update percentage text
+      percentText.textContent = percent + '%';
+
+      // Update step
+      const newStep = Math.min(Math.floor(currentFrame / (totalFrames / steps.length)), steps.length - 1);
+      if (newStep !== currentStep) {
+        changeStep(newStep);
+      }
+
+      requestAnimationFrame(() => {
+        setTimeout(updateProgress, frameInterval);
+      });
+    }
+
+    function changeStep(newStep) {
+      // Fade out current
+      stepText.classList.remove('fade-in');
+      stepText.classList.add('fade-out');
+
+      // Update dots
+      if (currentStep < stepDots.length) {
+        stepDots[currentStep].classList.remove('active');
+        stepDots[currentStep].classList.add('completed');
+      }
+      if (newStep < stepDots.length) {
+        stepDots[newStep].classList.add('active');
+      }
+
+      currentStep = newStep;
+
+      setTimeout(() => {
+        stepText.textContent = steps[newStep];
+        stepText.classList.remove('fade-out');
+        stepText.classList.add('fade-in');
+      }, 300);
+    }
+
+    function completeAnimation() {
+      // Mark last dot completed
+      stepDots[steps.length - 1].classList.remove('active');
+      stepDots[steps.length - 1].classList.add('completed');
+
+      // Hide progress elements
+      document.getElementById('centerText').style.display = 'none';
+      document.getElementById('progressRing').style.opacity = '0.2';
+      document.getElementById('stepTextWrapper').style.display = 'none';
+      document.getElementById('stepDots').style.display = 'none';
+      document.getElementById('mutedText').style.display = 'none';
+
+      // Stop ring glow
+      document.querySelector('.ring-container').style.animation = 'none';
+
+      // Show completion
+      document.getElementById('completionCheck').classList.add('show');
+      document.getElementById('completionText').classList.add('show');
+
+      // Burst confetti
+      createCompletionConfetti();
+
+      // Auto-redirect to results after completion
+      setTimeout(() => { window.location.href = '29-results.html'; }, 8500);
+    }
+
+    function createCompletionConfetti() {
+      const container = document.getElementById('confettiContainer');
+      const colors = ['#0A1628', '#2563EB', '#7C3AED', '#00A651', '#10B981', '#F59E0B', '#E63946'];
+
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'mini-confetti';
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const angle = (i / 24) * 360;
+        const distance = 60 + Math.random() * 60;
+        const tx = Math.cos(angle * Math.PI / 180) * distance;
+        const ty = Math.sin(angle * Math.PI / 180) * distance;
+        const rot = Math.random() * 720;
+        const size = 4 + Math.random() * 5;
+
+        piece.style.cssText = `
+          left: calc(50% - ${size/2}px);
+          top: calc(50% - ${size/2}px);
+          width: ${size}px;
+          height: ${size}px;
+          background: ${color};
+          border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+          --tx: ${tx}px;
+          --ty: ${ty}px;
+          --rot: ${rot}deg;
+          animation: confettiBurst 0.8s ${Math.random() * 0.2}s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+        `;
+        container.appendChild(piece);
+      }
+    }
+
+    // Start after a brief delay
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(updateProgress, 500);
+    });
+  </script>
+</body>
+</html>

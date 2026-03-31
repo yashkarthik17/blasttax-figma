@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Pre-Qualifier: Q12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF', 'primary-vivid': '#2563EB', accent: '#E63946', 'accent-light': '#FFF0F1', 'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE', background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B', 'muted-light': '#94A3B8', placeholder: '#CBD5E1', surface: '#FFFFFF', 'surface-alt': '#F8FAFC', border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B', danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488' }, fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] } }}}
+  </script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <style>
+    body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#F1F5F9}
+    .pq-question{font-size:1.5rem;font-weight:800;color:var(--color-foreground);line-height:1.2;letter-spacing:-0.01em}
+    .pq-help{font-size:13px;color:var(--color-muted);line-height:1.5;margin-top:8px}
+    .pill-btn{flex:1;padding:18px 24px;border-radius:16px;border:2px solid var(--color-border-strong);background:#fff;cursor:pointer;font-family:var(--font-sans);font-size:16px;font-weight:700;color:var(--color-foreground);transition:all .25s cubic-bezier(.25,.1,.25,1);display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px}
+    .pill-btn:hover{border-color:var(--brand-blue);transform:translateY(-2px);box-shadow:0 4px 12px rgba(10,22,40,.08)}
+    .pill-btn:active{transform:scale(.97)}
+    .pill-btn.selected-yes{border-color:var(--brand-green);background:var(--brand-green-light);color:#065F46}
+    .pill-btn.selected-no{border-color:var(--color-danger);background:var(--color-danger-light);color:#991B1B}
+    .pill-btn .pill-icon{font-size:20px}
+    .why-section{margin-top:16px}
+    .why-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;font-weight:600;color:var(--brand-blue-vivid);background:none;border:none;font-family:var(--font-sans);padding:0}
+    .why-toggle:hover{opacity:.8}
+    .why-content{max-height:0;overflow:hidden;transition:max-height .4s ease;font-size:13px;color:var(--color-muted);line-height:1.6}
+    .why-content.expanded{max-height:300px}
+    .why-content-inner{padding-top:10px}
+    .progress-label{font-size:12px;font-weight:600;color:var(--color-muted-light)}
+    .progress-count{font-size:11px;font-weight:700;color:var(--brand-blue);background:var(--brand-blue-light);padding:2px 8px;border-radius:20px}
+    .nav-row{display:flex;gap:12px}
+    .nav-back{flex:0 0 auto;padding:16px 20px;border-radius:14px;border:1.5px solid var(--color-border-strong);background:#fff;cursor:pointer;font-family:var(--font-sans);font-size:15px;font-weight:600;color:var(--color-muted);display:flex;align-items:center;gap:8px;transition:all .2s ease}
+    .nav-back:hover{border-color:var(--brand-blue);color:var(--color-foreground)}
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="phone-status-bar"><span>9:41</span><div class="phone-status-icons"><i class="fa-solid fa-signal" style="font-size:12px"></i><i class="fa-solid fa-wifi" style="font-size:12px"></i><i class="fa-solid fa-battery-full" style="font-size:12px"></i></div></div>
+    <div class="screen">
+      <div style="padding:0 20px">
+        <div class="progress-bar-wrapper" style="margin-top:4px"><div class="progress-bar-fill" style="width:75%"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+          <span class="progress-label">Pre-Qualifier</span>
+          <span class="progress-count">Question 12 of 16</span>
+        </div>
+      </div>
+      <div class="screen-content" style="padding-top:32px">
+        <div class="anim-fade-up">
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 12px;background:var(--color-danger-light);border-radius:20px;margin-bottom:12px">
+            <i class="fa-solid fa-building-columns" style="font-size:12px;color:var(--color-danger)"></i>
+            <span style="font-size:11px;font-weight:700;color:var(--color-danger)">BANK LEVY</span>
+          </div>
+          <h1 class="pq-question">Has a bank levy been executed or is one pending?</h1>
+          <p class="pq-help">A bank levy freezes your accounts. We need to act quickly to protect your funds.</p>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:32px" class="anim-fade-up stagger-2">
+          <button class="pill-btn" id="btnYes" onclick="selectAnswer('yes')"><i class="fa-solid fa-check pill-icon" style="color:var(--brand-green)"></i>Yes</button>
+          <button class="pill-btn" id="btnNo" onclick="selectAnswer('no')"><i class="fa-solid fa-xmark pill-icon" style="color:var(--color-danger)"></i>No</button>
+        </div>
+        <div class="why-section anim-fade-up stagger-3">
+          <button class="why-toggle" onclick="toggleWhy()"><i class="fa-solid fa-circle-question" style="font-size:14px"></i>Why do we ask?<i class="fa-solid fa-chevron-down" id="whyChevron" style="font-size:10px;transition:transform .3s"></i></button>
+          <div class="why-content" id="whyContent"><div class="why-content-inner">When the IRS issues a bank levy, your bank freezes the funds for 21 days before sending them to the IRS. We have a limited window to negotiate a release.</div></div>
+        </div>
+        <div style="flex:1"></div>
+        <div style="padding:12px 0 20px" class="anim-fade-up stagger-4">
+          <div class="nav-row">
+            <button class="nav-back" onclick="window.location.href='25-pq-11-active-garnishment.html'"><i class="fa-solid fa-arrow-left" style="font-size:13px"></i>Back</button>
+            <button class="btn btn-primary" id="continueBtn" onclick="goNext()" style="flex:1;font-size:15px;padding:16px 28px;opacity:.5;pointer-events:none">Continue<i class="fa-solid fa-arrow-right" style="font-size:13px"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'"><i class="fas fa-house"></i><span>Home</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'"><i class="fas fa-headset"></i><span>Expert</span></button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'"><i class="fas fa-scale-balanced"></i><span>Resolve</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'"><i class="fas fa-folder"></i><span>Cases</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'"><i class="fas fa-user"></i><span>Account</span></button>
+    </nav>
+  </div>
+  <script>
+    let answer=null;
+    function selectAnswer(val){
+      answer=val;
+      document.getElementById('btnYes').classList.remove('selected-yes');
+      document.getElementById('btnNo').classList.remove('selected-no');
+      if(val==='yes')document.getElementById('btnYes').classList.add('selected-yes');
+      else document.getElementById('btnNo').classList.add('selected-no');
+      document.getElementById('continueBtn').style.opacity='1';
+      document.getElementById('continueBtn').style.pointerEvents='auto';
+      var a=JSON.parse(localStorage.getItem('pq_answers')||'{}');
+      a.bank_levy=val;
+      localStorage.setItem('pq_answers',JSON.stringify(a));
+    }
+    function toggleWhy(){
+      document.getElementById('whyContent').classList.toggle('expanded');
+      var ch=document.getElementById('whyChevron');
+      ch.style.transform=document.getElementById('whyContent').classList.contains('expanded')?'rotate(180deg)':'';
+    }
+    function goNext(){if(!answer)return;window.location.href='25-pq-13-us-citizen.html';}
+    var sv=JSON.parse(localStorage.getItem('pq_answers')||'{}');
+    if(sv.bank_levy)selectAnswer(sv.bank_levy);
+  </script>
+</body>
+</html>

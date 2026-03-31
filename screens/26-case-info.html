@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Case Info</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .year-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: none;
+      opacity: 0;
+      transform: translateY(12px);
+      margin-bottom: 12px;
+    }
+
+    .year-card.animate-in {
+      animation: cardIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .year-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: var(--brand-blue-light);
+      color: var(--brand-blue);
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .field-group {
+      flex: 1;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-foreground);
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .field-input:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: 0 0 0 2px rgba(10, 22, 40, 0.06);
+    }
+
+    .field-input::placeholder {
+      color: var(--color-placeholder);
+      font-weight: 400;
+    }
+
+    .field-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238585A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    .add-year-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      border: 2px dashed var(--color-border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--color-muted);
+      font-size: 13px;
+      font-weight: 600;
+      background: transparent;
+      width: 100%;
+      font-family: var(--font-sans);
+    }
+
+    .add-year-card:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+      background: var(--brand-blue-light);
+    }
+
+    .summary-bar {
+      background: #0A1628;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+
+    .optional-toggle {
+      font-size: 11.5px;
+      color: var(--brand-blue);
+      font-weight: 600;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .toggle-switch input[type="checkbox"] {
+      width: 36px;
+      height: 20px;
+      appearance: none;
+      background: var(--color-border-strong);
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input[type="checkbox"]::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-switch input[type="checkbox"]:checked {
+      background: var(--brand-blue);
+    }
+
+    .toggle-switch input[type="checkbox"]:checked::after {
+      transform: translateX(16px);
+    }
+
+    .toggle-switch span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-muted);
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .radio-pill:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .radio-pill.selected {
+      background: var(--brand-blue-light);
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .penalty-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .subsection-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--color-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Progress Bar -->
+      <div style="padding: 0 20px;">
+        <div class="progress-bar-wrapper" style="margin-top: 4px;">
+          <div class="progress-bar-fill" style="width: 40%;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+          <span style="font-size: 12px; font-weight: 600; color: var(--color-muted-light);">Step 3 of 6</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--brand-blue);">Tax Debt Inventory</span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="padding-top: 16px;">
+        <!-- Heading -->
+        <div style="margin-bottom: 6px; opacity: 0; animation: fadeInUp 0.5s 0.2s ease forwards;">
+          <h1 style="font-size: 1.3rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">Tell us about your tax debt</h1>
+          <p style="font-size: 13px; color: var(--color-muted-light); margin-top: 4px;">Add each tax year you owe</p>
+        </div>
+
+        <!-- Pre-populated from transcript banner -->
+        <div style="display:flex; align-items:center; gap:8px; padding:10px 14px; background:#EFF4FF; border:1px solid #BFDBFE; border-radius:12px; margin-bottom:16px; font-size:13px; color:#0A1628; opacity:0; animation: fadeInUp 0.5s 0.3s ease forwards;">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>Pre-populated from your IRS transcript. Verify and adjust if needed.</span>
+        </div>
+
+        <!-- Tax Year Cards -->
+        <div id="yearCards">
+          <!-- Year 1: 2021 -->
+          <div class="year-card" id="yc1">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <span class="year-badge"><i class="fa-solid fa-calendar" style="font-size: 10px;"></i> 2021</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; background:#EFF4FF; border-radius:20px; font-size:10px; font-weight:600; color:#0A1628;"><i class="fa-solid fa-file-import" style="font-size:8px"></i> From Transcript</span>
+                <span style="font-size: 11px; color: var(--color-muted-light);">Income Tax</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Tax Year</label>
+                <select class="field-input field-select">
+                  <option>2021</option>
+                  <option>2020</option>
+                  <option>2022</option>
+                  <option>2023</option>
+                  <option>2024</option>
+                  <option>2025</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Balance Owed</label>
+                <input type="text" class="field-input" value="$18,500" placeholder="$0">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Tax Form Type</label>
+                <select class="field-input field-select">
+                  <option selected>1040</option>
+                  <option>1120</option>
+                  <option>941</option>
+                  <option>940</option>
+                  <option>944</option>
+                  <option>1065</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Filing Status</label>
+                <select class="field-input field-select">
+                  <option selected>Single</option>
+                  <option>MFJ</option>
+                  <option>MFS</option>
+                  <option>HOH</option>
+                  <option>QSS</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Original Assessment Date (TC 150)</label>
+                <input type="date" class="field-input" value="2022-04-18">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Date of Last Payment</label>
+                <input type="date" class="field-input" value="2024-09-15">
+              </div>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="sfr-2021">
+              <span>Substitute for Return (SFR / IRS-prepared)?</span>
+            </div>
+            <div style="margin-top: 10px;">
+              <label style="display:block; font-size:11px; font-weight:600; color:var(--color-muted-light); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">Assessment Type</label>
+              <div class="radio-group">
+                <div class="radio-pill selected" onclick="selectRadio(this)">Self-assessed</div>
+                <div class="radio-pill" onclick="selectRadio(this)">IRS-assessed</div>
+                <div class="radio-pill" onclick="selectRadio(this)">Audit-assessed</div>
+              </div>
+            </div>
+            <div style="margin-top: 8px;">
+              <button class="optional-toggle" onclick="toggleOptional(this)">
+                <i class="fa-solid fa-plus" style="font-size: 9px;"></i> Penalty & interest breakdown
+              </button>
+              <div class="optional-fields" style="display: none; margin-top: 10px;">
+                <div class="field-row">
+                  <div class="field-group">
+                    <label>Total Penalty</label>
+                    <input type="text" class="field-input" placeholder="$0" value="$3,200">
+                  </div>
+                  <div class="field-group">
+                    <label>Interest</label>
+                    <input type="text" class="field-input" placeholder="$0" value="$1,850">
+                  </div>
+                </div>
+                <div class="subsection-label">Penalty Breakdown</div>
+                <div class="penalty-grid">
+                  <div class="field-group">
+                    <label>FTF (Failure to File)</label>
+                    <input type="text" class="field-input" placeholder="$0" value="$1,200">
+                  </div>
+                  <div class="field-group">
+                    <label>FTP (Failure to Pay)</label>
+                    <input type="text" class="field-input" placeholder="$0" value="$1,400">
+                  </div>
+                  <div class="field-group">
+                    <label>Accuracy-Related</label>
+                    <input type="text" class="field-input" placeholder="$0" value="$600">
+                  </div>
+                  <div class="field-group">
+                    <label>Estimated Tax</label>
+                    <input type="text" class="field-input" placeholder="$0" value="$0">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Year 2: 2022 -->
+          <div class="year-card" id="yc2">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <span class="year-badge"><i class="fa-solid fa-calendar" style="font-size: 10px;"></i> 2022</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; background:#EFF4FF; border-radius:20px; font-size:10px; font-weight:600; color:#0A1628;"><i class="fa-solid fa-file-import" style="font-size:8px"></i> From Transcript</span>
+                <span style="font-size: 11px; color: var(--color-muted-light);">Income Tax</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Tax Year</label>
+                <select class="field-input field-select">
+                  <option>2022</option>
+                  <option>2020</option>
+                  <option>2021</option>
+                  <option>2023</option>
+                  <option>2024</option>
+                  <option>2025</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Balance Owed</label>
+                <input type="text" class="field-input" value="$15,250" placeholder="$0">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Tax Form Type</label>
+                <select class="field-input field-select">
+                  <option selected>1040</option>
+                  <option>1120</option>
+                  <option>941</option>
+                  <option>940</option>
+                  <option>944</option>
+                  <option>1065</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Filing Status</label>
+                <select class="field-input field-select">
+                  <option selected>Single</option>
+                  <option>MFJ</option>
+                  <option>MFS</option>
+                  <option>HOH</option>
+                  <option>QSS</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Original Assessment Date (TC 150)</label>
+                <input type="date" class="field-input" value="2023-04-18">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Date of Last Payment</label>
+                <input type="date" class="field-input" value="">
+              </div>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="sfr-2022">
+              <span>Substitute for Return (SFR / IRS-prepared)?</span>
+            </div>
+            <div style="margin-top: 10px;">
+              <label style="display:block; font-size:11px; font-weight:600; color:var(--color-muted-light); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">Assessment Type</label>
+              <div class="radio-group">
+                <div class="radio-pill selected" onclick="selectRadio(this)">Self-assessed</div>
+                <div class="radio-pill" onclick="selectRadio(this)">IRS-assessed</div>
+                <div class="radio-pill" onclick="selectRadio(this)">Audit-assessed</div>
+              </div>
+            </div>
+            <div style="margin-top: 8px;">
+              <button class="optional-toggle" onclick="toggleOptional(this)">
+                <i class="fa-solid fa-plus" style="font-size: 9px;"></i> Penalty & interest breakdown
+              </button>
+            </div>
+          </div>
+
+          <!-- Year 3: 2023 -->
+          <div class="year-card" id="yc3">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <span class="year-badge"><i class="fa-solid fa-calendar" style="font-size: 10px;"></i> 2023</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; background:#EFF4FF; border-radius:20px; font-size:10px; font-weight:600; color:#0A1628;"><i class="fa-solid fa-file-import" style="font-size:8px"></i> From Transcript</span>
+                <span style="font-size: 11px; color: var(--color-muted-light);">Income Tax</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Tax Year</label>
+                <select class="field-input field-select">
+                  <option>2023</option>
+                  <option>2020</option>
+                  <option>2021</option>
+                  <option>2022</option>
+                  <option>2024</option>
+                  <option>2025</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Balance Owed</label>
+                <input type="text" class="field-input" value="$13,500" placeholder="$0">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Tax Form Type</label>
+                <select class="field-input field-select">
+                  <option selected>1040</option>
+                  <option>1120</option>
+                  <option>941</option>
+                  <option>940</option>
+                  <option>944</option>
+                  <option>1065</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Filing Status</label>
+                <select class="field-input field-select">
+                  <option selected>Single</option>
+                  <option>MFJ</option>
+                  <option>MFS</option>
+                  <option>HOH</option>
+                  <option>QSS</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Original Assessment Date (TC 150)</label>
+                <input type="date" class="field-input" value="2024-04-15">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label>Date of Last Payment</label>
+                <input type="date" class="field-input" value="">
+              </div>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="sfr-2023">
+              <span>Substitute for Return (SFR / IRS-prepared)?</span>
+            </div>
+            <div style="margin-top: 10px;">
+              <label style="display:block; font-size:11px; font-weight:600; color:var(--color-muted-light); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">Assessment Type</label>
+              <div class="radio-group">
+                <div class="radio-pill selected" onclick="selectRadio(this)">Self-assessed</div>
+                <div class="radio-pill" onclick="selectRadio(this)">IRS-assessed</div>
+                <div class="radio-pill" onclick="selectRadio(this)">Audit-assessed</div>
+              </div>
+            </div>
+            <div style="margin-top: 8px;">
+              <button class="optional-toggle" onclick="toggleOptional(this)">
+                <i class="fa-solid fa-plus" style="font-size: 9px;"></i> Penalty & interest breakdown
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Another Year -->
+        <button class="add-year-card" onclick="addNewYear()" style="opacity: 0; animation: fadeIn 0.5s 0.8s ease forwards;">
+          <i class="fa-solid fa-plus"></i>
+          Add another tax year
+        </button>
+
+        <!-- Summary -->
+        <div class="summary-bar" style="opacity: 0; animation: fadeInUp 0.5s 1.0s ease forwards;">
+          <div>
+            <span style="font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.06em;">Total Debt</span>
+            <div style="font-size: 1.35rem; font-weight: 900; color: white; letter-spacing: -0.02em; margin-top: 2px;">$47,250</div>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5);">across</span>
+            <div style="font-size: 1.1rem; font-weight: 800; color: white;">3 years</div>
+          </div>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1; min-height: 16px;"></div>
+
+        <!-- Continue -->
+        <div style="padding: 12px 0 20px; opacity: 0; animation: fadeInUp 0.5s 1.2s ease forwards;">
+          <button class="btn btn-primary" onclick="window.location.href='26b-case-info-review.html'" style="font-size: 15px; padding: 16px 28px;">
+            Continue
+            <i class="fa-solid fa-arrow-right" style="font-size: 13px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Stagger year card animations
+    const yearCards = document.querySelectorAll('.year-card');
+    yearCards.forEach((card, index) => {
+      setTimeout(() => {
+        card.classList.add('animate-in');
+      }, 300 + (index * 150));
+    });
+
+    // Toggle optional fields
+    function toggleOptional(btn) {
+      const container = btn.parentElement;
+      let fields = container.querySelector('.optional-fields');
+      if (fields) {
+        fields.style.display = fields.style.display === 'none' ? 'block' : 'none';
+        const icon = btn.querySelector('i');
+        icon.className = fields.style.display === 'none' ? 'fa-solid fa-plus' : 'fa-solid fa-minus';
+        btn.childNodes[btn.childNodes.length - 1].textContent = fields.style.display === 'none' ? ' Penalty & interest breakdown' : ' Hide penalty & interest';
+      } else {
+        fields = document.createElement('div');
+        fields.className = 'optional-fields';
+        fields.style.marginTop = '10px';
+        fields.innerHTML = `
+          <div class="field-row">
+            <div class="field-group">
+              <label>Total Penalty</label>
+              <input type="text" class="field-input" placeholder="$0">
+            </div>
+            <div class="field-group">
+              <label>Interest</label>
+              <input type="text" class="field-input" placeholder="$0">
+            </div>
+          </div>
+          <div class="subsection-label">Penalty Breakdown</div>
+          <div class="penalty-grid">
+            <div class="field-group">
+              <label>FTF (Failure to File)</label>
+              <input type="text" class="field-input" placeholder="$0">
+            </div>
+            <div class="field-group">
+              <label>FTP (Failure to Pay)</label>
+              <input type="text" class="field-input" placeholder="$0">
+            </div>
+            <div class="field-group">
+              <label>Accuracy-Related</label>
+              <input type="text" class="field-input" placeholder="$0">
+            </div>
+            <div class="field-group">
+              <label>Estimated Tax</label>
+              <input type="text" class="field-input" placeholder="$0">
+            </div>
+          </div>
+        `;
+        container.appendChild(fields);
+        const icon = btn.querySelector('i');
+        icon.className = 'fa-solid fa-minus';
+        btn.childNodes[btn.childNodes.length - 1].textContent = ' Hide penalty & interest';
+      }
+    }
+
+    // Radio pill selection
+    function selectRadio(pill) {
+      const group = pill.parentElement;
+      group.querySelectorAll('.radio-pill').forEach(p => p.classList.remove('selected'));
+      pill.classList.add('selected');
+    }
+
+    // Add new year card with all fields
+    let yearCounter = 3;
+    function addNewYear() {
+      yearCounter++;
+      const container = document.getElementById('yearCards');
+      const card = document.createElement('div');
+      card.className = 'year-card';
+      card.id = 'yc' + yearCounter;
+      card.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <span class="year-badge"><i class="fa-solid fa-calendar" style="font-size: 10px;"></i> New Year</span>
+          <span style="font-size: 11px; color: var(--color-muted-light);">Income Tax</span>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Tax Year</label>
+            <select class="field-input field-select">
+              <option>2025</option>
+              <option>2024</option>
+              <option>2023</option>
+              <option>2022</option>
+              <option>2021</option>
+              <option>2020</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Balance Owed</label>
+            <input type="text" class="field-input" placeholder="$0">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Tax Form Type</label>
+            <select class="field-input field-select">
+              <option selected>1040</option>
+              <option>1120</option>
+              <option>941</option>
+              <option>940</option>
+              <option>944</option>
+              <option>1065</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Filing Status</label>
+            <select class="field-input field-select">
+              <option>Single</option>
+              <option>MFJ</option>
+              <option>MFS</option>
+              <option>HOH</option>
+              <option>QSS</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Original Assessment Date (TC 150)</label>
+            <input type="date" class="field-input">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Date of Last Payment</label>
+            <input type="date" class="field-input">
+          </div>
+        </div>
+        <div class="toggle-switch">
+          <input type="checkbox" id="sfr-new-${yearCounter}">
+          <span>Substitute for Return (SFR / IRS-prepared)?</span>
+        </div>
+        <div style="margin-top: 10px;">
+          <label style="display:block; font-size:11px; font-weight:600; color:var(--color-muted-light); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">Assessment Type</label>
+          <div class="radio-group">
+            <div class="radio-pill selected" onclick="selectRadio(this)">Self-assessed</div>
+            <div class="radio-pill" onclick="selectRadio(this)">IRS-assessed</div>
+            <div class="radio-pill" onclick="selectRadio(this)">Audit-assessed</div>
+          </div>
+        </div>
+        <div style="margin-top: 8px;">
+          <button class="optional-toggle" onclick="toggleOptional(this)">
+            <i class="fa-solid fa-plus" style="font-size: 9px;"></i> Penalty & interest breakdown
+          </button>
+        </div>
+      `;
+      container.appendChild(card);
+      // Animate in
+      requestAnimationFrame(() => {
+        card.classList.add('animate-in');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  </script>
+</body>
+</html>

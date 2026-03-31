@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax — Spouse Info</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+          'glow-blue': 'none',
+          'glow-green': 'none',
+        },
+      }}
+    }
+  </script>
+  <link rel="stylesheet" href="../css/design-system.css">
+  <style>
+    .onboarding-header {
+      padding: 8px 20px 0;
+      flex-shrink: 0;
+    }
+    .onboarding-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: var(--color-surface-alt);
+      color: var(--color-foreground);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover { background: var(--color-border); }
+    .step-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+    }
+    .question-area {
+      padding: 24px 24px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .question-title {
+      font-size: 1.625rem;
+      font-weight: 800;
+      color: var(--color-foreground);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .question-subtitle {
+      font-size: 0.9375rem;
+      color: var(--color-muted);
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+    .form-area {
+      padding: 0 24px;
+      flex: 1;
+      overflow-y: auto;
+      position: relative;
+      z-index: 2;
+    }
+    .input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-foreground);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+    .input-field::placeholder {
+      color: var(--color-placeholder);
+      font-weight: 400;
+    }
+    .input-field:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: none;
+    }
+    .input-row {
+      display: flex;
+      gap: 12px;
+    }
+    .input-group {
+      margin-bottom: 18px;
+    }
+    .input-with-icon {
+      position: relative;
+    }
+    .input-with-icon i {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-placeholder);
+      font-size: 14px;
+    }
+    .ssn-input {
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .select-field {
+      width: 100%;
+      padding: 14px 36px 14px 16px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-foreground);
+      transition: all 0.2s ease;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2394A3B8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      cursor: pointer;
+    }
+    .select-field:focus {
+      border-color: var(--brand-blue);
+      background-color: white;
+      box-shadow: none;
+    }
+    .dob-row {
+      display: flex;
+      gap: 10px;
+    }
+    .bottom-action {
+      padding: 16px 24px 40px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+    .security-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #EFF4FF;
+      border: 1px solid rgba(10,22,40,0.08);
+      border-radius: 12px;
+      margin-top: 4px;
+    }
+    .security-badge i {
+      font-size: 18px;
+      color: var(--brand-blue);
+    }
+    .security-badge span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-muted);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-5" style="background: #F1F5F9;">
+
+  <div class="phone-frame">
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen" style="position:relative;">
+      <div class="floating-shapes">
+        <div class="float-shape float-shape-1" style="display:none"></div>
+        <div class="float-shape float-shape-2" style="display:none"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="onboarding-header">
+        <div class="onboarding-nav">
+          <button class="back-btn" onclick="window.location.href='08-onboarding-filing.html'">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <span class="step-label">Step 4b</span>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill" style="width: 50%;"></div>
+        </div>
+      </div>
+
+      <!-- Question -->
+      <div class="question-area anim-fade-up">
+        <h1 class="question-title">Tell us about your spouse</h1>
+        <p class="question-subtitle">We need this information for joint filing purposes</p>
+      </div>
+
+      <!-- Form -->
+      <div class="form-area">
+        <!-- Names -->
+        <div class="input-row anim-fade-up stagger-1">
+          <div class="input-group" style="flex:1;">
+            <label class="input-label" for="spouseFirst">First Name</label>
+            <input type="text" id="spouseFirst" class="input-field" placeholder="First">
+          </div>
+          <div class="input-group" style="flex:1;">
+            <label class="input-label" for="spouseLast">Last Name</label>
+            <input type="text" id="spouseLast" class="input-field" placeholder="Last">
+          </div>
+        </div>
+
+        <!-- SSN -->
+        <div class="input-group anim-fade-up stagger-2">
+          <label class="input-label" for="spouseSSN">Social Security Number</label>
+          <div class="input-with-icon">
+            <input type="password" id="spouseSSN" class="input-field ssn-input" placeholder="XXX-XX-XXXX" maxlength="11">
+            <i class="fas fa-lock"></i>
+          </div>
+        </div>
+
+        <!-- DOB -->
+        <div class="input-group anim-fade-up stagger-3">
+          <label class="input-label">Date of Birth</label>
+          <div class="dob-row">
+            <select id="spouseMonth" class="select-field" style="flex:1.3;">
+              <option value="" disabled selected>Month</option>
+              <option value="01">Jan</option><option value="02">Feb</option>
+              <option value="03">Mar</option><option value="04">Apr</option>
+              <option value="05">May</option><option value="06">Jun</option>
+              <option value="07">Jul</option><option value="08">Aug</option>
+              <option value="09">Sep</option><option value="10">Oct</option>
+              <option value="11">Nov</option><option value="12">Dec</option>
+            </select>
+            <select id="spouseDay" class="select-field" style="flex:0.7;">
+              <option value="" disabled selected>Day</option>
+            </select>
+            <select id="spouseYear" class="select-field" style="flex:1;">
+              <option value="" disabled selected>Year</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Security reassurance -->
+        <div class="security-badge anim-fade-up stagger-4">
+          <i class="fas fa-shield-halved"></i>
+          <span>SSN is encrypted with AES-256 military-grade encryption</span>
+        </div>
+      </div>
+
+      <!-- Continue -->
+      <div class="bottom-action">
+        <button class="btn btn-primary" id="continueBtn" style="font-size:1rem; padding:16px 28px; opacity:0.5; pointer-events:none;" onclick="window.location.href='08c-onboarding-dependents.html'">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Populate day/year
+    const daySelect = document.getElementById('spouseDay');
+    for (let d = 1; d <= 31; d++) {
+      const opt = document.createElement('option');
+      opt.value = d.toString().padStart(2, '0');
+      opt.textContent = d;
+      daySelect.appendChild(opt);
+    }
+    const yearSelect = document.getElementById('spouseYear');
+    for (let y = 2006; y >= 1930; y--) {
+      const opt = document.createElement('option');
+      opt.value = y;
+      opt.textContent = y;
+      yearSelect.appendChild(opt);
+    }
+
+    // SSN formatting
+    const ssnInput = document.getElementById('spouseSSN');
+    ssnInput.addEventListener('input', (e) => {
+      let val = e.target.value.replace(/[^\d]/g, '');
+      if (val.length > 3 && val.length <= 5) val = val.slice(0,3) + '-' + val.slice(3);
+      else if (val.length > 5) val = val.slice(0,3) + '-' + val.slice(3,5) + '-' + val.slice(5,9);
+      e.target.value = val;
+      checkForm();
+    });
+
+    // Validation
+    const continueBtn = document.getElementById('continueBtn');
+    const inputs = ['spouseFirst', 'spouseLast', 'spouseSSN', 'spouseMonth', 'spouseDay', 'spouseYear'];
+
+    function checkForm() {
+      const allFilled = inputs.every(id => document.getElementById(id).value.trim() !== '');
+      continueBtn.style.opacity = allFilled ? '1' : '0.5';
+      continueBtn.style.pointerEvents = allFilled ? 'auto' : 'none';
+    }
+
+    inputs.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', checkForm);
+      el.addEventListener('change', checkForm);
+    });
+  </script>
+
+</body>
+</html>

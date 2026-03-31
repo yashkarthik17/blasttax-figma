@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Form 843 (Abatement)</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+
+    /* Type selection cards */
+    .type-card {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .type-card:hover {
+      border-color: #0A1628;
+      transform: translateY(-2px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .type-card.selected {
+      border-color: #0A1628;
+      background: #EBF0FF;
+      box-shadow: 0 0 0 3px rgba(0,61,165,0.1);
+    }
+    .type-card.selected .type-radio {
+      border-color: #0A1628;
+      background: #0A1628;
+    }
+    .type-card.selected .type-radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    /* Reason checkboxes */
+    .reason-check {
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .reason-check:hover {
+      background: #F8FAFC;
+    }
+    .reason-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #D5D5E0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .reason-checkbox.checked {
+      background: #0A1628;
+      border-color: #0A1628;
+    }
+    .reason-checkbox.checked i {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .reason-checkbox i {
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-size: 10px;
+      color: white;
+    }
+
+    /* Reasonable cause section expand */
+    .reason-section {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+    .reason-section.open {
+      max-height: 800px;
+      opacity: 1;
+    }
+
+    /* Textarea */
+    .explain-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 14px 16px;
+      background: #F8FAFC;
+      border: 1.5px solid #F3F4F6;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #0A1628;
+      resize: vertical;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    .explain-textarea:focus {
+      border-color: #0A1628;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(0,61,165,0.1);
+    }
+    .explain-textarea::placeholder {
+      color: #CBD5E1;
+    }
+
+    /* Button hover */
+    .btn-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .btn-hover:hover {
+      transform: translateY(-2px);
+    }
+    .btn-hover:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen" style="">
+
+      <!-- Header -->
+      <div class="screen-header" style="padding:14px 20px 12px;">
+        <div onclick="history.back()" style="width:36px; height:36px; border-radius:12px; background:#F8FAFC; border:1px solid #F3F4F6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s ease; flex-shrink:0;">
+          <i class="fas fa-arrow-left" style="font-size:14px; color:#64748B;"></i>
+        </div>
+        <div style="flex:1; font-size:0.95rem; font-weight:800; color:#0A1628; text-align:center;">Form 843 &mdash; Abatement</div>
+        <div style="width:36px; flex-shrink:0;"></div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="stagger-item d1" style="padding:0 20px 4px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:0.7rem; font-weight:600; color:#94A3B8;">Step 1 of 4</span>
+          <span style="font-size:0.7rem; font-weight:700; color:#0A1628;">25%</span>
+        </div>
+        <div style="height:5px; background:#F1F5F9; border-radius:9999px; overflow:hidden;">
+          <div style="width:25%; height:100%; background:#0A1628; border-radius:9999px; position:relative; transition:width 0.8s ease;">
+            <div style="position:absolute; right:0; top:-1px; width:7px; height:7px; background:#2563EB; border-radius:50%; ;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 20px; gap: 18px; padding-top:8px;">
+
+        <!-- Heading -->
+        <div class="stagger-item d2">
+          <div style="font-size:1.25rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; line-height:1.3;">Request Penalty Abatement</div>
+          <div style="font-size:0.82rem; color:#94A3B8; margin-top:6px; line-height:1.5;">Select the type of abatement that best fits your situation.</div>
+        </div>
+
+        <!-- Taxpayer Identification (Form 843 Lines 1-2) -->
+        <div class="stagger-item d2">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Taxpayer Identification (Lines 1-2)</div>
+          <div style="background:white; border-radius:16px; padding:16px; border:1px solid #F3F4F6; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            <div style="margin-bottom:10px;">
+              <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:5px;">Name (as shown on return)</div>
+              <div style="padding:10px 14px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:10px; font-size:0.85rem; font-weight:600; color:#0A1628; position:relative;">
+                Jane M. Doe
+                <i class="fas fa-lock" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); color:#CBD5E1; font-size:11px;"></i>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <div style="flex:1;">
+                <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:5px;">SSN / EIN</div>
+                <div style="padding:10px 14px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:10px; font-size:0.85rem; font-weight:600; color:#0A1628; letter-spacing:0.03em;">
+                  ***-**-4589
+                </div>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:5px;">Daytime Phone</div>
+                <input type="tel" style="width:100%; padding:10px 14px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:10px; font-family:inherit; font-size:0.82rem; font-weight:600; color:#0A1628; outline:none; box-sizing:border-box;" value="(512) 555-0198">
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:5px;">Address</div>
+              <div style="padding:10px 14px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:10px; font-size:0.85rem; font-weight:600; color:#0A1628; position:relative;">
+                1234 Elm Street, Austin, TX 78701
+                <i class="fas fa-lock" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); color:#CBD5E1; font-size:11px;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tax Period & Form Info (Line 3) -->
+        <div class="stagger-item d2">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Tax Period &amp; Form (Line 3)</div>
+          <div style="background:white; border-radius:16px; padding:16px; border:1px solid #F3F4F6; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <div style="flex:1;">
+                <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:5px;">Tax Period(s)</div>
+                <div style="display:flex; gap:6px;">
+                  <select style="flex:1; padding:10px 28px 10px 10px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:10px; font-family:inherit; font-size:0.82rem; font-weight:600; color:#0A1628; outline:none; appearance:none; background-image:url('data:image/svg+xml,%3Csvg width=%2712%27 height=%278%27 fill=%27none%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cpath d=%27M1 1.5L6 6.5L11 1.5%27 stroke=%27%238585A0%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E'); background-repeat:no-repeat; background-position:right 10px center;">
+                    <option selected>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option>
+                  </select>
+                  <select style="width:70px; padding:10px 28px 10px 10px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:10px; font-family:inherit; font-size:0.82rem; font-weight:600; color:#0A1628; outline:none; appearance:none; background-image:url('data:image/svg+xml,%3Csvg width=%2712%27 height=%278%27 fill=%27none%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cpath d=%27M1 1.5L6 6.5L11 1.5%27 stroke=%27%238585A0%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E'); background-repeat:no-repeat; background-position:right 8px center;">
+                    <option selected>Annual</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:5px;">Tax Form Number</div>
+              <select style="width:100%; padding:10px 28px 10px 14px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:10px; font-family:inherit; font-size:0.82rem; font-weight:600; color:#0A1628; outline:none; box-sizing:border-box; appearance:none; background-image:url('data:image/svg+xml,%3Csvg width=%2712%27 height=%278%27 fill=%27none%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cpath d=%27M1 1.5L6 6.5L11 1.5%27 stroke=%27%238585A0%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E'); background-repeat:no-repeat; background-position:right 12px center;">
+                <option selected>1040 — Individual Income Tax</option>
+                <option>941 — Employer's Quarterly Federal Tax</option>
+                <option>940 — Employer's Annual FUTA Tax</option>
+                <option>1120 — Corporation Income Tax</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <div style="flex:1;">
+                <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:5px;">Amount of Refund/Credit Claimed</div>
+                <input type="text" style="width:100%; padding:10px 14px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:10px; font-family:inherit; font-size:0.82rem; font-weight:600; color:#0A1628; outline:none; box-sizing:border-box;" placeholder="$0" value="$5,300">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dates Penalties Were Assessed -->
+        <div class="stagger-item d3">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Penalty Assessment Dates</div>
+          <div style="background:white; border-radius:16px; padding:16px; border:1px solid #F3F4F6; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid #F1F5F9;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div style="width:8px; height:8px; border-radius:50%; background:#E63946;"></div>
+                <span style="font-size:0.78rem; font-weight:600; color:#0A1628;">Failure to File</span>
+              </div>
+              <input type="date" style="padding:6px 10px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:8px; font-family:inherit; font-size:0.72rem; font-weight:600; color:#0A1628; outline:none;" value="2024-08-15">
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid #F1F5F9;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div style="width:8px; height:8px; border-radius:50%; background:#F59E0B;"></div>
+                <span style="font-size:0.78rem; font-weight:600; color:#0A1628;">Failure to Pay</span>
+              </div>
+              <input type="date" style="padding:6px 10px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:8px; font-family:inherit; font-size:0.72rem; font-weight:600; color:#0A1628; outline:none;" value="2024-04-16">
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div style="width:8px; height:8px; border-radius:50%; background:#D5D5E0;"></div>
+                <span style="font-size:0.78rem; font-weight:600; color:#94A3B8;">Accuracy-Related</span>
+              </div>
+              <input type="date" style="padding:6px 10px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:8px; font-family:inherit; font-size:0.72rem; font-weight:600; color:#94A3B8; outline:none;" placeholder="N/A" disabled>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interest Abatement Option -->
+        <div class="stagger-item d3" style="background:white; border-radius:16px; padding:16px; border:1px solid #F3F4F6; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Interest Abatement (IRC 6404(e))</div>
+          <div style="display:flex; align-items:flex-start; gap:10px; padding:10px 0;">
+            <input type="checkbox" id="interestAbatement" style="width:20px; height:20px; margin-top:2px; flex-shrink:0; accent-color:#0A1628;">
+            <div>
+              <div style="font-size:0.82rem; font-weight:600; color:#0A1628; margin-bottom:4px;">Request interest abatement</div>
+              <div style="font-size:0.75rem; color:#94A3B8; line-height:1.5;">Interest may be abated if it resulted from an IRS ministerial or managerial act (e.g., unreasonable delay in processing). Applies under IRC Section 6404(e).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Abatement Type Selection -->
+        <div class="stagger-item d3">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Abatement Type</div>
+
+          <!-- FTA (selected by default) -->
+          <div class="type-card selected" onclick="selectType(this, 'fta')" data-type="fta" style="padding:18px; background:white; border:1.5px solid #F3F4F6; border-radius:16px; margin-bottom:10px; position:relative; overflow:hidden;">
+            <div style="display:flex; gap:14px;">
+              <div class="type-radio" style="width:22px; height:22px; border:2px solid #D5D5E0; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-top:2px; transition:all 0.3s ease;"></div>
+              <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+                  <span style="font-size:0.88rem; font-weight:700; color:#0A1628;">First-Time Abatement (FTA)</span>
+                  <span style="display:inline-flex; padding:2px 8px; background:#E6F9EE; border-radius:9999px; font-size:0.6rem; font-weight:700; color:#00A651;">RECOMMENDED</span>
+                </div>
+                <div style="font-size:0.78rem; color:#94A3B8; line-height:1.5;">Automatic if you have a clean 3-year compliance history. No additional documentation needed.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reasonable Cause -->
+          <div class="type-card" onclick="selectType(this, 'reasonable')" data-type="reasonable" style="padding:18px; background:white; border:1.5px solid #F3F4F6; border-radius:16px; position:relative;">
+            <div style="display:flex; gap:14px;">
+              <div class="type-radio" style="width:22px; height:22px; border:2px solid #D5D5E0; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-top:2px; transition:all 0.3s ease;"></div>
+              <div style="flex:1;">
+                <span style="font-size:0.88rem; font-weight:700; color:#0A1628;">Reasonable Cause</span>
+                <div style="font-size:0.78rem; color:#94A3B8; line-height:1.5; margin-top:4px;">Provide evidence for why penalties should be removed due to circumstances beyond your control.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Penalty Breakdown Card -->
+        <div class="stagger-item d4" style="background:white; border-radius:20px; padding:20px; border:1px solid #F3F4F6; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px;">Penalty Breakdown</div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #F1F5F9;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="width:8px; height:8px; border-radius:50%; background:#E63946;"></div>
+              <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">Failure to File</span>
+            </div>
+            <span style="font-size:0.88rem; font-weight:800; color:#E63946;">$3,200</span>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #F1F5F9;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="width:8px; height:8px; border-radius:50%; background:#F59E0B;"></div>
+              <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">Failure to Pay</span>
+            </div>
+            <span style="font-size:0.88rem; font-weight:800; color:#F5A623;">$2,100</span>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #F1F5F9;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="width:8px; height:8px; border-radius:50%; background:#D5D5E0;"></div>
+              <span style="font-size:0.82rem; font-weight:600; color:#94A3B8;">Accuracy-Related</span>
+            </div>
+            <span style="font-size:0.88rem; font-weight:800; color:#94A3B8;">$0</span>
+          </div>
+
+          <!-- Total -->
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 0 4px;">
+            <span style="font-size:0.88rem; font-weight:800; color:#0A1628;">Total Penalties</span>
+            <span style="font-size:1.15rem; font-weight:900; color:#E63946; letter-spacing:-0.01em;">$5,300</span>
+          </div>
+        </div>
+
+        <!-- Reasonable Cause Section (expandable) -->
+        <div id="reasonableCauseSection" class="reason-section">
+          <!-- Reason Checkboxes -->
+          <div style="background:white; border-radius:20px; padding:20px; border:1px solid #F3F4F6; box-shadow:0 1px 2px rgba(0,0,0,0.03); margin-bottom:16px;">
+            <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px;">Reason for Abatement</div>
+
+            <div class="reason-check" onclick="toggleReason(this)" style="display:flex; align-items:center; gap:12px; padding:12px 4px; border-bottom:1px solid #F1F5F9;">
+              <div class="reason-checkbox"><i class="fas fa-check"></i></div>
+              <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">Death or serious illness</span>
+            </div>
+
+            <div class="reason-check" onclick="toggleReason(this)" style="display:flex; align-items:center; gap:12px; padding:12px 4px; border-bottom:1px solid #F1F5F9;">
+              <div class="reason-checkbox"><i class="fas fa-check"></i></div>
+              <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">Natural disaster</span>
+            </div>
+
+            <div class="reason-check" onclick="toggleReason(this)" style="display:flex; align-items:center; gap:12px; padding:12px 4px; border-bottom:1px solid #F1F5F9;">
+              <div class="reason-checkbox"><i class="fas fa-check"></i></div>
+              <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">Unable to obtain records</span>
+            </div>
+
+            <div class="reason-check" onclick="toggleReason(this)" style="display:flex; align-items:center; gap:12px; padding:12px 4px; border-bottom:1px solid #F1F5F9;">
+              <div class="reason-checkbox"><i class="fas fa-check"></i></div>
+              <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">IRS error or incorrect advice</span>
+            </div>
+
+            <div class="reason-check" onclick="toggleReason(this)" style="display:flex; align-items:center; gap:12px; padding:12px 4px;">
+              <div class="reason-checkbox"><i class="fas fa-check"></i></div>
+              <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">Other</span>
+            </div>
+          </div>
+
+          <!-- Explanation textarea -->
+          <div style="margin-bottom:4px;">
+            <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Explanation</div>
+            <textarea class="explain-textarea" placeholder="Describe your circumstances and why penalties should be abated..."></textarea>
+            <div style="font-size:0.68rem; color:#CBD5E1; margin-top:6px; text-align:right;">0 / 500 characters</div>
+          </div>
+        </div>
+
+        <!-- Continue Button -->
+        <div class="stagger-item d6" style="display:flex; flex-direction:column; gap:12px; padding-top:4px;">
+          <div class="btn-hover" style="padding:16px; background:#00A651; border-radius:9999px; text-align:center; color:white; font-size:0.88rem; font-weight:700; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            Continue <i class="fas fa-arrow-right" style="margin-left:6px; font-size:12px;"></i>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='43-resolution-plan.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function selectType(el, type) {
+      document.querySelectorAll('.type-card').forEach(card => card.classList.remove('selected'));
+      el.classList.add('selected');
+
+      const rcSection = document.getElementById('reasonableCauseSection');
+      if (type === 'reasonable') {
+        rcSection.classList.add('open');
+      } else {
+        rcSection.classList.remove('open');
+      }
+    }
+
+    function toggleReason(el) {
+      const checkbox = el.querySelector('.reason-checkbox');
+      checkbox.classList.toggle('checked');
+    }
+
+    // Character counter for textarea
+    const textarea = document.querySelector('.explain-textarea');
+    if (textarea) {
+      textarea.addEventListener('input', function() {
+        const counter = this.parentElement.querySelector('div:last-child');
+        const len = this.value.length;
+        counter.textContent = len + ' / 500 characters';
+        if (len > 500) {
+          counter.style.color = '#E63946';
+          this.value = this.value.substring(0, 500);
+        } else {
+          counter.style.color = '#CBD5E1';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

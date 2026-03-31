@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - IRS Counter-Offer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+    .d10 { animation-delay: 0.9s; }
+
+    .btn-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .btn-hover:hover { transform: translateY(-2px); }
+    .btn-hover:active { transform: scale(0.97); }
+
+    .action-card {
+      padding: 16px;
+      background: white;
+      border: 1.5px solid #F3F4F6;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+    .action-card:hover {
+      border-color: #D1D5DB;
+    }
+
+    .expand-toggle {
+      cursor: pointer;
+      user-select: none;
+    }
+    .expand-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .expand-content.open {
+      max-height: 200px;
+    }
+    .expand-chevron {
+      transition: transform 0.3s ease;
+    }
+    .expand-chevron.rotated {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen">
+
+      <!-- Header -->
+      <div class="screen-header">
+        <button class="btn-icon" onclick="window.location.href='22-submission-tracker.html'" style="color:#0A1628;">
+          <i class="fas fa-arrow-left" style="font-size:16px;"></i>
+        </button>
+        <span class="screen-header-title">IRS Response</span>
+        <div style="width:40px;"></div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 40px; gap: 18px;">
+
+        <!-- Warning Badge -->
+        <div class="stagger-item d1" style="display:flex; justify-content:center;">
+          <span style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px; background:#FFF7ED; border-radius:9999px; font-size:0.75rem; font-weight:700; color:#F59E0B;">
+            <i class="fas fa-triangle-exclamation" style="font-size:11px;"></i>
+            Counter-Offer Received
+          </span>
+        </div>
+
+        <!-- Heading -->
+        <div class="stagger-item d2" style="text-align:center;">
+          <div style="font-size:1.25rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; margin-bottom:6px;">The IRS Has Responded</div>
+          <div style="font-size:0.82rem; font-weight:500; color:#6B7280; line-height:1.5;">The examiner reviewed your offer and proposed a different amount.</div>
+        </div>
+
+        <!-- Comparison Card -->
+        <div class="stagger-item d3" style="background:white; border-radius:16px; padding:20px; border:1px solid #F3F4F6;">
+          <!-- Your Offer -->
+          <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:14px;">
+            <span style="font-size:0.82rem; font-weight:600; color:#6B7280;">Your Offer</span>
+            <span style="font-size:1rem; font-weight:700; color:#9CA3AF;">$8,500</span>
+          </div>
+
+          <!-- Divider with arrow -->
+          <div style="display:flex; align-items:center; gap:12px; padding:8px 0;">
+            <div style="flex:1; height:1px; background:#F3F4F6;"></div>
+            <div style="width:32px; height:32px; border-radius:50%; background:#FFF7ED; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-arrow-down" style="font-size:12px; color:#F59E0B;"></i>
+            </div>
+            <div style="flex:1; height:1px; background:#F3F4F6;"></div>
+          </div>
+
+          <!-- IRS Counter -->
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 0 10px;">
+            <span style="font-size:0.82rem; font-weight:600; color:#6B7280;">IRS Counter</span>
+            <span style="font-size:1.35rem; font-weight:800; color:#F59E0B;">$14,200</span>
+          </div>
+
+          <!-- Difference -->
+          <div style="display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid #F3F4F6;">
+            <span style="font-size:0.82rem; font-weight:600; color:#6B7280;">Difference</span>
+            <span style="font-size:0.9rem; font-weight:700; color:#EF4444;">+$5,700</span>
+          </div>
+        </div>
+
+        <!-- Why the Difference? Expandable -->
+        <div class="stagger-item d4" style="background:white; border-radius:16px; border:1px solid #F3F4F6; overflow:hidden;">
+          <div class="expand-toggle" onclick="toggleExpand()" style="display:flex; align-items:center; justify-content:space-between; padding:16px;">
+            <span style="font-size:0.88rem; font-weight:700; color:#0A1628;">Why the Difference?</span>
+            <i class="fas fa-chevron-down expand-chevron" id="expandChevron" style="font-size:12px; color:#9CA3AF;"></i>
+          </div>
+          <div class="expand-content" id="expandContent">
+            <div style="padding:0 16px 16px;">
+              <p style="font-size:0.78rem; font-weight:500; color:#6B7280; line-height:1.6; margin:0;">The IRS calculated a higher Reasonable Collection Potential based on: updated asset valuations, revised income projections, or additional equity identified.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Option 1: Accept -->
+        <div class="stagger-item d5 action-card" style="border-color:#D1FAE5;">
+          <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:14px;">
+            <div style="width:44px; height:44px; border-radius:12px; background:#ECFDF5; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-check" style="font-size:18px; color:#10B981;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:0.88rem; font-weight:700; color:#0A1628; margin-bottom:4px;">Accept Counter-Offer</div>
+              <div style="font-size:0.78rem; font-weight:500; color:#6B7280; line-height:1.5;">Agree to pay $14,200. Case moves to payment processing.</div>
+            </div>
+          </div>
+          <div class="btn-hover" style="padding:12px; background:#00A651; border-radius:9999px; text-align:center; color:white; font-size:0.82rem; font-weight:700;">
+            Accept $14,200
+          </div>
+        </div>
+
+        <!-- Action Option 2: Negotiate -->
+        <div class="stagger-item d6 action-card" style="border-color:#DBEAFE;">
+          <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:14px;">
+            <div style="width:44px; height:44px; border-radius:12px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-arrows-rotate" style="font-size:18px; color:#2563EB;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:0.88rem; font-weight:700; color:#0A1628; margin-bottom:4px;">Negotiate Further</div>
+              <div style="font-size:0.78rem; font-weight:500; color:#6B7280; line-height:1.5;">Submit a revised offer with additional documentation supporting a lower amount.</div>
+            </div>
+          </div>
+          <div class="btn-hover" style="padding:12px; background:#2563EB; border-radius:9999px; text-align:center; color:white; font-size:0.82rem; font-weight:700;">
+            Submit Revised Offer
+          </div>
+        </div>
+
+        <!-- Action Option 3: Reject & Appeal -->
+        <div class="stagger-item d7 action-card" style="border-color:#FEE2E2;">
+          <div style="display:flex; align-items:flex-start; gap:14px; margin-bottom:14px;">
+            <div style="width:44px; height:44px; border-radius:12px; background:#FEF2F2; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-xmark" style="font-size:18px; color:#EF4444;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:0.88rem; font-weight:700; color:#0A1628; margin-bottom:4px;">Reject & Appeal</div>
+              <div style="font-size:0.78rem; font-weight:500; color:#6B7280; line-height:1.5;">Decline the counter and file an appeal within 30 days using Form 13711.</div>
+            </div>
+          </div>
+          <div class="btn-hover" style="padding:12px; background:white; border:1.5px solid #EF4444; border-radius:9999px; text-align:center; color:#EF4444; font-size:0.82rem; font-weight:700;">
+            File Appeal
+          </div>
+        </div>
+
+        <!-- Info Alert -->
+        <div class="stagger-item d8" style="display:flex; align-items:flex-start; gap:10px; padding:14px 16px; background:#EEF2FF; border-radius:12px;">
+          <i class="fas fa-circle-info" style="font-size:15px; color:#6366F1; flex-shrink:0; margin-top:1px;"></i>
+          <span style="font-size:0.78rem; font-weight:600; color:#4338CA; line-height:1.5;">You have 30 days to respond. If no action is taken, the counter-offer expires.</span>
+        </div>
+
+        <!-- Talk to Your Expert -->
+        <div class="stagger-item d9" style="padding-top:4px;">
+          <div class="btn-hover" onclick="window.location.href='35-expert-chat.html'" style="padding:14px; text-align:center; color:#94A3B8; font-size:0.82rem; font-weight:600;">
+            <i class="fas fa-message" style="margin-right:6px; font-size:13px;"></i>Talk to Your Expert
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='43-resolution-plan.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function toggleExpand() {
+      const content = document.getElementById('expandContent');
+      const chevron = document.getElementById('expandChevron');
+      content.classList.toggle('open');
+      chevron.classList.toggle('rotated');
+    }
+  </script>
+</body>
+</html>

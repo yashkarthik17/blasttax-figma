@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - State Filing</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.20s; }
+    .d4 { animation-delay: 0.28s; }
+    .d5 { animation-delay: 0.36s; }
+    .d6 { animation-delay: 0.44s; }
+    .d7 { animation-delay: 0.52s; }
+    .d8 { animation-delay: 0.60s; }
+    .d9 { animation-delay: 0.68s; }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+    .form-field:last-child {
+      margin-bottom: 0;
+    }
+    .form-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #64748B;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .form-field input {
+      width: 100%;
+      padding: 12px 14px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #0A1628;
+      outline: none;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-sizing: border-box;
+    }
+    .form-field input:focus {
+      border-color: #0A1628;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(10,22,40,0.08);
+    }
+    .form-field input::placeholder {
+      color: #CBD5E1;
+      font-weight: 400;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Search input */
+    .search-input-wrapper {
+      position: relative;
+    }
+    .search-input-wrapper i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+    .search-input-wrapper input {
+      padding-left: 38px;
+    }
+
+    /* State chips */
+    .state-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .state-chip {
+      padding: 7px 16px;
+      background: white;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #64748B;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+    }
+    .state-chip:hover {
+      border-color: rgba(10,22,40,0.25);
+      background: #F8FAFC;
+    }
+    .state-chip:active {
+      transform: scale(0.96);
+    }
+    .state-chip.selected {
+      border-color: #0A1628;
+      background: #EFF4FF;
+      color: #0A1628;
+    }
+
+    /* State selection card */
+    .state-selected-card {
+      background: white;
+      border: 1.5px solid #0A1628;
+      border-radius: 14px;
+      padding: 16px;
+      display: none;
+    }
+    .state-selected-card.visible {
+      display: block;
+    }
+
+    /* Toggle switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: white;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.3s ease;
+    }
+    .toggle-row:hover {
+      border-color: rgba(10,22,40,0.15);
+    }
+    .toggle-switch {
+      width: 44px;
+      height: 26px;
+      background: #D5D5E0;
+      border-radius: 13px;
+      position: relative;
+      transition: background 0.3s ease;
+      flex-shrink: 0;
+    }
+    .toggle-switch.active {
+      background: #0A1628;
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+    .toggle-switch.active::after {
+      transform: translateX(18px);
+    }
+
+    /* Info alert */
+    .info-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #EFF4FF;
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+
+    /* State content area */
+    .state-content {
+      display: none;
+    }
+    .state-content.visible {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Dimmed / disabled state */
+    .filing-dimmed {
+      opacity: 0.4;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header stagger-item d1">
+        <button class="btn-icon" onclick="location.href='19e-w2-entry.html'">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Filing 2025</span>
+        <div style="font-size:0.75rem; font-weight:600; color:#94A3B8;">Step 3/6</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="stagger-item d1" style="padding:0 20px 8px;">
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-fill" style="width:55%;"></div>
+        </div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom:40px; gap:14px;">
+
+        <!-- Title -->
+        <div class="stagger-item d2" style="padding-top:4px;">
+          <h1 style="font-size:1.3rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; margin-bottom:4px;">State Tax Return</h1>
+          <p style="font-size:0.82rem; color:#94A3B8; font-weight:400; line-height:1.5;">Select your state to include a state return</p>
+        </div>
+
+        <!-- Skip Toggle -->
+        <div class="stagger-item d3">
+          <div class="toggle-row" onclick="toggleSkipState()">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <i class="fas fa-forward" style="font-size:13px; color:#94A3B8;"></i>
+              <span style="font-size:0.84rem; font-weight:600; color:#0A1628;">I don't need to file a state return</span>
+            </div>
+            <div class="toggle-switch" id="skip-toggle"></div>
+          </div>
+        </div>
+
+        <!-- Filing Content (dimmed when skip is active) -->
+        <div id="filing-content">
+
+          <!-- Search -->
+          <div class="stagger-item d4">
+            <div class="search-input-wrapper">
+              <i class="fas fa-search"></i>
+              <input type="text" id="state-search" placeholder="Search states..." class="form-field" style="margin-bottom:0; width:100%; padding:12px 14px 12px 38px; background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:12px; font-family:inherit; font-size:0.88rem; font-weight:500; color:#0A1628; outline:none; box-sizing:border-box;" oninput="filterStates()" />
+            </div>
+
+            <!-- Popular state chips -->
+            <div class="state-chips" id="state-chips">
+              <div class="state-chip" onclick="selectState(this, 'California', '9.3%', '$39.99')">CA</div>
+              <div class="state-chip" onclick="selectState(this, 'New York', '8.82%', '$39.99')">NY</div>
+              <div class="state-chip" onclick="selectState(this, 'Texas', '0%', '$0')">TX</div>
+              <div class="state-chip" onclick="selectState(this, 'Florida', '0%', '$0')">FL</div>
+              <div class="state-chip" onclick="selectState(this, 'Illinois', '4.95%', '$29.99')">IL</div>
+            </div>
+          </div>
+
+          <!-- Selected State Card -->
+          <div class="stagger-item d5">
+            <div class="state-selected-card" id="selected-state-card">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <div style="width:40px; height:40px; border-radius:12px; background:#EFF4FF; display:flex; align-items:center; justify-content:center;">
+                    <i class="fas fa-flag-usa" style="font-size:15px; color:#0A1628;"></i>
+                  </div>
+                  <div>
+                    <div id="state-name-display" style="font-size:0.92rem; font-weight:700; color:#0A1628;">California</div>
+                    <div style="display:flex; align-items:center; gap:10px; margin-top:2px;">
+                      <span style="font-size:0.7rem; font-weight:600; color:#94A3B8;">Tax rate: <span id="state-rate-display" style="color:#0A1628;">9.3%</span></span>
+                      <span style="font-size:0.7rem; font-weight:600; color:#94A3B8;">Filing fee: <span id="state-fee-display" style="color:#00A651;">$39.99</span></span>
+                    </div>
+                  </div>
+                </div>
+                <button onclick="clearState()" style="background:none; border:none; cursor:pointer; padding:4px;">
+                  <i class="fas fa-xmark" style="font-size:14px; color:#CBD5E1;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- State Filing Details (shown after selection) -->
+          <div class="state-content" id="state-details">
+
+            <!-- State Wage Fields -->
+            <div style="background:white; border-radius:16px; padding:18px; border:1px solid #E2E8F0;">
+              <div class="form-row">
+                <div class="form-field">
+                  <label>State Wages</label>
+                  <input type="text" value="$52,000" />
+                </div>
+                <div class="form-field">
+                  <label>State Tax Withheld</label>
+                  <input type="text" value="$2,080" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Info Alert -->
+            <div class="info-alert">
+              <i class="fas fa-circle-info" style="font-size:13px; color:#0A1628; margin-top:1px; flex-shrink:0;"></i>
+              <span style="font-size:0.78rem; color:#0A1628; font-weight:500; line-height:1.5;">State return will be filed alongside your federal return</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Continue Button -->
+        <div class="stagger-item d7" style="padding-top:4px;">
+          <button class="btn btn-primary" onclick="location.href='19f-tax-deductions.html'" style="font-size:0.95rem; font-weight:700; padding:16px 28px;">
+            Continue
+            <i class="fas fa-arrow-right" style="font-size:14px;"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'"><i class="fas fa-house"></i><span>Home</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'"><i class="fas fa-headset"></i><span>Expert</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'"><i class="fas fa-scale-balanced"></i><span>Resolve</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'"><i class="fas fa-folder"></i><span>Cases</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'"><i class="fas fa-user"></i><span>Account</span></button>
+    </div>
+  </div>
+
+  <script>
+    let skipState = false;
+    let selectedStateName = null;
+
+    function toggleSkipState() {
+      skipState = !skipState;
+      const toggle = document.getElementById('skip-toggle');
+      const content = document.getElementById('filing-content');
+
+      toggle.classList.toggle('active', skipState);
+      content.classList.toggle('filing-dimmed', skipState);
+    }
+
+    function selectState(chip, name, rate, fee) {
+      // Deselect all chips
+      document.querySelectorAll('.state-chip').forEach(c => c.classList.remove('selected'));
+      // Select clicked chip
+      chip.classList.add('selected');
+
+      selectedStateName = name;
+
+      // Show selected card
+      const card = document.getElementById('selected-state-card');
+      card.classList.add('visible');
+      document.getElementById('state-name-display').textContent = name;
+      document.getElementById('state-rate-display').textContent = rate;
+      document.getElementById('state-fee-display').textContent = fee;
+
+      // Show state details
+      document.getElementById('state-details').classList.add('visible');
+    }
+
+    function clearState() {
+      document.querySelectorAll('.state-chip').forEach(c => c.classList.remove('selected'));
+      document.getElementById('selected-state-card').classList.remove('visible');
+      document.getElementById('state-details').classList.remove('visible');
+      selectedStateName = null;
+    }
+
+    function filterStates() {
+      const query = document.getElementById('state-search').value.toLowerCase();
+      const stateMap = {
+        'CA': 'california ca',
+        'NY': 'new york ny',
+        'TX': 'texas tx',
+        'FL': 'florida fl',
+        'IL': 'illinois il'
+      };
+
+      document.querySelectorAll('.state-chip').forEach(chip => {
+        const abbr = chip.textContent;
+        const searchText = stateMap[abbr] || abbr.toLowerCase();
+        if (query === '' || searchText.includes(query)) {
+          chip.style.display = '';
+        } else {
+          chip.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

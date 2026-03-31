@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Delete Account</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+
+    .reason-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: white;
+      border: 1.5px solid #F1F5F9;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #0A1628;
+    }
+    .reason-option:hover {
+      border-color: #E2E8F0;
+    }
+    .reason-option.selected {
+      border-color: #E63946;
+      background: #FFF0F1;
+    }
+    .reason-radio {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #E2E8F0;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .reason-option.selected .reason-radio {
+      border-color: #E63946;
+      background: #E63946;
+    }
+    .reason-option.selected .reason-radio::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .delete-btn {
+      transition: all 0.3s ease;
+    }
+    .delete-btn:hover {
+      background: #C81E2B;
+    }
+    .delete-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Modal overlay */
+    .confirm-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(10,22,40,0.5);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      animation: fadeIn 0.3s ease;
+    }
+    .confirm-overlay.show {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    textarea {
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header stagger-item d1">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Delete Account</span>
+        <div style="width:40px;"></div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom:24px; gap:16px;">
+
+        <!-- Warning Banner -->
+        <div class="stagger-item d2" style="display:flex; gap:12px; padding:14px 16px; background:#FEF2F2; border-radius:12px; border-left:4px solid #EF4444;">
+          <i class="fas fa-triangle-exclamation" style="font-size:16px; color:#EF4444; flex-shrink:0; margin-top:1px;"></i>
+          <div>
+            <div style="font-size:0.88rem; font-weight:700; color:#991B1B; margin-bottom:2px;">This action is permanent</div>
+            <div style="font-size:0.78rem; color:#991B1B; line-height:1.5; opacity:0.8;">Once deleted, your account cannot be recovered.</div>
+          </div>
+        </div>
+
+        <!-- What Happens -->
+        <div class="stagger-item d3">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">What happens when you delete</div>
+          <div style="background:white; border-radius:14px; border:1px solid #F1F5F9; padding:4px 0;">
+            <div style="display:flex; align-items:flex-start; gap:12px; padding:12px 16px; border-bottom:1px solid #F1F5F9;">
+              <i class="fas fa-xmark" style="font-size:14px; color:#EF4444; margin-top:2px;"></i>
+              <span style="font-size:0.82rem; color:#1F2937; line-height:1.5;">All case data will be <strong>permanently removed</strong></span>
+            </div>
+            <div style="display:flex; align-items:flex-start; gap:12px; padding:12px 16px; border-bottom:1px solid #F1F5F9;">
+              <i class="fas fa-xmark" style="font-size:14px; color:#EF4444; margin-top:2px;"></i>
+              <span style="font-size:0.82rem; color:#1F2937; line-height:1.5;">Your subscription will be <strong>cancelled</strong></span>
+            </div>
+            <div style="display:flex; align-items:flex-start; gap:12px; padding:12px 16px;">
+              <i class="fas fa-xmark" style="font-size:14px; color:#EF4444; margin-top:2px;"></i>
+              <span style="font-size:0.82rem; color:#1F2937; line-height:1.5;">IRS forms will <strong>no longer be accessible</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sorry Message -->
+        <div class="stagger-item d4" style="text-align:center; padding:8px 0;">
+          <div style="font-size:0.88rem; font-weight:600; color:#64748B;">We're sorry to see you go</div>
+        </div>
+
+        <!-- Reason Selector -->
+        <div class="stagger-item d5">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Why are you leaving?</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="reason-option" onclick="selectReason(this)">
+              <div class="reason-radio"></div>
+              Too expensive
+            </div>
+            <div class="reason-option" onclick="selectReason(this)">
+              <div class="reason-radio"></div>
+              Not useful for my situation
+            </div>
+            <div class="reason-option" onclick="selectReason(this)">
+              <div class="reason-radio"></div>
+              Found another solution
+            </div>
+            <div class="reason-option" onclick="selectReason(this)">
+              <div class="reason-radio"></div>
+              Privacy concerns
+            </div>
+            <div class="reason-option" onclick="selectReason(this)">
+              <div class="reason-radio"></div>
+              Other
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Feedback -->
+        <div class="stagger-item d6">
+          <label style="display:block; font-size:0.75rem; font-weight:600; color:#64748B; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.05em;">Additional Feedback (optional)</label>
+          <textarea class="input" rows="3" placeholder="Help us improve..." style="border-radius:12px; min-height:80px;"></textarea>
+        </div>
+
+        <!-- Password Confirmation -->
+        <div class="stagger-item d7">
+          <label style="display:block; font-size:0.75rem; font-weight:600; color:#64748B; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.05em;">Confirm Password</label>
+          <input type="password" placeholder="Enter your password to confirm" class="input" style="border-radius:12px;">
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="stagger-item d8" style="display:flex; flex-direction:column; gap:10px; padding-top:8px;">
+          <button class="delete-btn" onclick="showConfirmation()" style="width:100%; padding:16px 28px; background:#EF4444; color:white; border:none; border-radius:9999px; font-family:inherit; font-size:0.9rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+            <i class="fas fa-trash-can" style="font-size:14px;"></i>
+            Delete My Account
+          </button>
+          <button class="btn btn-outline" onclick="window.location.href='15-account.html'" style="font-size:0.9rem; font-weight:700; padding:16px 28px; border-color:#00A651; color:#00A651;">
+            <i class="fas fa-heart" style="font-size:13px;"></i>
+            Keep My Account
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Double Confirmation Modal -->
+    <div id="confirmModal" class="confirm-overlay">
+      <div style="background:white; border-radius:20px; padding:28px 24px; width:100%; max-width:320px; text-align:center; animation:fadeInUp 0.3s ease;">
+        <div style="width:56px; height:56px; border-radius:50%; background:#FEF2F2; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+          <i class="fas fa-triangle-exclamation" style="font-size:24px; color:#EF4444;"></i>
+        </div>
+        <div style="font-size:1.1rem; font-weight:800; color:#0A1628; margin-bottom:8px;">Are you absolutely sure?</div>
+        <div style="font-size:0.82rem; color:#64748B; line-height:1.5; margin-bottom:24px;">This will permanently delete your account, all cases, documents, and subscription. This cannot be undone.</div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button onclick="document.getElementById('confirmModal').classList.remove('show')" style="width:100%; padding:14px 28px; background:#EF4444; color:white; border:none; border-radius:9999px; font-family:inherit; font-size:0.88rem; font-weight:700; cursor:pointer;">
+            Yes, Delete Everything
+          </button>
+          <button onclick="document.getElementById('confirmModal').classList.remove('show')" style="width:100%; padding:14px 28px; background:transparent; color:#64748B; border:1.5px solid #E2E8F0; border-radius:9999px; font-family:inherit; font-size:0.88rem; font-weight:600; cursor:pointer;">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectReason(el) {
+      document.querySelectorAll('.reason-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function showConfirmation() {
+      document.getElementById('confirmModal').classList.add('show');
+    }
+  </script>
+</body>
+</html>

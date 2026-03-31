@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Tax Filing</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+
+    .year-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .year-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .year-card:active {
+      transform: scale(0.98);
+    }
+
+    .file-btn {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .file-btn:hover {
+      transform: translateY(-1px);
+    }
+    .file-btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header stagger-item d1">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Tax Filing</span>
+        <button class="btn-icon">
+          <i class="fas fa-circle-info" style="font-size:16px;"></i>
+        </button>
+      </div>
+
+      <div class="screen-content" style="padding-bottom:20px; gap:18px;">
+
+        <!-- Hero Card -->
+        <div class="stagger-item d2" style="background:#0A1628; border-radius:20px; padding:24px; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:-30px; right:-30px; width:120px; height:120px; border-radius:50%; background:transparent;"></div>
+          <div style="position:absolute; bottom:-20px; left:-20px; width:80px; height:80px; border-radius:50%; background:transparent;"></div>
+          <div style="position:relative; z-index:1;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+              <div style="width:42px; height:42px; border-radius:14px; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-file-lines" style="font-size:18px; color:white;"></i>
+              </div>
+            </div>
+            <h1 style="font-size:1.3rem; font-weight:800; color:white; letter-spacing:-0.01em; margin-bottom:6px;">File or Amend Your Returns</h1>
+            <p style="font-size:0.82rem; color:rgba(255,255,255,0.8); font-weight:400; line-height:1.5; margin-bottom:12px;">Get current with the IRS to unlock resolution options</p>
+            <div style="display:inline-flex; align-items:center; gap:5px; padding:5px 12px; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.2); border-radius:9999px; font-size:0.7rem; font-weight:600; color:white;">
+              <i class="fas fa-star" style="font-size:9px;"></i>
+              Required for resolution eligibility
+            </div>
+          </div>
+        </div>
+
+        <!-- Tax Year Cards -->
+        <div class="stagger-item d3">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; padding:0 4px;">Filing Status by Year</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+
+            <!-- 2025 - Not Filed -->
+            <div class="year-card stagger-item d4" style="background:white; border-radius:16px; padding:16px 18px; border:1px solid #E2E8F0; display:flex; align-items:center; gap:14px;">
+              <div style="width:48px; height:48px; border-radius:14px; background:#FFF0F1; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <span style="font-size:0.82rem; font-weight:800; color:#E63946;">25</span>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:0.92rem; font-weight:700; color:#0A1628;">2025</span>
+                  <span style="padding:2px 8px; background:#FFF0F1; border-radius:9999px; font-size:0.65rem; font-weight:600; color:#E63946;">Not Filed</span>
+                </div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">Federal & State returns due</div>
+              </div>
+              <button class="file-btn" style="background:#E63946; color:white; ">File Now</button>
+            </div>
+
+            <!-- 2024 - Filed -->
+            <div class="year-card stagger-item d5" style="background:white; border-radius:16px; padding:16px 18px; border:1px solid #E2E8F0; display:flex; align-items:center; gap:14px;">
+              <div style="width:48px; height:48px; border-radius:14px; background:#E6F9EE; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <span style="font-size:0.82rem; font-weight:800; color:#00A651;">24</span>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:0.92rem; font-weight:700; color:#0A1628;">2024</span>
+                  <span style="padding:2px 8px; background:#E6F9EE; border-radius:9999px; font-size:0.65rem; font-weight:600; color:#00A651;">Filed</span>
+                </div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">Filed on Apr 12, 2025</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <a href="#" style="font-size:0.72rem; font-weight:600; color:#0A1628;">View</a>
+                <span style="color:#E2E8F0;">|</span>
+                <a href="#" style="font-size:0.72rem; font-weight:600; color:#94A3B8;">Amend</a>
+              </div>
+            </div>
+
+            <!-- 2023 - Filed -->
+            <div class="year-card stagger-item d6" style="background:white; border-radius:16px; padding:16px 18px; border:1px solid #E2E8F0; display:flex; align-items:center; gap:14px;">
+              <div style="width:48px; height:48px; border-radius:14px; background:#E6F9EE; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <span style="font-size:0.82rem; font-weight:800; color:#00A651;">23</span>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:0.92rem; font-weight:700; color:#0A1628;">2023</span>
+                  <span style="padding:2px 8px; background:#E6F9EE; border-radius:9999px; font-size:0.65rem; font-weight:600; color:#00A651;">Filed</span>
+                </div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">Filed on Apr 8, 2024</div>
+              </div>
+              <a href="#" style="font-size:0.72rem; font-weight:600; color:#0A1628;">View</a>
+            </div>
+
+            <!-- 2022 - Unfiled -->
+            <div class="year-card stagger-item d7" style="background:white; border-radius:16px; padding:16px 18px; border:1px solid #E2E8F0; display:flex; align-items:center; gap:14px;">
+              <div style="width:48px; height:48px; border-radius:14px; background:#FFF0F1; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <span style="font-size:0.82rem; font-weight:800; color:#E63946;">22</span>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:0.92rem; font-weight:700; color:#0A1628;">2022</span>
+                  <span style="padding:2px 8px; background:#FFF0F1; border-radius:9999px; font-size:0.65rem; font-weight:600; color:#E63946;">Unfiled</span>
+                </div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">Federal & State returns overdue</div>
+              </div>
+              <button class="file-btn" style="background:#E63946; color:white; ">File Now</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Info Alert -->
+        <div class="stagger-item d8">
+          <div style="display:flex; gap:10px; padding:14px 16px; background:#EEF2FF; border:1px solid #C7D2FE; border-radius:14px;">
+            <i class="fas fa-circle-info" style="font-size:15px; color:#2563EB; flex-shrink:0; margin-top:1px;"></i>
+            <div style="font-size:0.8rem; color:#3730A3; line-height:1.5; font-weight:500;">All returns must be filed before applying for most resolution types</div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="stagger-item d9" style="padding-top:4px;">
+          <button class="btn btn-primary" style="font-size:0.95rem; font-weight:700; padding:16px 28px;">
+            Start Filing 2025
+            <i class="fas fa-arrow-right" style="font-size:14px;"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'"><i class="fas fa-house"></i><span>Home</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'"><i class="fas fa-headset"></i><span>Expert</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'"><i class="fas fa-scale-balanced"></i><span>Resolve</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'"><i class="fas fa-folder"></i><span>Cases</span></button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'"><i class="fas fa-user"></i><span>Account</span></button>
+    </div>
+  </div>
+</body>
+</html>

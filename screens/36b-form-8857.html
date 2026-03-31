@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Form 8857 Innocent Spouse</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .relief-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: white;
+      border: 1.5px solid var(--color-border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      margin-bottom: 8px;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .relief-card.animate-in {
+      animation: cardIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .relief-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .relief-card.selected {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      box-shadow: 0 0 0 3px rgba(0, 61, 165, 0.1);
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .radio-circle {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--color-border);
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      margin-top: 2px;
+    }
+
+    .relief-card.selected .radio-circle {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue);
+    }
+
+    .relief-card.selected .radio-circle::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .irc-badge {
+      display: inline-flex;
+      padding: 2px 8px;
+      background: var(--color-surface-alt);
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--color-muted);
+      font-family: var(--font-mono);
+    }
+
+    .expanded-detail {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(0,61,165,0.1);
+    }
+
+    .relief-card.selected .expanded-detail {
+      display: block;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-foreground);
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .field-input:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(0, 61, 165, 0.08);
+    }
+
+    .field-input::placeholder {
+      color: var(--color-placeholder);
+      font-weight: 400;
+    }
+
+    .field-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238585A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .field-row .field-group {
+      flex: 1;
+    }
+
+    .year-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: white;
+    }
+
+    .year-pill.active {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      color: var(--brand-blue);
+    }
+
+    .yn-option {
+      flex: 1;
+      padding: 12px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: white;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .yn-option:hover {
+      border-color: var(--brand-blue);
+    }
+
+    .yn-option.selected {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-light);
+      color: var(--brand-blue);
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-border);
+      transition: all 0.3s ease;
+    }
+
+    .step-dot.active {
+      width: 24px;
+      border-radius: 9999px;
+      background: var(--brand-blue);
+    }
+
+    .step-dot.completed {
+      background: var(--color-success);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Form 8857 &mdash; Innocent Spouse</span>
+      </div>
+
+      <!-- Progress Steps -->
+      <div style="padding: 0 20px 8px; display: flex; align-items: center; justify-content: space-between;">
+        <div class="step-dots">
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+        </div>
+        <span style="font-size: 11px; font-weight: 600; color: var(--color-muted-light);">Step 1 of 5</span>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="padding-top: 8px;">
+        <!-- Heading -->
+        <div style="margin-bottom: 14px; opacity: 0; animation: fadeInUp 0.5s 0.2s ease forwards;">
+          <h1 style="font-size: 1.25rem; font-weight: 800; color: var(--color-foreground); line-height: 1.3;">
+            Request Innocent Spouse Relief
+          </h1>
+        </div>
+
+        <!-- Relief Type Selection -->
+        <div style="margin-bottom: 8px; opacity: 0; animation: fadeInUp 0.5s 0.3s ease forwards;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-muted-light); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Relief Type</div>
+        </div>
+
+        <div class="relief-card selected" id="rc1" onclick="selectRelief(this)">
+          <div class="radio-circle"></div>
+          <div style="flex: 1;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground); margin-bottom: 3px;">
+              Innocent Spouse Relief
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+              <span class="irc-badge">IRC 6015(b)</span>
+            </div>
+            <div style="font-size: 12px; color: var(--color-muted-light); line-height: 1.4;">You didn't know about the error</div>
+            <div class="expanded-detail">
+              <div style="font-size: 11px; color: var(--color-muted); line-height: 1.5;">
+                You may qualify if you filed a joint return with an understatement of tax that is attributable to erroneous items of your spouse.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relief-card" id="rc2" onclick="selectRelief(this)">
+          <div class="radio-circle"></div>
+          <div style="flex: 1;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground); margin-bottom: 3px;">
+              Separation of Liability
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+              <span class="irc-badge">IRC 6015(c)</span>
+            </div>
+            <div style="font-size: 12px; color: var(--color-muted-light); line-height: 1.4;">Divide the tax between spouses</div>
+            <div class="expanded-detail">
+              <div style="font-size: 11px; color: var(--color-muted); line-height: 1.5;">
+                Allocates the understatement of tax between you and your former spouse, assigning each person their share.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relief-card" id="rc3" onclick="selectRelief(this)">
+          <div class="radio-circle"></div>
+          <div style="flex: 1;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground); margin-bottom: 3px;">
+              Equitable Relief
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+              <span class="irc-badge">IRC 6015(f)</span>
+            </div>
+            <div style="font-size: 12px; color: var(--color-muted-light); line-height: 1.4;">Other circumstances warrant relief</div>
+            <div class="expanded-detail">
+              <div style="font-size: 11px; color: var(--color-muted); line-height: 1.5;">
+                If you don't qualify under (b) or (c), you may still get relief if it would be unfair to hold you liable.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spouse Information -->
+        <div style="margin-top: 16px; opacity: 0; animation: fadeInUp 0.5s 0.9s ease forwards;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-muted-light); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;">Spouse Information</div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Spouse Name</label>
+              <input type="text" class="field-input" placeholder="Full name">
+            </div>
+            <div class="field-group">
+              <label>SSN</label>
+              <input type="text" class="field-input" placeholder="***-**-****">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Date of Marriage</label>
+              <input type="date" class="field-input">
+            </div>
+            <div class="field-group">
+              <label>Separation/Divorce</label>
+              <input type="date" class="field-input">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tax Years -->
+        <div style="margin-top: 16px; opacity: 0; animation: fadeInUp 0.5s 1.0s ease forwards;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-muted-light); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Tax Years Requesting Relief</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <div class="year-pill" onclick="this.classList.toggle('active')">2020</div>
+            <div class="year-pill active" onclick="this.classList.toggle('active')">2021</div>
+            <div class="year-pill active" onclick="this.classList.toggle('active')">2022</div>
+            <div class="year-pill" onclick="this.classList.toggle('active')">2023</div>
+          </div>
+        </div>
+
+        <!-- Reason -->
+        <div style="margin-top: 16px; opacity: 0; animation: fadeInUp 0.5s 1.1s ease forwards;">
+          <div class="field-group">
+            <label>Why are you requesting relief?</label>
+            <textarea class="field-input" style="min-height: 70px; resize: vertical;" placeholder="Describe your situation..."></textarea>
+          </div>
+        </div>
+
+        <!-- Benefit Question -->
+        <div style="margin-top: 4px; opacity: 0; animation: fadeInUp 0.5s 1.2s ease forwards;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-muted-light); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Did you benefit from the understatement?</div>
+          <div style="display: flex; gap: 10px;">
+            <div class="yn-option" onclick="selectYN(this)">Yes</div>
+            <div class="yn-option selected" onclick="selectYN(this)">No</div>
+          </div>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1; min-height: 16px;"></div>
+
+        <!-- Continue -->
+        <div style="padding: 12px 0 20px; opacity: 0; animation: fadeInUp 0.5s 1.3s ease forwards;">
+          <button class="btn btn-primary" style="font-size: 15px; padding: 16px 28px;">
+            Continue
+            <i class="fa-solid fa-arrow-right" style="font-size: 13px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='43-resolution-plan.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Stagger relief card animations
+    const cards = document.querySelectorAll('.relief-card');
+    cards.forEach((card, index) => {
+      setTimeout(() => {
+        card.classList.add('animate-in');
+      }, 400 + (index * 130));
+    });
+
+    function selectRelief(card) {
+      document.querySelectorAll('.relief-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    }
+
+    function selectYN(el) {
+      const parent = el.parentElement;
+      parent.querySelectorAll('.yn-option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+  </script>
+</body>
+</html>

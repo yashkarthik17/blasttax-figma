@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Submission Complete</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.3s; }
+    .d2 { animation-delay: 0.6s; }
+    .d3 { animation-delay: 0.8s; }
+    .d4 { animation-delay: 1.0s; }
+    .d5 { animation-delay: 1.2s; }
+    .d6 { animation-delay: 1.4s; }
+    .d7 { animation-delay: 1.6s; }
+
+    /* Large checkmark animation */
+    @keyframes checkScale {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.2); }
+      70% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .check-hero {
+      animation: checkScale 0.8s 0.1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    /* Check circle glow pulse */
+    @keyframes glowBreath {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0,166,81,0.3), 0 0 40px rgba(0,166,81,0.15); }
+      50% { box-shadow: 0 0 0 16px rgba(0,166,81,0), 0 0 60px rgba(0,166,81,0.2); }
+    }
+    .check-glow {
+      
+    }
+
+    /* Checkmark SVG draw */
+    @keyframes checkDraw {
+      to { stroke-dashoffset: 0; }
+    }
+    .check-path {
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      animation: checkDraw 0.5s 0.6s ease-out forwards;
+    }
+
+    /* Confetti particles */
+    @keyframes confettiFloat {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-180px) rotate(var(--rot)) scale(0);
+        opacity: 0;
+      }
+    }
+    .confetti {
+      position: absolute;
+      width: var(--size);
+      height: var(--size);
+      border-radius: var(--br);
+      background: var(--color);
+      animation: confettiFloat var(--dur) var(--delay) cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+      opacity: 0;
+      animation-fill-mode: both;
+    }
+
+    /* Heading reveal */
+    @keyframes headingReveal {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .heading-reveal {
+      animation: headingReveal 0.5s 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+    }
+
+    /* Button hover */
+    .btn-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .btn-hover:hover {
+      transform: translateY(-2px);
+    }
+    .btn-hover:active {
+      transform: scale(0.97);
+    }
+
+    /* Subtle background gradient animation */
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .celebration-bg {
+      background: white;
+      
+      
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar" style="z-index:50;">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Full screen celebration -->
+    <div class="screen celebration-bg" style="padding-bottom:0;">
+      <div class="screen-content" style="padding-bottom:40px; gap:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:20px;">
+
+        <!-- Confetti Container -->
+        <div style="position:relative; width:100%; height:0;">
+          <!-- Confetti dots — calm, subtle -->
+          <div class="confetti" style="--color:#0A1628; --size:8px; --br:50%; --rot:120deg; --dur:2s; --delay:0.4s; left:15%; top:0;"></div>
+          <div class="confetti" style="--color:#00A651; --size:6px; --br:2px; --rot:200deg; --dur:2.3s; --delay:0.5s; left:30%; top:10px;"></div>
+          <div class="confetti" style="--color:#7C3AED; --size:7px; --br:50%; --rot:150deg; --dur:2.1s; --delay:0.6s; left:50%; top:-5px;"></div>
+          <div class="confetti" style="--color:#2563EB; --size:5px; --br:1px; --rot:280deg; --dur:2.4s; --delay:0.45s; left:70%; top:5px;"></div>
+          <div class="confetti" style="--color:#E63946; --size:6px; --br:50%; --rot:90deg; --dur:2.2s; --delay:0.55s; left:80%; top:0;"></div>
+          <div class="confetti" style="--color:#F5A623; --size:7px; --br:2px; --rot:240deg; --dur:2.5s; --delay:0.65s; left:25%; top:15px;"></div>
+          <div class="confetti" style="--color:#0D9488; --size:5px; --br:50%; --rot:180deg; --dur:2.1s; --delay:0.7s; left:60%; top:10px;"></div>
+          <div class="confetti" style="--color:#0A1628; --size:6px; --br:50%; --rot:310deg; --dur:2.3s; --delay:0.5s; left:40%; top:-10px;"></div>
+          <div class="confetti" style="--color:#00A651; --size:8px; --br:2px; --rot:160deg; --dur:2.6s; --delay:0.75s; left:85%; top:15px;"></div>
+          <div class="confetti" style="--color:#7C3AED; --size:5px; --br:50%; --rot:220deg; --dur:2.2s; --delay:0.8s; left:10%; top:20px;"></div>
+        </div>
+
+        <!-- Animated Checkmark -->
+        <div class="check-hero check-glow" style="width:100px; height:100px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center; margin-top:20px; margin-bottom:24px;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path class="check-path" d="M12 24L20 32L36 16" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Heading -->
+        <div class="heading-reveal" style="text-align:center; margin-bottom:6px;">
+          <div style="font-size:1.5rem; font-weight:900; color:#0A1628; letter-spacing:-0.02em; line-height:1.2;">Submission Complete!</div>
+        </div>
+        <div class="stagger-item d1" style="text-align:center; margin-bottom:24px;">
+          <div style="font-size:0.88rem; color:#64748B; font-weight:500; line-height:1.5;">Your Form 656 has been submitted to the IRS</div>
+        </div>
+
+        <!-- Summary Card -->
+        <div class="stagger-item d2" style="width:100%; background:white; border-radius:20px; padding:20px; border:1px solid #F3F4F6; box-shadow:0 1px 2px rgba(0,0,0,0.03); margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #F1F5F9; margin-bottom:12px;">
+            <span style="font-size:0.75rem; font-weight:600; color:#94A3B8;">Case</span>
+            <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">#1042</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #F1F5F9; margin-bottom:12px;">
+            <span style="font-size:0.75rem; font-weight:600; color:#94A3B8;">Resolution</span>
+            <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">Offer in Compromise</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #F1F5F9; margin-bottom:12px;">
+            <span style="font-size:0.75rem; font-weight:600; color:#94A3B8;">Offer Amount</span>
+            <span style="font-size:0.88rem; font-weight:800; color:#00A651;">$8,500</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid #F1F5F9; margin-bottom:12px;">
+            <span style="font-size:0.75rem; font-weight:600; color:#94A3B8;">Submitted</span>
+            <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">March 15, 2026</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.75rem; font-weight:600; color:#94A3B8;">Expected Response</span>
+            <span style="font-size:0.82rem; font-weight:700; color:#0A1628;">6-12 months</span>
+          </div>
+        </div>
+
+        <!-- What Happens Next -->
+        <div class="stagger-item d3" style="width:100%; margin-bottom:16px;">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; padding:0 4px;">What happens next?</div>
+          <div style="background:white; border-radius:16px; border:1px solid #F3F4F6; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            <!-- Step 1 -->
+            <div style="display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border-bottom:1px solid #F1F5F9;">
+              <div style="width:28px; height:28px; border-radius:50%; background:#EBF0FF; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <span style="font-size:0.72rem; font-weight:800; color:#0A1628;">1</span>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">IRS will acknowledge receipt</div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">Within 30 days of submission</div>
+              </div>
+            </div>
+            <!-- Step 2 -->
+            <div style="display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border-bottom:1px solid #F1F5F9;">
+              <div style="width:28px; height:28px; border-radius:50%; background:#EBF0FF; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <span style="font-size:0.72rem; font-weight:800; color:#0A1628;">2</span>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">Examiner reviews your financials</div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">Detailed review of assets and income</div>
+              </div>
+            </div>
+            <!-- Step 3 -->
+            <div style="display:flex; align-items:flex-start; gap:12px; padding:14px 16px;">
+              <div style="width:28px; height:28px; border-radius:50%; background:#EBF0FF; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <span style="font-size:0.72rem; font-weight:800; color:#0A1628;">3</span>
+              </div>
+              <div>
+                <div style="font-size:0.82rem; font-weight:700; color:#0A1628;">You'll receive a decision letter</div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">Accept, reject, or counter-offer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reassurance -->
+        <div class="stagger-item d4" style="width:100%; display:flex; align-items:center; gap:10px; padding:12px 16px; background:#E6F9EE; border-radius:12px; border:1px solid rgba(0,166,81,0.12); margin-bottom:20px;">
+          <i class="fas fa-shield-check" style="font-size:16px; color:#00A651; flex-shrink:0;"></i>
+          <div style="font-size:0.8rem; color:#065F46; font-weight:500; line-height:1.5;">
+            We'll notify you of any updates and guide you through every step.
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="stagger-item d5" style="width:100%; display:flex; flex-direction:column; gap:12px;">
+          <div class="btn-hover" onclick="window.location.href='10-dashboard.html'" style="padding:16px; background:#00A651; border-radius:9999px; text-align:center; color:white; font-size:0.88rem; font-weight:700; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            <i class="fas fa-house" style="margin-right:8px;"></i> Go to Dashboard
+          </div>
+          <div class="btn-hover" onclick="window.location.href='21-case-detail.html'" style="padding:12px; text-align:center; color:#0A1628; font-size:0.82rem; font-weight:600; cursor:pointer;">
+            View Case Details <i class="fas fa-arrow-right" style="margin-left:4px; font-size:11px;"></i>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='43-resolution-plan.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>

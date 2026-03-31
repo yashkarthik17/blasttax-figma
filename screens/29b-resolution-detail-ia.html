@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Installment Agreement</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+    .d10 { animation-delay: 0.9s; }
+
+    .ia-type-card {
+      background: white;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ia-type-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    }
+
+    .ia-type-card.eligible {
+      border-color: rgba(0, 166, 81, 0.25);
+    }
+    .ia-type-card.eligible::before {
+      background: #00A651;
+    }
+
+    .ia-type-card.not-eligible {
+      border-color: var(--color-border);
+      opacity: 0.7;
+    }
+    .ia-type-card.not-eligible::before {
+      background: var(--color-disabled);
+    }
+
+    .ia-type-card.warning-eligible {
+      border-color: rgba(245, 166, 35, 0.25);
+    }
+    .ia-type-card.warning-eligible::before {
+      background: #F59E0B;
+    }
+
+    .ia-type-card.info-card {
+      border-color: rgba(37, 99, 235, 0.15);
+    }
+    .ia-type-card.info-card::before {
+      background: #2563EB;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 12px;
+    }
+    .detail-row + .detail-row {
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    /* Tooltip for IRS jargon */
+    .jargon-term {
+      position: relative;
+      border-bottom: 1px dashed #0A1628;
+      color: #0A1628;
+      cursor: help;
+      font-weight: 600;
+    }
+    .jargon-tooltip {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0A1628;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.5;
+      width: 220px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      pointer-events: none;
+    }
+    .jargon-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: #0A1628;
+    }
+    .jargon-term:hover .jargon-tooltip,
+    .jargon-term:focus .jargon-tooltip,
+    .jargon-term.active .jargon-tooltip {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Installment Agreement</span>
+        <div style="width: 40px;"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="gap: 16px; padding-bottom: 24px;">
+        <!-- Heading -->
+        <div class="stagger-item d1">
+          <h1 class="text-h1 text-foreground" style="margin-bottom: 4px;">Payment Plan Options</h1>
+          <p class="text-body-sm text-muted-light">Pay your tax debt over time with monthly payments</p>
+        </div>
+
+        <!-- Plain-English Summary -->
+        <div style="background: #EFF4FF; border-radius: 16px; padding: 18px; margin-bottom: 16px; border: 1px solid rgba(0,61,165,0.08);">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <div style="width: 36px; height: 36px; border-radius: 10px; background: #0A1628; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-calendar-check" style="font-size: 14px; color: white;"></i>
+            </div>
+            <h3 style="font-size: 0.95rem; font-weight: 800; color: #0A1628;">What is an Installment Agreement?</h3>
+          </div>
+          <p style="font-size: 0.82rem; color: #374151; line-height: 1.6;">A <strong>payment plan</strong> with the IRS. Instead of paying everything at once, you make <strong>monthly payments</strong> over time until your debt is paid off. Think of it like financing — manageable monthly amounts.</p>
+        </div>
+
+        <!-- Your Profile Card -->
+        <div class="card stagger-item d2" style="background: white; border-color: rgba(0,61,165,0.1);">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 32px; height: 32px; border-radius: 10px; background: #0A1628; display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-user" style="color: white; font-size: 13px;"></i>
+            </div>
+            <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">YOUR PROFILE</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: 8px;">
+            <div style="text-align: center; flex: 1;">
+              <div style="font-size: 11px; color: var(--color-muted-light); font-weight: 600; margin-bottom: 2px;">Total Debt</div>
+              <div style="font-size: 18px; font-weight: 800; color: var(--brand-red);">$47,250</div>
+            </div>
+            <div style="width: 1px; background: var(--color-border);"></div>
+            <div style="text-align: center; flex: 1;">
+              <div style="font-size: 11px; color: var(--color-muted-light); font-weight: 600; margin-bottom: 2px;"><span class="jargon-term">MDI<span class="jargon-tooltip">Monthly Disposable Income — your income minus IRS-allowed living expenses. This determines what you can afford to pay.</span></span></div>
+              <div style="font-size: 18px; font-weight: 800; color: var(--color-foreground);">$869<span style="font-size: 11px; font-weight: 500; color: var(--color-muted);">/mo</span></div>
+            </div>
+            <div style="width: 1px; background: var(--color-border);"></div>
+            <div style="text-align: center; flex: 1;">
+              <div style="font-size: 11px; color: var(--color-muted-light); font-weight: 600; margin-bottom: 2px;"><span class="jargon-term">CSED<span class="jargon-tooltip">Collection Statute Expiration Date — the IRS has 10 years from assessment to collect your debt. After this date, the debt expires.</span></span> Range</div>
+              <div style="font-size: 16px; font-weight: 800; color: var(--color-foreground);">2028-2031</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IA Type 1: Short-Term -->
+        <div class="ia-type-card not-eligible stagger-item d3">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Short-Term Plan</span>
+              <span style="font-size: 11px; color: var(--color-muted);">(&#8804;180 days)</span>
+            </div>
+            <span class="badge badge-warning" style="font-size: 10px;">
+              <i class="fa-solid fa-triangle-exclamation" style="font-size: 9px;"></i> Not Eligible
+            </span>
+          </div>
+          <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5; margin-bottom: 8px;">
+            Cannot pay full balance within 180 days based on <span class="jargon-term">MDI<span class="jargon-tooltip">Monthly Disposable Income — your income minus IRS-allowed living expenses. This determines what you can afford to pay.</span></span>.
+          </div>
+          <div style="font-size: 11px; color: var(--color-muted-light);">
+            <i class="fa-solid fa-info-circle" style="font-size: 10px; margin-right: 4px;"></i>
+            Requires full payment within 180 days; balance must be under $100,000
+          </div>
+        </div>
+
+        <!-- IA Type 2: Guaranteed -->
+        <div class="ia-type-card not-eligible stagger-item d4">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Guaranteed IA</span>
+              <span style="font-size: 11px; color: var(--color-muted);">(&#8804;$10K)</span>
+            </div>
+            <span class="badge badge-danger" style="font-size: 10px;">
+              <i class="fa-solid fa-xmark" style="font-size: 9px;"></i> Not Eligible
+            </span>
+          </div>
+          <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5; margin-bottom: 8px;">
+            Balance exceeds $10,000 assessed tax threshold.
+          </div>
+          <div style="font-size: 11px; color: var(--color-muted-light);">
+            <i class="fa-solid fa-scale-balanced" style="font-size: 10px; margin-right: 4px;"></i>
+            IRC &sect; 6159(c) &mdash; automatic approval for &#8804;$10K
+          </div>
+        </div>
+
+        <!-- IA Type 3: Streamlined (ELIGIBLE) -->
+        <div class="ia-type-card eligible stagger-item d5" style="box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Streamlined IA</span>
+              <span style="font-size: 11px; color: var(--color-muted);">(&#8804;$50K)</span>
+            </div>
+            <span class="badge badge-success" style="font-size: 10px;">
+              <i class="fa-solid fa-check" style="font-size: 9px;"></i> Eligible
+            </span>
+          </div>
+          <div style="display: inline-flex; align-items: center; gap: 4px; background: rgba(0,166,81,0.08); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; color: #00A651; margin-bottom: 10px;">
+            <i class="fa-solid fa-star" style="font-size: 9px;"></i> Recommended
+          </div>
+
+          <div style="font-size: 13px; color: #065F46; font-weight: 600; margin-bottom: 10px; line-height: 1.4;">
+            Your $47,250 balance qualifies for streamlined processing
+          </div>
+
+          <div style="background: var(--color-surface-alt); border-radius: 12px; padding: 12px; margin-bottom: 10px;">
+            <div class="detail-row">
+              <span style="color: var(--color-muted);">Monthly Payment</span>
+              <span style="font-weight: 700; color: var(--color-foreground);">$657/mo</span>
+            </div>
+            <div class="detail-row">
+              <span style="color: var(--color-muted);">Duration</span>
+              <span style="font-weight: 600; color: var(--color-foreground);">72 months</span>
+            </div>
+            <div class="detail-row">
+              <span style="color: var(--color-muted);">Financial Statement</span>
+              <span style="font-weight: 600; color: #00A651;">Not Required</span>
+            </div>
+            <div class="detail-row">
+              <span style="color: var(--color-muted);">Lien Status</span>
+              <span style="font-weight: 600; color: var(--color-foreground);">No lien under $25K</span>
+            </div>
+            <div class="detail-row">
+              <span style="color: var(--color-muted);">$25K-$50K requires</span>
+              <span style="font-weight: 600; color: var(--color-foreground);">DDIA (auto-pay)</span>
+            </div>
+            <div class="detail-row">
+              <span style="color: var(--color-muted);">Setup Fee</span>
+              <span style="font-weight: 600; color: var(--color-foreground);">$22 (online+DDIA) to $178</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-sm" style="font-size: 13px; padding: 10px 20px;">
+            Apply Now <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i>
+          </button>
+        </div>
+
+        <!-- IA Type 4: Expanded -->
+        <div class="ia-type-card info-card stagger-item d6">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Expanded IA</span>
+              <span style="font-size: 11px; color: var(--color-muted);">($50K-$100K)</span>
+            </div>
+            <span class="badge badge-info" style="font-size: 10px;">
+              <i class="fa-solid fa-circle-info" style="font-size: 9px;"></i> N/A
+            </span>
+          </div>
+          <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5;">
+            Currently below threshold. May qualify if balance increases.
+          </div>
+        </div>
+
+        <!-- IA Type 5: Non-Streamlined -->
+        <div class="ia-type-card info-card stagger-item d7">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Non-Streamlined</span>
+              <span style="font-size: 11px; color: var(--color-muted);">($100K-$250K)</span>
+            </div>
+            <span class="badge badge-info" style="font-size: 10px;">
+              <i class="fa-solid fa-circle-info" style="font-size: 9px;"></i> N/A
+            </span>
+          </div>
+          <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5;">
+            Balance below threshold. Not applicable for your situation.
+          </div>
+        </div>
+
+        <!-- IA Type 6: PPIA (ELIGIBLE) -->
+        <div class="ia-type-card eligible stagger-item d8">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Partial Payment IA</span>
+            </div>
+            <span class="badge badge-success" style="font-size: 10px;">
+              <i class="fa-solid fa-check" style="font-size: 9px;"></i> Eligible
+            </span>
+          </div>
+          <div style="display: inline-flex; align-items: center; gap: 4px; background: rgba(37,99,235,0.08); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; color: #2563EB; margin-bottom: 10px;">
+            <i class="fa-solid fa-shuffle" style="font-size: 9px;"></i> Alternative Option
+          </div>
+
+          <div style="background: var(--color-surface-alt); border-radius: 12px; padding: 12px; margin-bottom: 8px;">
+            <div class="detail-row">
+              <span style="color: var(--color-muted);">Monthly Payment</span>
+              <span style="font-weight: 700; color: var(--color-foreground);">$869/mo</span>
+            </div>
+            <div class="detail-row">
+              <span style="color: var(--color-muted);">Duration</span>
+              <span style="font-weight: 600; color: var(--color-foreground);">Until <span class="jargon-term">CSED<span class="jargon-tooltip">Collection Statute Expiration Date — the IRS has 10 years from assessment to collect your debt. After this date, the debt expires.</span></span> (2028-2031)</span>
+            </div>
+            <div class="detail-row">
+              <span style="color: var(--color-muted);">Review Cycle</span>
+              <span style="font-weight: 600; color: var(--color-warning);">Every 2 years</span>
+            </div>
+          </div>
+          <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5;">
+            Pay $869/mo, remaining balance expires at <span class="jargon-term">CSED<span class="jargon-tooltip">Collection Statute Expiration Date — the IRS has 10 years from assessment to collect your debt. After this date, the debt expires.</span></span>. Lower monthly payment but longer obligation with financial review every 2 years.
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <div class="stagger-item d9" style="margin-top: 4px;">
+          <button class="btn btn-primary" style="margin-bottom: 12px;">
+            Choose Streamlined IA <i class="fa-solid fa-arrow-right" style="font-size: 12px;"></i>
+          </button>
+          <div style="text-align: center;">
+            <a href="29d-resolution-compare.html" style="font-size: 13px; font-weight: 600; color: var(--brand-blue);">
+              <i class="fa-solid fa-arrows-left-right" style="font-size: 11px; margin-right: 4px;"></i>
+              Compare with OIC
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='29-results.html'">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <span>Analyze</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+    </nav>
+  </div>
+
+  <script>
+    // Toggle tooltips on tap (mobile)
+    document.querySelectorAll('.jargon-term').forEach(term => {
+      term.addEventListener('click', function(e) {
+        e.stopPropagation();
+        document.querySelectorAll('.jargon-term.active').forEach(t => {
+          if (t !== this) t.classList.remove('active');
+        });
+        this.classList.toggle('active');
+      });
+    });
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.jargon-term.active').forEach(t => t.classList.remove('active'));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Form 656-L (DATL OIC)</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+
+    .btn-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .btn-hover:hover { transform: translateY(-2px); }
+    .btn-hover:active { transform: scale(0.97); }
+
+    .prefilled-field {
+      background: #F8FAFC;
+      border: 1.5px solid #F3F4F6;
+      border-radius: 12px;
+      padding: 12px 16px;
+      position: relative;
+    }
+    .prefilled-field .lock-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #CBD5E1;
+      font-size: 12px;
+    }
+
+    .year-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      user-select: none;
+    }
+    .year-pill.selected {
+      background: #EBF0FF;
+      color: #0A1628;
+      border: 1.5px solid #0A1628;
+    }
+    .year-pill.unselected {
+      background: #F8FAFC;
+      color: #94A3B8;
+      border: 1.5px solid #F3F4F6;
+    }
+    .year-pill.unselected:hover {
+      border-color: #0A1628;
+      color: #0A1628;
+    }
+
+    .assessment-row input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0A1628;
+      outline: none;
+      caret-color: #0A1628;
+    }
+    .assessment-row input::placeholder {
+      color: #D5D5E0;
+    }
+
+    .upload-zone {
+      border: 2px dashed #E8E8F0;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .upload-zone:hover {
+      border-color: #0A1628;
+      background: #EBF0FF;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen">
+
+      <!-- Header -->
+      <div class="screen-header" style="padding:14px 20px 12px;">
+        <div onclick="history.back()" style="width:36px; height:36px; border-radius:12px; background:#F8FAFC; border:1px solid #F3F4F6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s ease; flex-shrink:0;">
+          <i class="fas fa-arrow-left" style="font-size:14px; color:#64748B;"></i>
+        </div>
+        <div style="flex:1; font-size:0.95rem; font-weight:800; color:#0A1628; text-align:center;">Form 656-L &mdash; DATL OIC</div>
+        <div style="width:36px; flex-shrink:0;"></div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="stagger-item d1" style="padding:0 20px 4px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:0.7rem; font-weight:600; color:#94A3B8;">Step 1 of 4</span>
+          <span style="font-size:0.7rem; font-weight:700; color:#0A1628;">25%</span>
+        </div>
+        <div style="height:5px; background:#F1F5F9; border-radius:9999px; overflow:hidden;">
+          <div style="width:25%; height:100%; background:#0A1628; border-radius:9999px; position:relative; transition:width 0.8s ease;">
+            <div style="position:absolute; right:0; top:-1px; width:7px; height:7px; background:#2563EB; border-radius:50%; ;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 40px; gap: 18px; padding-top:8px;">
+
+        <!-- Heading -->
+        <div class="stagger-item d2">
+          <div style="font-size:1.25rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; line-height:1.3;">Offer in Compromise &mdash; Doubt as to Liability</div>
+          <div style="font-size:0.82rem; color:#94A3B8; margin-top:6px; line-height:1.5;">Unlike standard OIC, DATL does not require financial disclosure</div>
+        </div>
+
+        <!-- Pre-filled Taxpayer Info -->
+        <div class="stagger-item d3">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Taxpayer Information</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:6px;">Full Name</div>
+              <div class="prefilled-field">
+                <span style="font-size:0.85rem; font-weight:600; color:#0A1628;">Jane M. Doe</span>
+                <i class="fas fa-lock lock-icon"></i>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:6px;">Social Security Number</div>
+              <div class="prefilled-field">
+                <span style="font-size:0.85rem; font-weight:600; color:#0A1628; letter-spacing:0.05em;">***-**-4589</span>
+                <i class="fas fa-lock lock-icon"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tax Years Disputed -->
+        <div class="stagger-item d4">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Tax Years Disputed</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <div class="year-pill unselected" onclick="toggleYear(this)">2020</div>
+            <div class="year-pill unselected" onclick="toggleYear(this)">2021</div>
+            <div class="year-pill selected" onclick="toggleYear(this)"><i class="fas fa-check" style="font-size:10px;"></i> 2022</div>
+            <div class="year-pill selected" onclick="toggleYear(this)"><i class="fas fa-check" style="font-size:10px;"></i> 2023</div>
+          </div>
+        </div>
+
+        <!-- Assessment vs Proposed -->
+        <div class="stagger-item d5">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Assessment Details</div>
+
+          <!-- Year 2022 -->
+          <div style="background:white; border-radius:16px; padding:16px; border:1px solid #F3F4F6; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+              <div style="padding:4px 10px; background:#EBF0FF; border-radius:9999px; font-size:0.72rem; font-weight:700; color:#0A1628;">2022</div>
+            </div>
+            <div class="assessment-row" style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid #F1F5F9;">
+              <span style="font-size:0.78rem; font-weight:600; color:#64748B;">Original Assessment</span>
+              <span style="font-size:0.95rem; font-weight:700; color:#E63946;">$18,500</span>
+            </div>
+            <div class="assessment-row" style="display:flex; align-items:center; justify-content:space-between; padding:10px 0;">
+              <span style="font-size:0.78rem; font-weight:600; color:#64748B;">Your Proposed</span>
+              <div style="display:flex; align-items:center; gap:2px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:10px; padding:6px 12px;">
+                <span style="font-size:0.95rem; font-weight:700; color:#CBD5E1;">$</span>
+                <input type="text" value="5,200" style="width:60px; text-align:right;" oninput="calcTotal()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Year 2023 -->
+          <div style="background:white; border-radius:16px; padding:16px; border:1px solid #F3F4F6; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+              <div style="padding:4px 10px; background:#EBF0FF; border-radius:9999px; font-size:0.72rem; font-weight:700; color:#0A1628;">2023</div>
+            </div>
+            <div class="assessment-row" style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid #F1F5F9;">
+              <span style="font-size:0.78rem; font-weight:600; color:#64748B;">Original Assessment</span>
+              <span style="font-size:0.95rem; font-weight:700; color:#E63946;">$13,500</span>
+            </div>
+            <div class="assessment-row" style="display:flex; align-items:center; justify-content:space-between; padding:10px 0;">
+              <span style="font-size:0.78rem; font-weight:600; color:#64748B;">Your Proposed</span>
+              <div style="display:flex; align-items:center; gap:2px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:10px; padding:6px 12px;">
+                <span style="font-size:0.95rem; font-weight:700; color:#CBD5E1;">$</span>
+                <input type="text" value="8,000" style="width:60px; text-align:right;" oninput="calcTotal()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Total -->
+          <div style="background:#EBF0FF; border-radius:14px; padding:14px 16px; border:1px solid rgba(0,61,165,0.12); display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:0.85rem; font-weight:700; color:#0A1628;">Total Offer Amount</span>
+            <span id="totalOffer" style="font-size:1.15rem; font-weight:900; color:#0A1628;">$13,200</span>
+          </div>
+        </div>
+
+        <!-- Basis for Dispute -->
+        <div class="stagger-item d6">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Basis for Dispute</div>
+          <textarea style="width:100%; min-height:90px; padding:14px 16px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:14px; font-family:inherit; font-size:0.82rem; font-weight:500; color:#0A1628; resize:vertical; outline:none; transition:all 0.2s ease; line-height:1.6;" placeholder="Explain why the IRS assessment is incorrect..." onfocus="this.style.borderColor='#0A1628'; this.style.background='white'; this.style.boxShadow='0 0 0 3px rgba(0,61,165,0.1)';" onblur="this.style.borderColor='#E8E8F0'; this.style.background='#F8FAFC'; this.style.boxShadow='none';"></textarea>
+        </div>
+
+        <!-- Supporting Documents Upload -->
+        <div class="stagger-item d7">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Supporting Documents</div>
+          <div class="upload-zone">
+            <div style="width:44px; height:44px; border-radius:14px; background:#EBF0FF; display:flex; align-items:center; justify-content:center; margin:0 auto 10px;">
+              <i class="fas fa-cloud-arrow-up" style="font-size:18px; color:#0A1628;"></i>
+            </div>
+            <div style="font-size:0.82rem; font-weight:600; color:#0A1628; margin-bottom:4px;">Tap to upload documents</div>
+            <div style="font-size:0.72rem; color:#94A3B8;">PDF, JPG, or PNG &mdash; Max 10MB</div>
+          </div>
+        </div>
+
+        <!-- Info Banner -->
+        <div class="stagger-item d8" style="display:flex; gap:10px; padding:12px 14px; background:#E6F9EE; border:1px solid rgba(0,166,81,0.15); border-radius:12px;">
+          <i class="fas fa-circle-check" style="font-size:14px; color:#00A651; flex-shrink:0; margin-top:2px;"></i>
+          <span style="font-size:0.78rem; color:#065F46; line-height:1.5; font-weight:500;">No application fee or initial payment required for DATL</span>
+        </div>
+
+        <!-- Continue -->
+        <div class="stagger-item d9" style="padding-top:4px;">
+          <div class="btn-hover" style="padding:16px; background:#00A651; border-radius:9999px; text-align:center; color:white; font-size:0.88rem; font-weight:700; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            Continue <i class="fas fa-arrow-right" style="margin-left:6px; font-size:12px;"></i>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='43-resolution-plan.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function toggleYear(el) {
+      if (el.classList.contains('selected')) {
+        el.classList.remove('selected');
+        el.classList.add('unselected');
+        el.innerHTML = el.textContent.trim();
+      } else {
+        el.classList.remove('unselected');
+        el.classList.add('selected');
+        const year = el.textContent.trim();
+        el.innerHTML = '<i class="fas fa-check" style="font-size:10px;"></i> ' + year;
+      }
+    }
+
+    function calcTotal() {
+      const inputs = document.querySelectorAll('.assessment-row input');
+      let total = 0;
+      inputs.forEach(input => {
+        const val = parseInt(input.value.replace(/[^0-9]/g, '')) || 0;
+        total += val;
+      });
+      document.getElementById('totalOffer').textContent = '$' + total.toLocaleString();
+    }
+  </script>
+</body>
+</html>

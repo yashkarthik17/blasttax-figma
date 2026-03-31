@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Analysis Error</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .error-icon-container {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--color-danger-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+      opacity: 0;
+      animation: errorPop 0.5s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes errorPop {
+      0% { opacity: 0; transform: scale(0.5); }
+      60% { transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .error-icon-container::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--color-danger-border);
+      
+    }
+
+    @keyframes errorPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.08); opacity: 0.2; }
+    }
+
+    .error-detail-card {
+      background: white;
+      border: 1px solid #F3F4F6;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .error-detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .error-detail-header:hover {
+      background: var(--color-surface-alt);
+    }
+
+    .error-detail-body {
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--color-border-light);
+      display: none;
+    }
+
+    .error-detail-body.show {
+      display: block;
+    }
+
+    .action-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: white;
+      border: 1px solid #F3F4F6;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .action-item.animate-in {
+      animation: cardIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    .action-item:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      border-color: var(--brand-blue);
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .action-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Content -->
+      <div style="flex: 1; display: flex; flex-direction: column; padding: 40px 20px 20px; align-items: center;">
+
+        <!-- Error Icon -->
+        <div class="error-icon-container">
+          <i class="fa-solid fa-triangle-exclamation" style="font-size: 36px; color: var(--color-danger);"></i>
+        </div>
+
+        <!-- Heading -->
+        <div style="text-align: center; opacity: 0; animation: fadeInUp 0.5s 0.5s ease forwards; margin-bottom: 24px;">
+          <h1 style="font-size: 1.4rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25; margin-bottom: 6px;">
+            Something went wrong
+          </h1>
+          <p style="font-size: 13px; color: var(--color-muted-light); line-height: 1.5;">
+            We encountered an issue while analyzing your case
+          </p>
+        </div>
+
+        <!-- Error Details (expandable) -->
+        <div class="error-detail-card" style="width: 100%; opacity: 0; animation: fadeInUp 0.5s 0.7s ease forwards;">
+          <div class="error-detail-header" onclick="toggleErrorDetail()">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i class="fa-solid fa-circle-exclamation" style="font-size: 14px; color: var(--color-danger);"></i>
+              <span style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Error Details</span>
+            </div>
+            <i class="fa-solid fa-chevron-down" style="font-size: 11px; color: var(--color-disabled); transition: transform 0.3s ease;" id="detailChevron"></i>
+          </div>
+          <div class="error-detail-body" id="errorBody">
+            <div style="padding-top: 12px;">
+              <div style="background: var(--color-danger-light); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;">
+                <div style="font-size: 12px; font-weight: 600; color: #991B1B; line-height: 1.5;">
+                  Unable to calculate RCP &mdash; missing bank account data
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 11px; font-weight: 600; color: var(--color-muted-light);">Error Code:</span>
+                <span style="font-size: 11px; font-weight: 700; font-family: var(--font-mono); color: var(--color-muted); background: var(--color-surface-alt); padding: 2px 8px; border-radius: 4px;">ERR_ANALYSIS_INCOMPLETE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- What You Can Do -->
+        <div style="width: 100%; opacity: 0; animation: fadeInUp 0.5s 0.9s ease forwards;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-muted-light); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;">What you can do</div>
+        </div>
+
+        <div class="action-item" id="a1" onclick="window.location.href='27-assets.html'">
+          <div class="action-icon" style="background: var(--brand-blue-light); color: var(--brand-blue);">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Check your financial information</div>
+            <div style="font-size: 11px; color: var(--color-muted-light); margin-top: 1px;">Review and update bank accounts & assets</div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: var(--color-disabled);"></i>
+        </div>
+
+        <div class="action-item" id="a2">
+          <div class="action-icon" style="background: var(--color-success-light); color: var(--color-success);">
+            <i class="fa-solid fa-rotate"></i>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Try again</div>
+            <div style="font-size: 11px; color: var(--color-muted-light); margin-top: 1px;">Retry the analysis with current data</div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: var(--color-disabled);"></i>
+        </div>
+
+        <div class="action-item" id="a3">
+          <div class="action-icon" style="background: var(--color-violet-bg); color: var(--color-violet);">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div style="flex: 1;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Contact support</div>
+            <div style="font-size: 11px; color: var(--color-muted-light); margin-top: 1px;">Get help from our team</div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: var(--color-disabled);"></i>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1; min-height: 20px;"></div>
+
+        <!-- Retry CTA -->
+        <div style="width: 100%; opacity: 0; animation: fadeInUp 0.5s 1.4s ease forwards;">
+          <button class="btn btn-primary" onclick="window.location.href='42-analysis-processing.html'" style="font-size: 15px; padding: 16px 28px; margin-bottom: 10px;">
+            <i class="fa-solid fa-rotate" style="font-size: 14px;"></i>
+            Retry Analysis
+          </button>
+          <div style="text-align: center; padding: 8px 0;">
+            <button style="background: none; border: none; font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--color-muted); cursor: pointer;">
+              Go Back to Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='29-results.html'">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <span>Analyze</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Stagger action item animations
+    const actions = document.querySelectorAll('.action-item');
+    actions.forEach((item, index) => {
+      setTimeout(() => {
+        item.classList.add('animate-in');
+      }, 1000 + (index * 120));
+    });
+
+    function toggleErrorDetail() {
+      const body = document.getElementById('errorBody');
+      const chevron = document.getElementById('detailChevron');
+      if (body.classList.contains('show')) {
+        body.classList.remove('show');
+        chevron.style.transform = '';
+      } else {
+        body.classList.add('show');
+        chevron.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // Auto-expand error details after a moment
+    setTimeout(() => {
+      document.getElementById('errorBody').classList.add('show');
+      document.getElementById('detailChevron').style.transform = 'rotate(180deg)';
+    }, 1200);
+  </script>
+</body>
+</html>

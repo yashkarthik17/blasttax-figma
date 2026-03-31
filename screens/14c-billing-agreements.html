@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Payment Agreements</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+
+    /* Agreement detail row */
+    .agreement-detail {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .agreement-detail:last-child {
+      border-bottom: none;
+    }
+
+    /* Expandable section */
+    .expandable-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: white;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .expandable-header:hover {
+      background: #F8FAFC;
+    }
+    .expandable-content {
+      background: white;
+      border: 1px solid #E2E8F0;
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 14px 16px;
+      margin-top: -4px;
+    }
+    .terms-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .terms-item:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="screen-header stagger-item d1">
+      <button class="btn-icon" onclick="history.back()">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <span class="screen-header-title">Payment Agreements</span>
+      <div style="width:36px;"></div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen" style="padding-bottom:0;">
+      <div class="screen-content" style="padding-bottom:20px; gap:18px;">
+
+        <!-- Active Agreement Card -->
+        <div class="stagger-item d2" style="background:#FFFFFF; border:2px solid #0A1628; border-radius:20px; padding:22px; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:0; left:0; right:0; height:3px; background:#0A1628;"></div>
+
+          <!-- Plan name + status -->
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+            <div>
+              <div style="font-size:1.1rem; font-weight:800; color:#0A1628;">Pro Plan</div>
+              <div style="font-size:0.78rem; color:#94A3B8; font-weight:500; margin-top:2px;">Monthly</div>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:4px; padding:5px 12px; background:#E6F9EE; border-radius:9999px; font-size:0.68rem; font-weight:700; color:#00A651;">
+              <i class="fas fa-circle" style="font-size:5px;"></i> Active
+            </div>
+          </div>
+
+          <!-- Details -->
+          <div style="background:rgba(255,255,255,0.7); border-radius:14px; padding:4px 16px; border:1px solid rgba(10,22,40,0.08);">
+            <div class="agreement-detail">
+              <span style="font-size:0.78rem; color:#94A3B8; font-weight:500;">Started</span>
+              <span style="font-size:0.82rem; color:#0A1628; font-weight:600;">Jan 15, 2026</span>
+            </div>
+            <div class="agreement-detail">
+              <span style="font-size:0.78rem; color:#94A3B8; font-weight:500;">Next payment</span>
+              <span style="font-size:0.82rem; color:#0A1628; font-weight:600;">Apr 15, 2026</span>
+            </div>
+            <div class="agreement-detail">
+              <span style="font-size:0.78rem; color:#94A3B8; font-weight:500;">Amount</span>
+              <span style="font-size:0.82rem; color:#0A1628; font-weight:700;">$49.00<span style="font-weight:500; color:#94A3B8;">/month</span></span>
+            </div>
+            <div class="agreement-detail">
+              <span style="font-size:0.78rem; color:#94A3B8; font-weight:500;">Payment method</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <i class="fab fa-cc-visa" style="font-size:18px; color:#1A1F71;"></i>
+                <span style="font-size:0.82rem; color:#0A1628; font-weight:600;">**** 4242</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cancel link -->
+          <div style="text-align:center; margin-top:16px;">
+            <a href="#" style="font-size:0.78rem; font-weight:600; color:#E63946; text-decoration:none; transition:opacity 0.2s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">Cancel Plan</a>
+          </div>
+        </div>
+
+        <!-- Agreement Terms (Expandable) -->
+        <div class="stagger-item d3">
+          <div class="expandable-header" onclick="document.getElementById('terms-content').classList.toggle('hidden'); this.querySelector('.chevron').classList.toggle('rotate-180')">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:32px; height:32px; border-radius:10px; background:#EFF4FF; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-file-contract" style="font-size:13px; color:#0A1628;"></i>
+              </div>
+              <span style="font-size:0.85rem; font-weight:700; color:#0A1628;">Agreement Terms</span>
+            </div>
+            <i class="fas fa-chevron-down chevron" style="font-size:11px; color:#94A3B8; transition:transform 0.3s ease;"></i>
+          </div>
+          <div id="terms-content" class="expandable-content hidden">
+            <div class="terms-item">
+              <div style="font-size:0.78rem; font-weight:700; color:#0A1628; margin-bottom:4px;">Cancellation Policy</div>
+              <div style="font-size:0.74rem; color:#94A3B8; line-height:1.5;">You may cancel your subscription at any time. Your access will continue until the end of your current billing period. No partial refunds for the remaining billing period.</div>
+            </div>
+            <div class="terms-item">
+              <div style="font-size:0.78rem; font-weight:700; color:#0A1628; margin-bottom:4px;">Refund Policy</div>
+              <div style="font-size:0.74rem; color:#94A3B8; line-height:1.5;">Full refund available within the first 7 days (trial period). After trial, refunds may be issued on a case-by-case basis within 30 days of charge.</div>
+            </div>
+            <div class="terms-item">
+              <div style="font-size:0.78rem; font-weight:700; color:#0A1628; margin-bottom:4px;">Auto-Renewal Terms</div>
+              <div style="font-size:0.74rem; color:#94A3B8; line-height:1.5;">Your subscription renews automatically each billing period. We'll notify you 3 days before renewal. Price changes will be communicated at least 30 days in advance.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download Agreement PDF -->
+        <div class="stagger-item d4">
+          <button style="width:100%; display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; background:white; border:1.5px solid #E2E8F0; border-radius:14px; font-family:inherit; font-size:0.82rem; font-weight:600; color:#0A1628; cursor:pointer; transition:all 0.25s ease;" onmouseover="this.style.borderColor='#0A1628'; this.style.color='#0A1628'" onmouseout="this.style.borderColor='#E2E8F0'; this.style.color='#0A1628'">
+            <i class="fas fa-download" style="font-size:13px;"></i>
+            Download Agreement PDF
+          </button>
+        </div>
+
+        <!-- Past Agreements -->
+        <div class="stagger-item d5">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; padding:0 4px;">Past Agreements</div>
+          <div style="background:white; border-radius:16px; border:1px solid #E2E8F0; padding:16px; box-shadow:none;">
+            <!-- Past agreement item -->
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:36px; height:36px; border-radius:10px; background:#F8FAFC; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-file-lines" style="font-size:13px; color:#94A3B8;"></i>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:0.82rem; font-weight:600; color:#0A1628;">Starter Plan</div>
+                <div style="font-size:0.68rem; color:#94A3B8; margin-top:2px;">Oct 15, 2025 - Jan 14, 2026</div>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:2px;">
+                <span style="font-size:0.78rem; font-weight:600; color:#0A1628;">$19/mo</span>
+                <span style="padding:2px 8px; background:#F8FAFC; border-radius:9999px; font-size:0.6rem; font-weight:600; color:#94A3B8;">Ended</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fa-solid fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>

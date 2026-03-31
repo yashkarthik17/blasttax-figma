@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Income & Expenses</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .section-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: none;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .section-card.animate-in {
+      animation: sectionIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes sectionIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-label-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .subsection-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 0 4px;
+      border-top: 1px solid var(--color-border);
+      margin-top: 4px;
+    }
+
+    .line-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .line-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .line-item-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-foreground);
+      flex: 1;
+    }
+
+    .line-item-note {
+      font-size: 10px;
+      color: var(--brand-blue);
+      font-weight: 600;
+      background: var(--brand-blue-light);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    .line-item-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-foreground);
+      font-variant-numeric: tabular-nums;
+      min-width: 70px;
+      text-align: right;
+    }
+
+    .line-item-input {
+      width: 90px;
+      padding: 6px 10px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-foreground);
+      text-align: right;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .line-item-input:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: 0 0 0 2px rgba(10, 22, 40, 0.06);
+    }
+
+    .expense-row {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--color-border-light);
+      gap: 6px;
+    }
+
+    .expense-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .expense-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-foreground);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .expense-input {
+      width: 72px;
+      padding: 5px 8px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-foreground);
+      text-align: right;
+      outline: none;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .expense-input:focus {
+      border-color: var(--brand-blue);
+      background: white;
+    }
+
+    .irs-ref {
+      width: 72px;
+      text-align: right;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      flex-shrink: 0;
+      width: 42px;
+      justify-content: center;
+    }
+
+    .status-within { background: var(--color-success-light); color: var(--color-success); }
+    .status-over { background: var(--color-danger-light); color: var(--color-danger); }
+
+    .total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0 4px;
+      border-top: 2px solid var(--color-border);
+      margin-top: 4px;
+    }
+
+    .total-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-foreground);
+    }
+
+    .total-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-foreground);
+      letter-spacing: -0.01em;
+    }
+
+    .mdi-card {
+      background: white;
+      border: 1.5px solid rgba(10, 22, 40, 0.12);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mdi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #0A1628;
+    }
+
+    .expense-header-row {
+      display: flex;
+      align-items: center;
+      padding: 6px 0;
+      gap: 6px;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 2px;
+    }
+
+    .expense-header-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--color-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Progress Bar -->
+      <div style="padding: 0 20px;">
+        <div class="progress-bar-wrapper" style="margin-top: 4px;">
+          <div class="progress-bar-fill" style="width: 70%;"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+          <span style="font-size: 12px; font-weight: 600; color: var(--color-muted-light);">Step 5 of 6</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--brand-blue);">Income & Expenses</span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="padding-top: 14px;">
+        <!-- Heading -->
+        <div style="margin-bottom: 4px; opacity: 0; animation: fadeInUp 0.5s 0.2s ease forwards;">
+          <h1 style="font-size: 1.25rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">Monthly Income & Expenses</h1>
+          <p style="font-size: 12px; color: var(--color-muted-light); margin-top: 3px; line-height: 1.4;">We'll use IRS allowable expense standards to calculate your disposable income</p>
+        </div>
+
+        <!-- Income Section -->
+        <div class="section-card" id="income-section">
+          <div class="section-label">
+            <div class="section-label-icon" style="background: var(--color-success-light); color: var(--color-success);">
+              <i class="fa-solid fa-arrow-down"></i>
+            </div>
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Income</span>
+          </div>
+
+          <!-- Taxpayer Income -->
+          <div class="subsection-title" style="border-top: none; margin-top: 0; padding-top: 0;">
+            <i class="fa-solid fa-user" style="font-size: 9px;"></i> Taxpayer Income
+          </div>
+
+          <div class="line-item">
+            <span class="line-item-label">Gross monthly wages</span>
+            <input type="text" class="line-item-input" value="$4,500">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label">Self-employment</span>
+            <input type="text" class="line-item-input" value="$0">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label">Social Security</span>
+            <input type="text" class="line-item-input" value="$0">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label">Unemployment</span>
+            <input type="text" class="line-item-input" value="$0">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label">Disability</span>
+            <input type="text" class="line-item-input" value="$0">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label">Trust / Estate</span>
+            <input type="text" class="line-item-input" value="$0">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label">Other income</span>
+            <input type="text" class="line-item-input" value="$200">
+          </div>
+
+          <!-- Taxpayer Withholding -->
+          <div class="subsection-title">
+            <i class="fa-solid fa-file-invoice-dollar" style="font-size: 9px;"></i> Taxpayer Withholding
+            <span style="font-size: 9px; font-weight: 500; color: var(--color-muted-light); text-transform: none; letter-spacing: 0;">(deducted from gross)</span>
+          </div>
+
+          <div class="line-item">
+            <span class="line-item-label">Federal withholding</span>
+            <input type="text" class="line-item-input" value="$675">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label">State withholding</span>
+            <input type="text" class="line-item-input" value="$180">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label">FICA (Social Security + Medicare)</span>
+            <input type="text" class="line-item-input" value="$344">
+          </div>
+
+          <!-- Spouse Income (conditional) -->
+          <div class="subsection-title">
+            <i class="fa-solid fa-user-plus" style="font-size: 9px;"></i> Spouse Income
+            <span style="font-size: 9px; font-weight: 500; color: var(--color-muted-light); text-transform: none; letter-spacing: 0;">(if filing jointly)</span>
+          </div>
+
+          <div class="line-item">
+            <span class="line-item-label" style="color: var(--color-muted);">Spouse gross wages</span>
+            <input type="text" class="line-item-input" value="$0" style="color: var(--color-placeholder);">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label" style="color: var(--color-muted);">Spouse self-employment</span>
+            <input type="text" class="line-item-input" value="$0" style="color: var(--color-placeholder);">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label" style="color: var(--color-muted);">Spouse Social Security</span>
+            <input type="text" class="line-item-input" value="$0" style="color: var(--color-placeholder);">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label" style="color: var(--color-muted);">Spouse other income</span>
+            <input type="text" class="line-item-input" value="$0" style="color: var(--color-placeholder);">
+          </div>
+
+          <!-- Spouse Withholding (conditional) -->
+          <div class="subsection-title">
+            <i class="fa-solid fa-file-invoice-dollar" style="font-size: 9px;"></i> Spouse Withholding
+            <span style="font-size: 9px; font-weight: 500; color: var(--color-muted-light); text-transform: none; letter-spacing: 0;">(if filing jointly)</span>
+          </div>
+
+          <div class="line-item">
+            <span class="line-item-label" style="color: var(--color-muted);">Spouse federal withholding</span>
+            <input type="text" class="line-item-input" value="$0" style="color: var(--color-placeholder);">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label" style="color: var(--color-muted);">Spouse state withholding</span>
+            <input type="text" class="line-item-input" value="$0" style="color: var(--color-placeholder);">
+          </div>
+          <div class="line-item">
+            <span class="line-item-label" style="color: var(--color-muted);">Spouse FICA</span>
+            <input type="text" class="line-item-input" value="$0" style="color: var(--color-placeholder);">
+          </div>
+
+          <div style="font-size: 10px; color: var(--color-muted); padding: 6px 8px; background: var(--color-surface-alt); border-radius: 6px; margin-top: 8px;">
+            <i class="fa-solid fa-info-circle" style="font-size: 9px; color: var(--brand-blue);"></i>
+            Withholding (Federal, State, FICA) is deducted from gross before calculating net disposable income.
+          </div>
+
+          <div class="total-row">
+            <span class="total-label">Total Monthly Income</span>
+            <span class="total-value" style="color: var(--color-success);">$4,700</span>
+          </div>
+        </div>
+
+        <!-- Expenses Section -->
+        <div class="section-card" id="expense-section">
+          <div class="section-label">
+            <div class="section-label-icon" style="background: var(--color-danger-light); color: var(--color-danger);">
+              <i class="fa-solid fa-arrow-up"></i>
+            </div>
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Expenses</span>
+          </div>
+
+          <!-- Column headers -->
+          <div class="expense-header-row">
+            <span class="expense-header-label" style="flex: 1;">Category</span>
+            <span class="expense-header-label" style="width: 72px; text-align: right;">Your Amt</span>
+            <span class="expense-header-label" style="width: 72px; text-align: right;">IRS Allows</span>
+            <span class="expense-header-label" style="width: 42px; text-align: center;">Status</span>
+          </div>
+
+          <!-- Housing -->
+          <div class="expense-row">
+            <span class="expense-label">Housing & utilities</span>
+            <input type="text" class="expense-input" value="$1,950">
+            <span class="irs-ref">
+              <span style="font-size: 9px; color: var(--brand-blue);">$[Local Std]</span>
+            </span>
+            <span class="status-badge status-within">Within</span>
+          </div>
+
+          <!-- Food/Clothing -->
+          <div class="expense-row">
+            <span class="expense-label">Food/clothing/misc</span>
+            <input type="text" class="expense-input" value="$785">
+            <span class="irs-ref">
+              <span style="font-size: 9px; color: var(--brand-blue);">$[Natl Std]</span>
+            </span>
+            <span class="status-badge status-within">Within</span>
+          </div>
+
+          <!-- Transportation Ownership -->
+          <div class="expense-row">
+            <span class="expense-label">Transport (own)</span>
+            <input type="text" class="expense-input" value="$662">
+            <span class="irs-ref">$662</span>
+            <span class="status-badge status-within">Within</span>
+          </div>
+
+          <!-- Transportation Operating -->
+          <div class="expense-row">
+            <span class="expense-label">Transport (oper)</span>
+            <input type="text" class="expense-input" value="$280">
+            <span class="irs-ref">
+              <span style="font-size: 9px; color: var(--brand-blue);">$[Region]</span>
+            </span>
+            <span class="status-badge status-within">Within</span>
+          </div>
+
+          <!-- Public Transportation (shown when vehicle_count = 0) -->
+          <div class="expense-row" id="publicTransportRow" style="display: none;">
+            <span class="expense-label">Public transportation</span>
+            <input type="text" class="expense-input" value="$242">
+            <span class="irs-ref">
+              <span style="font-size: 9px; color: var(--brand-blue);">$242-$280</span>
+            </span>
+            <span class="status-badge status-within">Within</span>
+          </div>
+
+          <!-- Healthcare -->
+          <div class="expense-row">
+            <span class="expense-label">Healthcare OOP</span>
+            <input type="text" class="expense-input" value="$84">
+            <span class="irs-ref">$84</span>
+            <span class="status-badge status-within">Within</span>
+          </div>
+
+          <!-- Court-ordered -->
+          <div class="expense-row">
+            <span class="expense-label">Court-ordered / childcare</span>
+            <input type="text" class="expense-input" value="$350">
+            <span class="irs-ref" style="color: var(--color-muted-light);">Actual</span>
+            <span class="status-badge" style="background: var(--color-surface-alt); color: var(--color-muted); font-size: 9px;">N/A</span>
+          </div>
+
+          <!-- HSA -->
+          <div class="expense-row">
+            <span class="expense-label">HSA contributions</span>
+            <input type="text" class="expense-input" value="$0">
+            <span class="irs-ref" style="color: var(--color-muted-light);">Actual</span>
+            <span class="status-badge" style="background: var(--color-surface-alt); color: var(--color-muted); font-size: 9px;">N/A</span>
+          </div>
+
+          <!-- Req. retirement contributions -->
+          <div class="expense-row">
+            <span class="expense-label">Req. retirement contrib.</span>
+            <input type="text" class="expense-input" value="$0">
+            <span class="irs-ref" style="color: var(--color-muted-light);">Actual</span>
+            <span class="status-badge" style="background: var(--color-surface-alt); color: var(--color-muted); font-size: 9px;">N/A</span>
+          </div>
+
+          <!-- Union Dues -->
+          <div class="expense-row">
+            <span class="expense-label">Union dues</span>
+            <input type="text" class="expense-input" value="$0">
+            <span class="irs-ref" style="color: var(--color-muted-light);">Actual</span>
+            <span class="status-badge" style="background: var(--color-surface-alt); color: var(--color-muted); font-size: 9px;">N/A</span>
+          </div>
+
+          <!-- Student Loan -->
+          <div class="expense-row">
+            <span class="expense-label">Student loan pmts</span>
+            <input type="text" class="expense-input" value="$0">
+            <span class="irs-ref" style="color: var(--color-muted-light);">Actual</span>
+            <span class="status-badge" style="background: var(--color-surface-alt); color: var(--color-muted); font-size: 9px;">N/A</span>
+          </div>
+
+          <!-- Secured debt (non-housing) -->
+          <div class="expense-row">
+            <span class="expense-label">Secured debt (non-housing)</span>
+            <input type="text" class="expense-input" value="$0">
+            <span class="irs-ref" style="color: var(--color-muted-light);">Actual</span>
+            <span class="status-badge" style="background: var(--color-surface-alt); color: var(--color-muted); font-size: 9px;">N/A</span>
+          </div>
+
+          <!-- Unsecured debt min -->
+          <div class="expense-row">
+            <span class="expense-label">Unsecured debt min. pmts</span>
+            <input type="text" class="expense-input" value="$0">
+            <span class="irs-ref" style="color: var(--color-muted-light);">Actual</span>
+            <span class="status-badge" style="background: var(--color-surface-alt); color: var(--color-muted); font-size: 9px;">N/A</span>
+          </div>
+
+          <div class="total-row">
+            <span class="total-label">Total Monthly Expenses</span>
+            <span class="total-value" style="color: var(--color-danger);">$4,111</span>
+          </div>
+        </div>
+
+        <!-- IRS Standards Reference -->
+        <div style="padding: 10px 14px; background: #EFF4FF; border: 1px solid #BFDBFE; border-radius: 12px; margin-bottom: 12px; opacity: 0; animation: fadeInUp 0.5s 0.7s ease forwards;">
+          <div style="font-size: 11px; font-weight: 700; color: #0A1628; margin-bottom: 6px;">
+            <i class="fa-solid fa-scale-balanced" style="font-size: 10px;"></i> 2026 IRS Standards Reference
+          </div>
+          <div style="font-size: 10px; color: #64748B; line-height: 1.6;">
+            <div><strong>Healthcare OOP:</strong> $84/person under 65, $149/person 65+</div>
+            <div><strong>Transport Ownership:</strong> $662/car (2026)</div>
+            <div><strong>Food/Clothing:</strong> $[National Standard by family size + income]</div>
+            <div><strong>Housing:</strong> $[Local Standard by state/county]</div>
+            <div><strong>Transport Operating:</strong> $[By census region]</div>
+          </div>
+          <div style="font-size: 10px; color: #92400E; margin-top: 6px; padding: 4px 8px; background: #FFFBEB; border-radius: 6px;">
+            Allowable = lesser of your actual expense or IRS standard for capped categories
+          </div>
+        </div>
+
+        <!-- MDI Summary Card -->
+        <div class="mdi-card" style="opacity: 0; animation: fadeInUp 0.5s 0.8s ease forwards;">
+          <span style="font-size: 11px; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.06em;">Monthly Disposable Income (MDI)</span>
+          <div style="font-size: 2rem; font-weight: 900; color: var(--brand-blue); letter-spacing: -0.02em; margin-top: 6px;">$589</div>
+          <div style="margin-top: 10px; padding: 10px 14px; background: rgba(255,255,255,0.7); border-radius: 10px;">
+            <span style="font-size: 12px; color: var(--color-muted); line-height: 1.5;">This is what the IRS expects you can pay each month toward your tax debt</span>
+          </div>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1; min-height: 12px;"></div>
+
+        <!-- Continue -->
+        <div style="padding: 12px 0 20px; opacity: 0; animation: fadeInUp 0.5s 1.0s ease forwards;">
+          <button class="btn btn-primary" onclick="window.location.href='30-csed-review.html'" style="font-size: 15px; padding: 16px 28px;">
+            Calculate My Options
+            <i class="fa-solid fa-arrow-right" style="font-size: 13px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const sections = document.querySelectorAll('.section-card');
+    sections.forEach((sec, index) => {
+      setTimeout(() => {
+        sec.classList.add('animate-in');
+      }, 300 + (index * 200));
+    });
+
+    // Show public transportation row when vehicle_count = 0
+    (function() {
+      const vehicleCount = parseInt(localStorage.getItem('household_vehicle_count') || '1');
+      const pubTransRow = document.getElementById('publicTransportRow');
+      if (vehicleCount === 0 && pubTransRow) {
+        pubTransRow.style.display = 'flex';
+      }
+    })();
+  </script>
+</body>
+</html>

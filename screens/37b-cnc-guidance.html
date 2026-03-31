@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - CNC Guidance</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: { 'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)' },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+    .d9 { animation-delay: 0.8s; }
+
+    .btn-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .btn-hover:hover { transform: translateY(-2px); }
+    .btn-hover:active { transform: scale(0.97); }
+
+    .comparison-table td, .comparison-table th {
+      padding: 8px 6px;
+      font-size: 0.68rem;
+      text-align: center;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .comparison-table th {
+      font-weight: 700;
+      color: #64748B;
+      background: #F8FAFC;
+    }
+    .comparison-table td {
+      color: #0A1628;
+      font-weight: 500;
+    }
+    .comparison-table th:first-child,
+    .comparison-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen">
+
+      <!-- Header -->
+      <div class="screen-header">
+        <button class="btn-icon" onclick="history.back()" style="color:#0A1628;">
+          <i class="fas fa-arrow-left" style="font-size:16px;"></i>
+        </button>
+        <span class="screen-header-title">Currently Not Collectible</span>
+        <div style="width:40px;"></div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 40px; gap: 18px;">
+
+        <!-- Heading -->
+        <div class="stagger-item d1">
+          <div style="font-size:1.25rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; line-height:1.3;">Understanding CNC Status</div>
+        </div>
+
+        <!-- Explanation Card -->
+        <div class="stagger-item d2" style="background: white; border-radius:16px; padding:18px; border:1px solid rgba(0,61,165,0.1);">
+          <div style="display:flex; gap:12px;">
+            <div style="width:36px; height:36px; border-radius:12px; background:rgba(0,61,165,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-info-circle" style="font-size:16px; color:#0A1628;"></i>
+            </div>
+            <div style="font-size:0.82rem; color:#0A1628; line-height:1.6; font-weight:500;">
+              When your monthly disposable income (MDI) is <strong style="color:#0A1628;">$0 or below</strong>, the IRS may classify your account as Currently Not Collectible &mdash; pausing all active collection efforts.
+            </div>
+          </div>
+        </div>
+
+        <!-- Your Eligibility Card -->
+        <div class="stagger-item d3">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Your Eligibility</div>
+          <div style="background:white; border-radius:16px; padding:20px; border:1.5px solid #00A651; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+            <!-- Qualifying badge -->
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+              <div style="width:32px; height:32px; border-radius:50%; background: #00A651; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-check" style="font-size:14px; color:white;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.88rem; font-weight:700; color:#00A651;">You Qualify</div>
+                <div style="font-size:0.7rem; color:#94A3B8;">Based on your financial analysis</div>
+              </div>
+            </div>
+
+            <!-- MDI -->
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-top:1px solid #F1F5F9;">
+              <span style="font-size:0.82rem; font-weight:600; color:#64748B;">Monthly Disposable Income</span>
+              <span style="font-size:1.1rem; font-weight:900; color:#00A651;">$0</span>
+            </div>
+
+            <!-- Income -->
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-top:1px solid #F1F5F9;">
+              <span style="font-size:0.82rem; font-weight:600; color:#64748B;">Monthly Income</span>
+              <span style="font-size:0.88rem; font-weight:700; color:#0A1628;">$4,700</span>
+            </div>
+
+            <!-- Expenses -->
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-top:1px solid #F1F5F9;">
+              <span style="font-size:0.82rem; font-weight:600; color:#64748B;">IRS Allowable Expenses</span>
+              <span style="font-size:0.88rem; font-weight:700; color:#0A1628;">$4,700</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- What Happens with CNC -->
+        <div class="stagger-item d4">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">What Happens with CNC</div>
+          <div style="background:white; border-radius:16px; padding:16px; border:1px solid #E2E8F0; display:flex; flex-direction:column; gap:12px;">
+
+            <!-- Benefit 1 -->
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:24px; height:24px; border-radius:50%; background:#E6F9EE; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <i class="fas fa-check" style="font-size:10px; color:#00A651;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:600; color:#0A1628;">IRS stops active collection</div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">No more levies, liens, or wage garnishments</div>
+              </div>
+            </div>
+
+            <!-- Benefit 2 -->
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:24px; height:24px; border-radius:50%; background:#E6F9EE; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <i class="fas fa-check" style="font-size:10px; color:#00A651;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:600; color:#0A1628;">CSED continues to run</div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">Your tax debt can expire after the statute expires</div>
+              </div>
+            </div>
+
+            <div style="height:1px; background:#F1F5F9;"></div>
+
+            <!-- Warning 1 -->
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:24px; height:24px; border-radius:50%; background:#FFFBEB; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <i class="fas fa-exclamation-triangle" style="font-size:10px; color:#F5A623;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:600; color:#0A1628;">Interest and penalties continue</div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">Your balance may grow while in CNC</div>
+              </div>
+            </div>
+
+            <!-- Warning 2 -->
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:24px; height:24px; border-radius:50%; background:#FFFBEB; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <i class="fas fa-exclamation-triangle" style="font-size:10px; color:#F5A623;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:600; color:#0A1628;">IRS may review annually</div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">Requires Form 433-F to verify continued eligibility</div>
+              </div>
+            </div>
+
+            <!-- Warning 3 -->
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:24px; height:24px; border-radius:50%; background:#FFFBEB; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">
+                <i class="fas fa-exclamation-triangle" style="font-size:10px; color:#F5A623;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:600; color:#0A1628;">Tax refunds may be offset</div>
+                <div style="font-size:0.72rem; color:#94A3B8; margin-top:2px;">Future refunds can be applied to your balance</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Comparison Card -->
+        <div class="stagger-item d5">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">Compare Options</div>
+          <div style="background:white; border-radius:16px; padding:4px; border:1px solid #E2E8F0; overflow:hidden;">
+            <table class="comparison-table" style="width:100%; border-collapse:collapse;">
+              <thead>
+                <tr>
+                  <th style="border-radius:12px 0 0 0;"></th>
+                  <th style="color:#0A1628; background:#EBF0FF;">CNC</th>
+                  <th>IA</th>
+                  <th>OIC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Monthly payment</td>
+                  <td style="color:#00A651; font-weight:700;">$0</td>
+                  <td>$500+</td>
+                  <td>Varies</td>
+                </tr>
+                <tr>
+                  <td>Stops collection</td>
+                  <td><i class="fas fa-check-circle" style="color:#00A651; font-size:12px;"></i></td>
+                  <td><i class="fas fa-check-circle" style="color:#00A651; font-size:12px;"></i></td>
+                  <td><i class="fas fa-check-circle" style="color:#00A651; font-size:12px;"></i></td>
+                </tr>
+                <tr>
+                  <td>Debt reduced</td>
+                  <td><i class="fas fa-times-circle" style="color:#E63946; font-size:12px;"></i></td>
+                  <td><i class="fas fa-times-circle" style="color:#E63946; font-size:12px;"></i></td>
+                  <td><i class="fas fa-check-circle" style="color:#00A651; font-size:12px;"></i></td>
+                </tr>
+                <tr>
+                  <td>Debt can expire</td>
+                  <td><i class="fas fa-check-circle" style="color:#00A651; font-size:12px;"></i></td>
+                  <td><i class="fas fa-times-circle" style="color:#E63946; font-size:12px;"></i></td>
+                  <td>N/A</td>
+                </tr>
+                <tr style="border-bottom:none;">
+                  <td>Financial review</td>
+                  <td>Annual</td>
+                  <td>None</td>
+                  <td>Upfront</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="stagger-item d6" style="display:flex; flex-direction:column; gap:12px; padding-top:4px;">
+          <div class="btn-hover" style="padding:16px; background: #00A651; border-radius:9999px; text-align:center; color:white; font-size:0.88rem; font-weight:700; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+            Apply for CNC Status <i class="fas fa-arrow-right" style="margin-left:6px; font-size:12px;"></i>
+          </div>
+          <div class="btn-hover" style="padding:12px; text-align:center; color:#94A3B8; font-size:0.82rem; font-weight:600;">
+            <i class="fas fa-arrow-left" style="margin-right:6px; font-size:11px;"></i> Back to Options
+          </div>
+        </div>
+
+      </div>
+    </div>
+  
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>
+</body>
+</html>

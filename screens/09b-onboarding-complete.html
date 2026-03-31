@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Onboarding Complete</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.2s; }
+    .d3 { animation-delay: 0.35s; }
+    .d4 { animation-delay: 0.5s; }
+    .d5 { animation-delay: 0.65s; }
+    .d6 { animation-delay: 0.8s; }
+    .d7 { animation-delay: 0.95s; }
+
+    /* Checkmark animation */
+    .check-circle {
+      animation: checkPop 0.6s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes checkPop {
+      0% { transform: scale(0); opacity: 0; }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confettiFall 2s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translateY(120px) rotate(720deg) scale(0.3); }
+    }
+
+    .next-step-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .next-step-card:hover {
+      transform: translateY(-2px);
+      border-color: #E2E8F0;
+      box-shadow: 0 4px 6px -1px rgba(10,22,40,0.06), 0 2px 4px -2px rgba(10,22,40,0.04);
+    }
+    .next-step-card:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen">
+      <div class="screen-content" style="padding-bottom:24px; gap:20px; justify-content:center; align-items:center;">
+
+        <!-- Confetti Container -->
+        <div style="position:relative; width:100%; display:flex; justify-content:center; padding-top:20px;">
+          <!-- Confetti pieces -->
+          <div class="confetti-piece" style="left:15%; top:0; background:#2563EB; animation-delay:0.4s;"></div>
+          <div class="confetti-piece" style="left:25%; top:-10px; background:#00A651; animation-delay:0.5s; width:6px; height:10px;"></div>
+          <div class="confetti-piece" style="left:40%; top:5px; background:#E63946; animation-delay:0.45s;"></div>
+          <div class="confetti-piece" style="left:55%; top:-5px; background:#F59E0B; animation-delay:0.55s; width:10px; height:6px;"></div>
+          <div class="confetti-piece" style="left:70%; top:0; background:#7C3AED; animation-delay:0.5s;"></div>
+          <div class="confetti-piece" style="left:80%; top:-8px; background:#0D9488; animation-delay:0.6s; width:6px; height:10px;"></div>
+          <div class="confetti-piece" style="left:10%; top:10px; background:#F59E0B; animation-delay:0.65s;"></div>
+          <div class="confetti-piece" style="left:60%; top:8px; background:#2563EB; animation-delay:0.7s; border-radius:50%;"></div>
+          <div class="confetti-piece" style="left:35%; top:-15px; background:#7C3AED; animation-delay:0.48s; border-radius:50%; width:6px; height:6px;"></div>
+          <div class="confetti-piece" style="left:85%; top:5px; background:#E63946; animation-delay:0.58s; border-radius:50%; width:6px; height:6px;"></div>
+
+          <!-- Large Checkmark -->
+          <div class="check-circle" style="width:96px; height:96px; border-radius:50%; background:#00A651; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,166,81,0.25);">
+            <i class="fas fa-check" style="font-size:42px; color:white;"></i>
+          </div>
+        </div>
+
+        <!-- Heading -->
+        <div class="stagger-item d2" style="text-align:center;">
+          <div style="font-size:1.75rem; font-weight:800; color:#0A1628; letter-spacing:-0.02em; margin-bottom:8px;">You're All Set!</div>
+          <div style="font-size:0.88rem; color:#64748B; line-height:1.6; max-width:280px; margin:0 auto;">Your profile is complete. Here's what's next:</div>
+        </div>
+
+        <!-- Profile Complete Badge -->
+        <div class="stagger-item d3" style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; background:#ECFDF5; border:1px solid #D1FAE5; border-radius:9999px; font-size:0.78rem; font-weight:600; color:#065F46; align-self:center;">
+          <i class="fas fa-circle-check" style="font-size:14px; color:#10B981;"></i>
+          Profile 100% Complete
+        </div>
+
+        <!-- Next Step Cards -->
+        <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
+
+          <!-- Start Analysis -->
+          <a href="23-analysis-type.html" class="next-step-card stagger-item d4" style="display:flex; align-items:center; gap:14px; padding:16px; background:white; border:1px solid #F1F5F9; border-radius:16px; text-decoration:none; color:inherit;">
+            <div style="width:48px; height:48px; border-radius:14px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-chart-line" style="font-size:18px; color:#0A1628;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:0.9rem; font-weight:700; color:#0A1628; margin-bottom:2px;">Start Analysis</div>
+              <div style="font-size:0.75rem; color:#94A3B8; line-height:1.4;">Find your best IRS resolution options</div>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size:12px; color:#CBD5E1;"></i>
+          </a>
+
+          <!-- Upload Documents -->
+          <a href="82-documents.html" class="next-step-card stagger-item d5" style="display:flex; align-items:center; gap:14px; padding:16px; background:white; border:1px solid #F1F5F9; border-radius:16px; text-decoration:none; color:inherit;">
+            <div style="width:48px; height:48px; border-radius:14px; background:#F0FDFA; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-cloud-arrow-up" style="font-size:18px; color:#0D9488;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:0.9rem; font-weight:700; color:#0A1628; margin-bottom:2px;">Upload Documents</div>
+              <div style="font-size:0.75rem; color:#94A3B8; line-height:1.4;">Add tax transcripts and IRS notices</div>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size:12px; color:#CBD5E1;"></i>
+          </a>
+
+          <!-- Explore Learning Center -->
+          <a href="16-faq.html" class="next-step-card stagger-item d6" style="display:flex; align-items:center; gap:14px; padding:16px; background:white; border:1px solid #F1F5F9; border-radius:16px; text-decoration:none; color:inherit;">
+            <div style="width:48px; height:48px; border-radius:14px; background:#F5F0FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-book-open" style="font-size:18px; color:#7C3AED;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:0.9rem; font-weight:700; color:#0A1628; margin-bottom:2px;">Explore Learning Center</div>
+              <div style="font-size:0.75rem; color:#94A3B8; line-height:1.4;">Learn about IRS resolution strategies</div>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size:12px; color:#CBD5E1;"></i>
+          </a>
+
+        </div>
+
+        <!-- Go to Dashboard Button -->
+        <div class="stagger-item d7" style="width:100%; padding-top:8px;">
+          <button class="btn btn-primary" onclick="window.location.href='10-dashboard.html'" style="font-size:0.9rem; font-weight:700; padding:16px 28px;">
+            Go to Dashboard
+            <i class="fas fa-arrow-right" style="font-size:12px;"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - IRS Notice Decoder</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.18s; }
+    .d4 { animation-delay: 0.24s; }
+    .d5 { animation-delay: 0.30s; }
+
+    .notice-card {
+      background: white;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .notice-card:hover {
+      border-color: rgba(10,22,40,0.12);
+    }
+
+    .notice-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      cursor: pointer;
+      gap: 10px;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+    .notice-question:hover {
+      background: #F8FAFC;
+    }
+
+    .notice-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+      padding: 0 14px;
+    }
+    .notice-card.open .notice-answer {
+      max-height: 500px;
+      padding: 0 14px 14px;
+    }
+    .notice-card.open {
+      border-color: rgba(10,22,40,0.15);
+    }
+
+    .notice-chevron {
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    .notice-card.open .notice-chevron {
+      transform: rotate(180deg);
+    }
+
+    .affects-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.58rem;
+      font-weight: 700;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+
+    .urgency-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header stagger-item d1">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Notice Decoder</span>
+        <div style="width:40px;"></div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom:20px; gap:12px;">
+
+        <!-- Heading -->
+        <div class="stagger-item d1">
+          <div style="font-size:1.25rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; line-height:1.3;">What Notice Did You Receive?</div>
+          <div style="font-size:0.78rem; color:#94A3B8; margin-top:4px; line-height:1.5;">Look up any IRS notice or letter to understand what it means</div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="stagger-item d2">
+          <div style="display:flex; align-items:center; gap:10px; background:white; border:1.5px solid #E2E8F0; border-radius:9999px; padding:10px 16px;">
+            <i class="fas fa-magnifying-glass" style="font-size:14px; color:#CBD5E1;"></i>
+            <input id="noticeSearch" type="text" placeholder="Search by notice number (e.g., CP14, LT11)" oninput="filterNotices()" style="flex:1; border:none; outline:none; font-family:inherit; font-size:0.85rem; color:#0A1628; background:transparent;">
+          </div>
+        </div>
+
+        <!-- ═══ URGENT (Red) ═══ -->
+        <div class="stagger-item d3">
+          <div class="urgency-label">
+            <div style="width:8px; height:8px; border-radius:50%; background:#E63946;"></div>
+            <span style="font-size:0.72rem; font-weight:800; color:#E63946; text-transform:uppercase; letter-spacing:0.06em;">Urgent &mdash; Action Required Within 30 Days</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;" id="urgentNotices">
+
+            <!-- CP504 / LT11 -->
+            <div class="notice-card" data-term="CP504 LT11 Final Notice Intent to Levy" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#FEF2F2; border-radius:8px; font-size:0.72rem; font-weight:800; color:#E63946;">CP504</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">Final Notice &mdash; Intent to Levy</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">
+                  <strong style="color:#0A1628;">What it means:</strong> The IRS intends to seize your assets (bank accounts, wages, Social Security) if you don't pay or arrange to pay. This is one of the last notices before enforced collection.
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 10px; background:#FEF2F2; border-radius:8px; margin-bottom:10px;">
+                  <i class="fas fa-clock" style="font-size:10px; color:#E63946;"></i>
+                  <span style="font-size:0.72rem; font-weight:700; color:#991B1B;">Deadline: 30 days from notice date</span>
+                </div>
+                <div style="font-size:0.75rem; color:#64748B; line-height:1.5; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">Recommended action:</strong> Request a CDP hearing, set up a payment plan, or file an OIC immediately.
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
+                  <span class="affects-badge" style="background:#FFF0F1; color:#E63946;">CDP Rights</span>
+                  <span class="affects-badge" style="background:#FFFBEB; color:#92400E;">Collection Status</span>
+                </div>
+                <div onclick="window.location.href='43-resolution-plan.html'" style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                  <span style="font-size:0.72rem; font-weight:600; color:#2563EB;">Go to Resolution Center</span>
+                  <i class="fas fa-arrow-right" style="font-size:9px; color:#2563EB;"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Letter 1058 -->
+            <div class="notice-card" data-term="Letter 1058 Final Notice Intent to Levy" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#FEF2F2; border-radius:8px; font-size:0.72rem; font-weight:800; color:#E63946;">L1058</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">Final Notice &mdash; Intent to Levy</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">
+                  <strong style="color:#0A1628;">What it means:</strong> Alternative version of the levy notice. The IRS will seize your property unless you pay, set up a plan, or request a hearing.
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 10px; background:#FEF2F2; border-radius:8px; margin-bottom:10px;">
+                  <i class="fas fa-clock" style="font-size:10px; color:#E63946;"></i>
+                  <span style="font-size:0.72rem; font-weight:700; color:#991B1B;">Deadline: 30 days from notice date</span>
+                </div>
+                <div style="font-size:0.75rem; color:#64748B; line-height:1.5; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">Recommended action:</strong> File Form 12153 for a CDP hearing within 30 days.
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="affects-badge" style="background:#FFF0F1; color:#E63946;">CDP Rights</span>
+                  <span class="affects-badge" style="background:#FFFBEB; color:#92400E;">Collection Status</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Letter 3172 -->
+            <div class="notice-card" data-term="Letter 3172 Notice Federal Tax Lien Filed" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#FEF2F2; border-radius:8px; font-size:0.72rem; font-weight:800; color:#E63946;">L3172</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">Notice of Federal Tax Lien Filed</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">
+                  <strong style="color:#0A1628;">What it means:</strong> A public lien has been filed against your property. This appears on credit reports and affects your ability to sell or refinance.
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 10px; background:#FEF2F2; border-radius:8px; margin-bottom:10px;">
+                  <i class="fas fa-clock" style="font-size:10px; color:#E63946;"></i>
+                  <span style="font-size:0.72rem; font-weight:700; color:#991B1B;">Deadline: 30 days for CDP hearing</span>
+                </div>
+                <div style="font-size:0.75rem; color:#64748B; line-height:1.5; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">Recommended action:</strong> Request CDP hearing or explore lien subordination/discharge.
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="affects-badge" style="background:#FFF0F1; color:#E63946;">CDP Rights</span>
+                  <span class="affects-badge" style="background:#EEF2FF; color:#4F46E5;">CSED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CP90 -->
+            <div class="notice-card" data-term="CP90 Final Notice Intent to Levy Social Security" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#FEF2F2; border-radius:8px; font-size:0.72rem; font-weight:800; color:#E63946;">CP90</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">Final Notice &mdash; Levy (Soc. Sec.)</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">
+                  <strong style="color:#0A1628;">What it means:</strong> The IRS intends to levy your Social Security benefits. This is a final notice with CDP hearing rights.
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 10px; background:#FEF2F2; border-radius:8px; margin-bottom:10px;">
+                  <i class="fas fa-clock" style="font-size:10px; color:#E63946;"></i>
+                  <span style="font-size:0.72rem; font-weight:700; color:#991B1B;">Deadline: 30 days from notice date</span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="affects-badge" style="background:#FFF0F1; color:#E63946;">CDP Rights</span>
+                  <span class="affects-badge" style="background:#FFFBEB; color:#92400E;">Collection Status</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Letter 1153 -->
+            <div class="notice-card" data-term="Letter 1153 Trust Fund Recovery Penalty TFRP Proposed" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#FEF2F2; border-radius:8px; font-size:0.72rem; font-weight:800; color:#E63946;">L1153</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">TFRP Proposed</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">
+                  <strong style="color:#0A1628;">What it means:</strong> The IRS is proposing to personally assess you for unpaid payroll taxes (Trust Fund Recovery Penalty). This penalty equals 100% of the trust fund portion.
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; padding:8px 10px; background:#FEF2F2; border-radius:8px; margin-bottom:10px;">
+                  <i class="fas fa-clock" style="font-size:10px; color:#E63946;"></i>
+                  <span style="font-size:0.72rem; font-weight:700; color:#991B1B;">Deadline: 60 days to appeal</span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="affects-badge" style="background:#FFF0F1; color:#E63946;">TFRP</span>
+                  <span class="affects-badge" style="background:#FFFBEB; color:#92400E;">Collection Status</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ IMPORTANT (Orange) ═══ -->
+        <div class="stagger-item d4">
+          <div class="urgency-label">
+            <div style="width:8px; height:8px; border-radius:50%; background:#F59E0B;"></div>
+            <span style="font-size:0.72rem; font-weight:800; color:#D97706; text-transform:uppercase; letter-spacing:0.06em;">Important &mdash; Action Recommended</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;" id="importantNotices">
+
+            <!-- CP14 -->
+            <div class="notice-card" data-term="CP14 Balance Due Notice first" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#FFFBEB; border-radius:8px; font-size:0.72rem; font-weight:800; color:#D97706;">CP14</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">Balance Due Notice</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">
+                  <strong style="color:#0A1628;">What it means:</strong> Your first notice from the IRS that you have an unpaid balance. This starts the collection process. Interest and penalties are accruing.
+                </div>
+                <div style="font-size:0.75rem; color:#64748B; line-height:1.5; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">Recommended action:</strong> Pay in full, set up a payment plan, or dispute the amount if incorrect.
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="affects-badge" style="background:#FFFBEB; color:#92400E;">Collection Status</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CP501 -->
+            <div class="notice-card" data-term="CP501 Reminder Balance Due" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#FFFBEB; border-radius:8px; font-size:0.72rem; font-weight:800; color:#D97706;">CP501</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">Reminder of Balance Due</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">What it means:</strong> Second notice reminding you of an unpaid balance. More penalties and interest have accumulated.
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="affects-badge" style="background:#FFFBEB; color:#92400E;">Collection Status</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CP503 -->
+            <div class="notice-card" data-term="CP503 Second Reminder Balance Due" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#FFFBEB; border-radius:8px; font-size:0.72rem; font-weight:800; color:#D97706;">CP503</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">Second Reminder</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">What it means:</strong> Third notice. The IRS is escalating. The next step is typically a final notice with enforcement action.
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="affects-badge" style="background:#FFFBEB; color:#92400E;">Collection Status</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CP2000 -->
+            <div class="notice-card" data-term="CP2000 Proposed Changes Return underreporter" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#FFFBEB; border-radius:8px; font-size:0.72rem; font-weight:800; color:#D97706;">CP2000</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">Proposed Changes to Return</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">
+                  <strong style="color:#0A1628;">What it means:</strong> The IRS found a discrepancy between what you reported and what was reported to them (W-2s, 1099s). They're proposing changes that would increase your tax.
+                </div>
+                <div style="font-size:0.75rem; color:#64748B; line-height:1.5; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">Recommended action:</strong> Review carefully. You can agree, partially agree, or fully disagree with an explanation.
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="affects-badge" style="background:#FFFBEB; color:#92400E;">Collection Status</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CP523 -->
+            <div class="notice-card" data-term="CP523 Intent Terminate Installment Agreement" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#FFFBEB; border-radius:8px; font-size:0.72rem; font-weight:800; color:#D97706;">CP523</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">IA Termination Intent</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">What it means:</strong> The IRS intends to terminate your installment agreement, usually due to missed payments or a new tax liability.
+                </div>
+                <div style="font-size:0.75rem; color:#64748B; line-height:1.5; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">Recommended action:</strong> Contact the IRS immediately to reinstate. Catch up on missed payments.
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="affects-badge" style="background:#FFFBEB; color:#92400E;">Collection Status</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ INFORMATIONAL (Blue) ═══ -->
+        <div class="stagger-item d5">
+          <div class="urgency-label">
+            <div style="width:8px; height:8px; border-radius:50%; background:#2563EB;"></div>
+            <span style="font-size:0.72rem; font-weight:800; color:#2563EB; text-transform:uppercase; letter-spacing:0.06em;">Informational</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;" id="infoNotices">
+
+            <!-- CP21 -->
+            <div class="notice-card" data-term="CP21 Changes Return Resulting Balance" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#EFF4FF; border-radius:8px; font-size:0.72rem; font-weight:800; color:#2563EB;">CP21</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">Changes Resulting in Balance</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">What it means:</strong> The IRS made changes to your return resulting in a balance due. Review the changes and pay if correct.
+                </div>
+              </div>
+            </div>
+
+            <!-- CP49 -->
+            <div class="notice-card" data-term="CP49 Overpayment Applied Other Tax Owed" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#EFF4FF; border-radius:8px; font-size:0.72rem; font-weight:800; color:#2563EB;">CP49</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">Overpayment Applied</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">What it means:</strong> Your refund or overpayment was applied to another tax year's balance. No action required unless you disagree.
+                </div>
+              </div>
+            </div>
+
+            <!-- CP521 -->
+            <div class="notice-card" data-term="CP521 Installment Agreement Annual Payment Reminder" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#EFF4FF; border-radius:8px; font-size:0.72rem; font-weight:800; color:#2563EB;">CP521</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">IA Payment Reminder</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">What it means:</strong> Annual reminder of your installment agreement terms, remaining balance, and payment schedule. Keep for your records.
+                </div>
+              </div>
+            </div>
+
+            <!-- CP522P -->
+            <div class="notice-card" data-term="CP522P PPIA Financial Review Request" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#EFF4FF; border-radius:8px; font-size:0.72rem; font-weight:800; color:#2563EB;">CP522P</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">PPIA Financial Review</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">What it means:</strong> The IRS is requesting a financial review of your Partial Pay Installment Agreement. You'll need to submit updated financials.
+                </div>
+              </div>
+            </div>
+
+            <!-- Letter 3756 -->
+            <div class="notice-card" data-term="Letter 3756 OIC Receipt acknowledgment" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#EFF4FF; border-radius:8px; font-size:0.72rem; font-weight:800; color:#2563EB;">L3756</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">OIC Receipt</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">What it means:</strong> The IRS received your Offer in Compromise application. Processing typically takes 6-12 months.
+                </div>
+              </div>
+            </div>
+
+            <!-- Letter 4450 -->
+            <div class="notice-card" data-term="Letter 4450 OIC Examiner Assigned" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#EFF4FF; border-radius:8px; font-size:0.72rem; font-weight:800; color:#2563EB;">L4450</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">OIC Examiner Assigned</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">What it means:</strong> An IRS examiner has been assigned to review your OIC. They may request additional documentation.
+                </div>
+              </div>
+            </div>
+
+            <!-- Letter 3572 -->
+            <div class="notice-card" data-term="Letter 3572 OIC Rejection" onclick="toggleNotice(this)">
+              <div class="notice-question">
+                <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                  <span style="display:inline-flex; align-items:center; justify-content:center; min-width:52px; padding:4px 8px; background:#EFF4FF; border-radius:8px; font-size:0.72rem; font-weight:800; color:#2563EB;">L3572</span>
+                  <span style="font-size:0.8rem; font-weight:600; color:#0A1628; line-height:1.3;">OIC Rejection</span>
+                </div>
+                <i class="fas fa-chevron-down notice-chevron" style="font-size:10px; color:#CBD5E1;"></i>
+              </div>
+              <div class="notice-answer">
+                <div style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">
+                  <strong style="color:#0A1628;">What it means:</strong> Your Offer in Compromise was rejected. You have 30 days to appeal to the IRS Independent Office of Appeals.
+                </div>
+                <div style="font-size:0.75rem; color:#64748B; line-height:1.5; margin-bottom:8px;">
+                  <strong style="color:#0A1628;">Recommended action:</strong> Review the rejection reason and consider appealing or revising your offer.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='43-resolution-plan.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fas fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function toggleNotice(item) {
+      document.querySelectorAll('.notice-card.open').forEach(el => {
+        if (el !== item) el.classList.remove('open');
+      });
+      item.classList.toggle('open');
+    }
+
+    function filterNotices() {
+      const query = document.getElementById('noticeSearch').value.toLowerCase();
+      document.querySelectorAll('.notice-card').forEach(item => {
+        const term = item.dataset.term.toLowerCase();
+        item.style.display = term.includes(query) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

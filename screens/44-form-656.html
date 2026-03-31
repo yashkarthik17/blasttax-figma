@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Form 656 (OIC)</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+
+    /* Pre-filled field style */
+    .prefilled-field {
+      background: #F8FAFC;
+      border: 1.5px solid #F3F4F6;
+      border-radius: 12px;
+      padding: 12px 16px;
+      position: relative;
+    }
+    .prefilled-field .lock-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #CBD5E1;
+      font-size: 12px;
+    }
+
+    /* Offer input */
+    .offer-input {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #0A1628;
+      letter-spacing: -0.02em;
+      background: transparent;
+      border: none;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      caret-color: #0A1628;
+    }
+    .offer-input::placeholder {
+      color: #D5D5E0;
+    }
+
+    /* Option card selection */
+    .payment-option {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .payment-option:hover {
+      border-color: #0A1628;
+      transform: translateY(-2px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .payment-option.selected {
+      border-color: #0A1628;
+      background: #EBF0FF;
+      box-shadow: 0 0 0 3px rgba(0,61,165,0.1);
+    }
+    .payment-option.selected .option-radio {
+      border-color: #0A1628;
+      background: #0A1628;
+    }
+    .payment-option.selected .option-radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    /* Expandable info card */
+    .info-expand {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .info-expand:hover {
+      background: #F0EDFF;
+    }
+    .info-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+    .info-content.open {
+      max-height: 200px;
+    }
+
+    /* Button hover */
+    .btn-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .btn-hover:hover {
+      transform: translateY(-2px);
+    }
+    .btn-hover:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen" style="">
+
+      <!-- Header -->
+      <div class="screen-header" style="padding:14px 20px 12px;">
+        <div onclick="window.location.href='43-resolution-plan.html'" style="width:36px; height:36px; border-radius:12px; background:#F8FAFC; border:1px solid #F3F4F6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s ease; flex-shrink:0;">
+          <i class="fas fa-arrow-left" style="font-size:14px; color:#64748B;"></i>
+        </div>
+        <div style="flex:1; font-size:0.95rem; font-weight:800; color:#0A1628; text-align:center;">Form 656 &mdash; OIC</div>
+        <div style="width:36px; flex-shrink:0;"></div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="stagger-item d1" style="padding:0 20px 4px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <span style="font-size:0.7rem; font-weight:600; color:#94A3B8;">Step 1 of 8</span>
+          <span style="font-size:0.7rem; font-weight:700; color:#0A1628;">12%</span>
+        </div>
+        <div style="height:5px; background:#F1F5F9; border-radius:9999px; overflow:hidden;">
+          <div style="width:12.5%; height:100%; background:#0A1628; border-radius:9999px; position:relative; transition:width 0.8s ease;">
+            <div style="position:absolute; right:0; top:-1px; width:7px; height:7px; background:#2563EB; border-radius:50%; ;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 20px; gap: 18px; padding-top:8px;">
+
+        <!-- Heading -->
+        <div class="stagger-item d2">
+          <div style="font-size:1.25rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; line-height:1.3;">Let's prepare your Offer in Compromise</div>
+          <div style="font-size:0.82rem; color:#94A3B8; margin-top:6px; line-height:1.5;">We've pre-filled your info from onboarding. Just review and continue.</div>
+        </div>
+
+        <!-- Section: Taxpayer Information -->
+        <div class="stagger-item d3">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Taxpayer Information</div>
+
+          <!-- Name field (pre-filled) -->
+          <div style="margin-bottom:12px;">
+            <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:6px;">Full Name</div>
+            <div class="prefilled-field">
+              <span style="font-size:0.85rem; font-weight:600; color:#0A1628;">Jane M. Doe</span>
+              <i class="fas fa-lock lock-icon"></i>
+            </div>
+          </div>
+
+          <!-- SSN field (masked) -->
+          <div style="margin-bottom:12px;">
+            <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:6px;">Social Security Number</div>
+            <div class="prefilled-field">
+              <span style="font-size:0.85rem; font-weight:600; color:#0A1628; letter-spacing:0.05em;">***-**-4589</span>
+              <i class="fas fa-lock lock-icon"></i>
+            </div>
+          </div>
+
+          <!-- Address field (pre-filled) -->
+          <div style="margin-bottom:12px;">
+            <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:6px;">Address</div>
+            <div class="prefilled-field">
+              <span style="font-size:0.85rem; font-weight:600; color:#0A1628;">1234 Elm Street, Austin, TX 78701</span>
+              <i class="fas fa-lock lock-icon"></i>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div style="margin-bottom:12px;">
+            <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:6px;">Phone Number(s)</div>
+            <div style="display:flex; gap:8px;">
+              <input type="tel" style="flex:1; padding:12px 16px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:12px; font-family:inherit; font-size:0.85rem; font-weight:600; color:#0A1628; outline:none;" placeholder="Primary phone" value="(512) 555-0198">
+              <input type="tel" style="flex:1; padding:12px 16px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:12px; font-family:inherit; font-size:0.85rem; font-weight:600; color:#0A1628; outline:none;" placeholder="Alternate">
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div style="margin-bottom:12px;">
+            <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:6px;">Email Address</div>
+            <input type="email" style="width:100%; padding:12px 16px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:12px; font-family:inherit; font-size:0.85rem; font-weight:600; color:#0A1628; outline:none; box-sizing:border-box;" placeholder="email@example.com" value="jane.doe@email.com">
+          </div>
+        </div>
+
+        <!-- Section: Spouse Information (for joint offers) -->
+        <div class="stagger-item d3" id="spouseSection656">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">
+            Spouse Information <span style="font-size:0.65rem; font-weight:500; text-transform:none; letter-spacing:0; color:#94A3B8;">(joint offers only)</span>
+          </div>
+
+          <div style="background:white; border-radius:16px; padding:16px; border:1px solid #F3F4F6; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            <div style="margin-bottom:12px;">
+              <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:6px;">Spouse Full Name</div>
+              <input type="text" style="width:100%; padding:12px 16px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:12px; font-family:inherit; font-size:0.85rem; font-weight:600; color:#0A1628; outline:none; box-sizing:border-box;" placeholder="Spouse full legal name">
+            </div>
+            <div style="display:flex; gap:8px; margin-bottom:12px;">
+              <div style="flex:1;">
+                <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:6px;">Spouse SSN</div>
+                <input type="text" style="width:100%; padding:12px 16px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:12px; font-family:inherit; font-size:0.85rem; font-weight:600; color:#0A1628; outline:none; box-sizing:border-box;" placeholder="***-**-****">
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:0.72rem; font-weight:600; color:#64748B; margin-bottom:6px;">Spouse DOB</div>
+                <input type="date" style="width:100%; padding:12px 16px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:12px; font-family:inherit; font-size:0.85rem; font-weight:600; color:#0A1628; outline:none; box-sizing:border-box;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Tax Years Included in Offer -->
+        <div class="stagger-item d4">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Tax Years Included in Offer</div>
+          <div style="background:white; border-radius:16px; padding:16px; border:1px solid #F3F4F6; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            <!-- Year row -->
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid #F1F5F9;">
+              <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">2023</span>
+              <select style="padding:6px 28px 6px 10px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:8px; font-family:inherit; font-size:0.75rem; font-weight:600; color:#0A1628; outline:none; appearance:none; background-image:url('data:image/svg+xml,%3Csvg width=%2712%27 height=%278%27 fill=%27none%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cpath d=%27M1 1.5L6 6.5L11 1.5%27 stroke=%27%238585A0%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E'); background-repeat:no-repeat; background-position:right 8px center;">
+                <option selected>1040</option>
+                <option>1120</option>
+                <option>941</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid #F1F5F9;">
+              <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">2022</span>
+              <select style="padding:6px 28px 6px 10px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:8px; font-family:inherit; font-size:0.75rem; font-weight:600; color:#0A1628; outline:none; appearance:none; background-image:url('data:image/svg+xml,%3Csvg width=%2712%27 height=%278%27 fill=%27none%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cpath d=%27M1 1.5L6 6.5L11 1.5%27 stroke=%27%238585A0%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E'); background-repeat:no-repeat; background-position:right 8px center;">
+                <option selected>1040</option>
+                <option>1120</option>
+                <option>941</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0;">
+              <span style="font-size:0.82rem; font-weight:600; color:#0A1628;">2021</span>
+              <select style="padding:6px 28px 6px 10px; background:#F8FAFC; border:1.5px solid #F3F4F6; border-radius:8px; font-family:inherit; font-size:0.75rem; font-weight:600; color:#0A1628; outline:none; appearance:none; background-image:url('data:image/svg+xml,%3Csvg width=%2712%27 height=%278%27 fill=%27none%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cpath d=%27M1 1.5L6 6.5L11 1.5%27 stroke=%27%238585A0%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E'); background-repeat:no-repeat; background-position:right 8px center;">
+                <option selected>1040</option>
+                <option>1120</option>
+                <option>941</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: OIC Basis -->
+        <div class="stagger-item d4">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Offer Basis</div>
+
+          <!-- DATC -->
+          <div class="payment-option selected" onclick="selectBasis(this)" style="display:flex; gap:14px; padding:16px; background:white; border:1.5px solid #F3F4F6; border-radius:16px; margin-bottom:8px;">
+            <div class="option-radio" style="width:22px; height:22px; border:2px solid #D5D5E0; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-top:2px; transition:all 0.3s ease;"></div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span style="font-size:0.85rem; font-weight:700; color:#0A1628;">Doubt as to Collectibility (DATC)</span>
+                <span style="display:inline-flex; padding:2px 8px; background:#E6F9EE; border-radius:9999px; font-size:0.6rem; font-weight:700; color:#00A651;">COMMON</span>
+              </div>
+              <div style="font-size:0.75rem; color:#94A3B8; line-height:1.5;">Your assets and income are less than the full amount owed. The IRS doubts they can collect the full balance.</div>
+            </div>
+          </div>
+
+          <!-- ETA -->
+          <div class="payment-option" onclick="selectBasis(this)" style="display:flex; gap:14px; padding:16px; background:white; border:1.5px solid #F3F4F6; border-radius:16px;">
+            <div class="option-radio" style="width:22px; height:22px; border:2px solid #D5D5E0; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-top:2px; transition:all 0.3s ease;"></div>
+            <div style="flex:1;">
+              <div style="font-size:0.85rem; font-weight:700; color:#0A1628; margin-bottom:4px;">Effective Tax Administration (ETA)</div>
+              <div style="font-size:0.75rem; color:#94A3B8; line-height:1.5;">You can pay in full, but doing so would cause exceptional hardship or would be unfair due to special circumstances (e.g., disability, serious illness).</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Offer Amount -->
+        <div class="stagger-item d4">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Offer Amount</div>
+          <div style="background:white; border-radius:16px; padding:20px; border:1.5px solid #F3F4F6; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            <div style="display:flex; align-items:center; gap:4px;">
+              <span style="font-size:2rem; font-weight:900; color:#CBD5E1;">$</span>
+              <input class="offer-input" type="text" value="33,668" placeholder="0">
+            </div>
+            <div style="font-size:0.72rem; color:#0A1628; margin-top:6px; padding:6px 10px; background:#EBF0FF; border-radius:8px;">
+              <i class="fas fa-calculator" style="font-size:10px; margin-right:3px; color:#2563EB;"></i>
+              <strong>Minimum offer based on your RCP: $33,668</strong>
+            </div>
+            <div style="font-size:0.68rem; color:#94A3B8; margin-top:6px; line-height:1.5;">
+              This amount is pulled from your Reasonable Collection Potential (RCP) analysis on the Results screen. You may offer more but cannot offer less.
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Payment Option -->
+        <div class="stagger-item d5">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Payment Option</div>
+
+          <!-- Lump Sum (selected) -->
+          <div class="payment-option selected" onclick="selectPayment(this)" style="display:flex; gap:14px; padding:18px; background:white; border:1.5px solid #F3F4F6; border-radius:16px; margin-bottom:10px;">
+            <div class="option-radio" style="width:22px; height:22px; border:2px solid #D5D5E0; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-top:2px; transition:all 0.3s ease;">
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span style="font-size:0.88rem; font-weight:700; color:#0A1628;">Lump Sum</span>
+                <span style="display:inline-flex; padding:2px 8px; background:#E6F9EE; border-radius:9999px; font-size:0.6rem; font-weight:700; color:#00A651;">RECOMMENDED</span>
+              </div>
+              <div style="font-size:0.78rem; color:#94A3B8; line-height:1.5;">20% upfront ($1,700), remainder within 5 months of acceptance</div>
+            </div>
+          </div>
+
+          <!-- Periodic Payment -->
+          <div class="payment-option" onclick="selectPayment(this)" style="display:flex; gap:14px; padding:18px; background:white; border:1.5px solid #F3F4F6; border-radius:16px;">
+            <div class="option-radio" style="width:22px; height:22px; border:2px solid #D5D5E0; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-top:2px; transition:all 0.3s ease;">
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:0.88rem; font-weight:700; color:#0A1628; margin-bottom:4px;">Periodic Payment</div>
+              <div style="font-size:0.78rem; color:#94A3B8; line-height:1.5;">Monthly payments over 6-24 months during IRS review</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Low-Income Certification -->
+        <div class="stagger-item d5" style="background:#FFFBEB; border-radius:16px; padding:16px; border:1px solid rgba(245,166,35,0.15);">
+          <div style="display:flex; align-items:flex-start; gap:10px;">
+            <input type="checkbox" id="lowIncomeCert" style="width:20px; height:20px; margin-top:2px; flex-shrink:0; accent-color:#0A1628;">
+            <div>
+              <div style="font-size:0.82rem; font-weight:700; color:#92400E; margin-bottom:4px;">Low-Income Certification</div>
+              <div style="font-size:0.75rem; color:#92400E; line-height:1.5;">
+                If your household income is at or below 250% of the Federal Poverty Level, application fees and initial payments may be waived.
+              </div>
+              <a href="44d-form-656a-income-cert.html" style="display:inline-flex; align-items:center; gap:4px; margin-top:8px; font-size:0.72rem; font-weight:700; color:#2563EB; text-decoration:none;">
+                <i class="fas fa-external-link-alt" style="font-size:9px;"></i>
+                Complete Form 656-A (Income Certification)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms and Conditions (5-year compliance) -->
+        <div class="stagger-item d5" style="background:white; border-radius:16px; padding:16px; border:1.5px solid #F3F4F6;">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Terms &amp; Conditions</div>
+          <div style="display:flex; align-items:flex-start; gap:10px;">
+            <input type="checkbox" id="termsAcceptance" style="width:20px; height:20px; margin-top:2px; flex-shrink:0; accent-color:#0A1628;">
+            <div style="font-size:0.78rem; color:#64748B; line-height:1.6;">
+              I understand that if my offer is accepted, I must remain in full compliance with all tax filing and payment obligations for <strong style="color:#0A1628;">5 years</strong> from the date of acceptance. Failure to comply will default the offer and reinstate the full original balance.
+            </div>
+          </div>
+        </div>
+
+        <!-- Required Companion Form Note -->
+        <div class="stagger-item d6" style="display:flex; align-items:flex-start; gap:10px; padding:14px 16px; background:#EFF4FF; border:1px solid #BFDBFE; border-radius:14px;">
+          <i class="fas fa-file-circle-check" style="font-size:14px; color:#2563EB; flex-shrink:0; margin-top:2px;"></i>
+          <div>
+            <div style="font-size:0.82rem; font-weight:700; color:#0A1628; margin-bottom:4px;">Required Companion Form</div>
+            <div style="font-size:0.75rem; color:#64748B; line-height:1.5;">
+              <strong>Form 433-A(OIC)</strong> (Collection Information Statement) must accompany this form. It will be generated from your financial data.
+            </div>
+            <a href="44c-form-433a-oic.html" style="display:inline-flex; align-items:center; gap:4px; margin-top:6px; font-size:0.72rem; font-weight:700; color:#2563EB; text-decoration:none;">
+              <i class="fas fa-arrow-right" style="font-size:9px;"></i>
+              Review Form 433-A(OIC)
+            </a>
+          </div>
+        </div>
+
+        <!-- Helpful Info Card -->
+        <div class="stagger-item d6">
+          <div class="info-expand" onclick="toggleInfo(this)" style="background:#F5F0FF; border-radius:16px; border:1px solid rgba(124,58,237,0.1); overflow:hidden;">
+            <div style="padding:14px 16px; display:flex; align-items:center; gap:10px;">
+              <div style="width:32px; height:32px; border-radius:10px; background:rgba(124,58,237,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-lightbulb" style="font-size:14px; color:#7C3AED;"></i>
+              </div>
+              <div style="flex:1; font-size:0.82rem; font-weight:600; color:#64748B;">How is the offer amount calculated?</div>
+              <i class="fas fa-chevron-down" style="font-size:10px; color:#CBD5E1; transition:transform 0.3s ease;"></i>
+            </div>
+            <div class="info-content" style="padding:0 16px;">
+              <div style="font-size:0.78rem; color:#94A3B8; line-height:1.6; padding-bottom:14px;">
+                The IRS uses a formula based on your <strong style="color:#64748B;">Reasonable Collection Potential (RCP)</strong>: your assets' equity plus future disposable income. Our AI analyzed your financial data to calculate the lowest defensible offer amount.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="stagger-item d7" style="display:flex; flex-direction:column; gap:12px; padding-top:4px;">
+          <div class="btn-hover" style="padding:16px; background:#00A651; border-radius:9999px; text-align:center; color:white; font-size:0.88rem; font-weight:700; box-shadow:0 1px 2px rgba(0,0,0,0.03);">
+            Continue <i class="fas fa-arrow-right" style="margin-left:6px; font-size:12px;"></i>
+          </div>
+          <div class="btn-hover" style="padding:12px; text-align:center; color:#94A3B8; font-size:0.82rem; font-weight:600;">
+            <i class="fas fa-bookmark" style="margin-right:6px; font-size:11px;"></i> Save & Exit
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='43-resolution-plan.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function selectPayment(el) {
+      // Only toggle among siblings in the Payment Option section
+      const parent = el.parentElement;
+      parent.querySelectorAll('.payment-option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      el.classList.add('selected');
+    }
+
+    function selectBasis(el) {
+      const parent = el.parentElement;
+      parent.querySelectorAll('.payment-option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      el.classList.add('selected');
+    }
+
+    function toggleInfo(el) {
+      const content = el.querySelector('.info-content');
+      const chevron = el.querySelector('.fa-chevron-down');
+      content.classList.toggle('open');
+      if (chevron) chevron.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : '';
+    }
+
+    // Format offer input
+    const offerInput = document.querySelector('.offer-input');
+    if (offerInput) {
+      offerInput.addEventListener('input', function() {
+        let val = this.value.replace(/[^0-9]/g, '');
+        if (val) {
+          this.value = parseInt(val).toLocaleString();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

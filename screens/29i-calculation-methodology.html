@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - How We Calculate</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.18s; }
+    .d4 { animation-delay: 0.24s; }
+    .d5 { animation-delay: 0.30s; }
+    .d6 { animation-delay: 0.36s; }
+    .d7 { animation-delay: 0.42s; }
+    .d8 { animation-delay: 0.48s; }
+    .d9 { animation-delay: 0.54s; }
+
+    .method-section {
+      background: white;
+      border: 1px solid #F1F5F9;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .method-section:hover {
+      border-color: #E2E8F0;
+    }
+
+    .method-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      cursor: pointer;
+      gap: 12px;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+    .method-header:hover {
+      background: #F8FAFC;
+    }
+
+    .method-detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+      padding: 0 16px;
+    }
+    .method-section.open .method-detail {
+      max-height: 600px;
+      padding: 0 16px 16px;
+    }
+
+    .method-chevron {
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    .method-section.open .method-chevron {
+      transform: rotate(180deg);
+    }
+
+    .formula-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: 'DM Sans', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0A1628;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header stagger-item d1">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">How We Calculate</span>
+        <div style="width:40px;"></div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom:24px; gap:12px;">
+
+        <!-- Heading -->
+        <div class="stagger-item d2" style="padding:4px 0 8px;">
+          <div style="font-size:1.15rem; font-weight:800; color:#0A1628; margin-bottom:6px;">How Your Results Are Calculated</div>
+          <div style="font-size:0.82rem; color:#64748B; line-height:1.5;">We use the same methodology and formulas that the IRS uses to evaluate your case.</div>
+        </div>
+
+        <!-- Section 1: RCP Formula -->
+        <div class="method-section stagger-item d3" onclick="toggleSection(this)">
+          <div class="method-header">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:36px; height:36px; border-radius:10px; background:#EEF2FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-calculator" style="font-size:14px; color:#4F46E5;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:700; color:#0A1628;">RCP Formula</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Reasonable Collection Potential</div>
+              </div>
+            </div>
+            <i class="fas fa-chevron-down method-chevron" style="font-size:11px; color:#CBD5E1;"></i>
+          </div>
+          <div class="method-detail">
+            <div class="formula-box" style="margin-bottom:12px;">
+              NRE + Future Income = RCP
+            </div>
+            <p style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">Your <strong>Reasonable Collection Potential (RCP)</strong> is the total amount the IRS believes it can collect. It combines:</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; align-items:flex-start; gap:8px;">
+                <i class="fas fa-circle" style="font-size:5px; color:#4F46E5; margin-top:7px;"></i>
+                <span style="font-size:0.78rem; color:#1F2937; line-height:1.5;"><strong>NRE</strong> (Net Realizable Equity) — what your assets are worth after debts</span>
+              </div>
+              <div style="display:flex; align-items:flex-start; gap:8px;">
+                <i class="fas fa-circle" style="font-size:5px; color:#4F46E5; margin-top:7px;"></i>
+                <span style="font-size:0.78rem; color:#1F2937; line-height:1.5;"><strong>Future Income</strong> — your MDI multiplied by months remaining (12 for lump sum, 24 for periodic)</span>
+              </div>
+            </div>
+            <p style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-top:10px;">Your offer amount must equal or exceed your RCP for the IRS to accept your OIC.</p>
+          </div>
+        </div>
+
+        <!-- Section 2: QSV Explanation -->
+        <div class="method-section stagger-item d4" onclick="toggleSection(this)">
+          <div class="method-header">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:36px; height:36px; border-radius:10px; background:#FFFBEB; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-tag" style="font-size:14px; color:#D97706;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:700; color:#0A1628;">QSV Explanation</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Quick Sale Value</div>
+              </div>
+            </div>
+            <i class="fas fa-chevron-down method-chevron" style="font-size:11px; color:#CBD5E1;"></i>
+          </div>
+          <div class="method-detail">
+            <div class="formula-box" style="margin-bottom:12px;">
+              QSV = FMV x 80%
+            </div>
+            <p style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">The <strong>Quick Sale Value</strong> is 80% of Fair Market Value (FMV). This reflects what an asset would realistically sell for in a forced or quick sale.</p>
+            <div style="font-size:0.72rem; font-weight:600; color:#94A3B8; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;">Asset Types Considered</div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <i class="fas fa-home" style="font-size:11px; color:#D97706;"></i>
+                <span style="font-size:0.78rem; color:#1F2937;">Real estate and property</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <i class="fas fa-car" style="font-size:11px; color:#D97706;"></i>
+                <span style="font-size:0.78rem; color:#1F2937;">Vehicles</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <i class="fas fa-building-columns" style="font-size:11px; color:#D97706;"></i>
+                <span style="font-size:0.78rem; color:#1F2937;">Bank accounts and investments</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <i class="fas fa-piggy-bank" style="font-size:11px; color:#D97706;"></i>
+                <span style="font-size:0.78rem; color:#1F2937;">Retirement accounts (with penalties)</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <i class="fas fa-gem" style="font-size:11px; color:#D97706;"></i>
+                <span style="font-size:0.78rem; color:#1F2937;">Personal property and valuables</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: MDI Calculation -->
+        <div class="method-section stagger-item d5" onclick="toggleSection(this)">
+          <div class="method-header">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:36px; height:36px; border-radius:10px; background:#F5F0FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-money-bill-trend-up" style="font-size:14px; color:#7C3AED;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:700; color:#0A1628;">MDI Calculation</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Monthly Disposable Income</div>
+              </div>
+            </div>
+            <i class="fas fa-chevron-down method-chevron" style="font-size:11px; color:#CBD5E1;"></i>
+          </div>
+          <div class="method-detail">
+            <div class="formula-box" style="margin-bottom:12px;">
+              Income - IRS Allowed Expenses = MDI
+            </div>
+            <p style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">Your <strong>Monthly Disposable Income</strong> is what the IRS considers your ability to pay each month. It uses your gross income minus only the expenses the IRS allows.</p>
+            <p style="font-size:0.78rem; color:#64748B; line-height:1.6;">If MDI is negative or very low, you may qualify for CNC status or a lower OIC offer amount.</p>
+          </div>
+        </div>
+
+        <!-- Section 4: IRS Standards -->
+        <div class="method-section stagger-item d6" onclick="toggleSection(this)">
+          <div class="method-header">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:36px; height:36px; border-radius:10px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-landmark" style="font-size:14px; color:#0A1628;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:700; color:#0A1628;">IRS Standards Used</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Allowable Living Expenses</div>
+              </div>
+            </div>
+            <i class="fas fa-chevron-down method-chevron" style="font-size:11px; color:#CBD5E1;"></i>
+          </div>
+          <div class="method-detail">
+            <p style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:12px;">The IRS sets maximum allowable amounts for living expenses. We use the most current published standards:</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; align-items:flex-start; gap:10px; padding:10px 12px; background:#F8FAFC; border-radius:8px;">
+                <i class="fas fa-utensils" style="font-size:12px; color:#0A1628; margin-top:2px;"></i>
+                <div>
+                  <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">National Standards</div>
+                  <div style="font-size:0.7rem; color:#94A3B8;">Food, clothing, housekeeping, personal care, misc.</div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:flex-start; gap:10px; padding:10px 12px; background:#F8FAFC; border-radius:8px;">
+                <i class="fas fa-house" style="font-size:12px; color:#0A1628; margin-top:2px;"></i>
+                <div>
+                  <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Local Standards</div>
+                  <div style="font-size:0.7rem; color:#94A3B8;">Housing/utilities based on county and family size</div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:flex-start; gap:10px; padding:10px 12px; background:#F8FAFC; border-radius:8px;">
+                <i class="fas fa-heart-pulse" style="font-size:12px; color:#0A1628; margin-top:2px;"></i>
+                <div>
+                  <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Healthcare</div>
+                  <div style="font-size:0.7rem; color:#94A3B8;">Out-of-pocket medical expenses by age</div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:flex-start; gap:10px; padding:10px 12px; background:#F8FAFC; border-radius:8px;">
+                <i class="fas fa-car" style="font-size:12px; color:#0A1628; margin-top:2px;"></i>
+                <div>
+                  <div style="font-size:0.78rem; font-weight:600; color:#0A1628;">Transportation</div>
+                  <div style="font-size:0.7rem; color:#94A3B8;">Vehicle ownership, operating costs by region</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5: CSED Calculation -->
+        <div class="method-section stagger-item d7" onclick="toggleSection(this)">
+          <div class="method-header">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:36px; height:36px; border-radius:10px; background:#FFF0F1; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-clock" style="font-size:14px; color:#E63946;"></i>
+              </div>
+              <div>
+                <div style="font-size:0.85rem; font-weight:700; color:#0A1628;">CSED Calculation</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">Collection Statute Expiration</div>
+              </div>
+            </div>
+            <i class="fas fa-chevron-down method-chevron" style="font-size:11px; color:#CBD5E1;"></i>
+          </div>
+          <div class="method-detail">
+            <div class="formula-box" style="margin-bottom:12px;">
+              Assessment Date + 10 Years + Tolling = CSED
+            </div>
+            <p style="font-size:0.78rem; color:#64748B; line-height:1.6; margin-bottom:10px;">The IRS generally has <strong>10 years from the date of assessment</strong> to collect a tax debt. However, certain actions "toll" (pause) this clock:</p>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <div style="display:flex; align-items:flex-start; gap:8px;">
+                <i class="fas fa-pause" style="font-size:10px; color:#E63946; margin-top:5px;"></i>
+                <span style="font-size:0.78rem; color:#1F2937; line-height:1.5;">Filing an OIC (during review + 30 days)</span>
+              </div>
+              <div style="display:flex; align-items:flex-start; gap:8px;">
+                <i class="fas fa-pause" style="font-size:10px; color:#E63946; margin-top:5px;"></i>
+                <span style="font-size:0.78rem; color:#1F2937; line-height:1.5;">CDP hearing requests</span>
+              </div>
+              <div style="display:flex; align-items:flex-start; gap:8px;">
+                <i class="fas fa-pause" style="font-size:10px; color:#E63946; margin-top:5px;"></i>
+                <span style="font-size:0.78rem; color:#1F2937; line-height:1.5;">Bankruptcy proceedings</span>
+              </div>
+              <div style="display:flex; align-items:flex-start; gap:8px;">
+                <i class="fas fa-pause" style="font-size:10px; color:#E63946; margin-top:5px;"></i>
+                <span style="font-size:0.78rem; color:#1F2937; line-height:1.5;">Time spent living outside the US</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IRS Methodology Reassurance -->
+        <div class="stagger-item d8" style="display:flex; align-items:center; gap:8px; padding:12px 16px; background:#ECFDF5; border-radius:12px;">
+          <i class="fas fa-shield-halved" style="font-size:14px; color:#10B981;"></i>
+          <span style="font-size:0.78rem; color:#065F46; font-weight:500;">This matches the IRS's own methodology</span>
+        </div>
+
+        <!-- CTA -->
+        <div class="stagger-item d9">
+          <button class="btn btn-outline" onclick="window.location.href='expert-bridge.html'" style="font-size:0.88rem; font-weight:700; padding:14px 28px;">
+            <i class="fas fa-user-tie" style="font-size:13px;"></i>
+            Questions? Talk to an Expert
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function toggleSection(item) {
+      document.querySelectorAll('.method-section.open').forEach(el => {
+        if (el !== item) el.classList.remove('open');
+      });
+      item.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

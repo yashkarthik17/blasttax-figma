@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Other Relief Options</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: { 'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)' },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.15s; }
+    .d3 { animation-delay: 0.28s; }
+    .d4 { animation-delay: 0.41s; }
+    .d5 { animation-delay: 0.54s; }
+
+    .relief-card {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .relief-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .relief-card:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .learn-more-link {
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+    .learn-more-link:hover {
+      gap: 8px;
+    }
+
+    .detail-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <div class="screen" style="padding-bottom:0;">
+      <!-- Header -->
+      <div class="screen-header" style="padding:14px 20px 12px;">
+        <div onclick="history.back()" style="width:36px; height:36px; border-radius:12px; background:#F8FAFC; border:1px solid #E2E8F0; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s ease; flex-shrink:0;">
+          <i class="fas fa-arrow-left" style="font-size:14px; color:#64748B;"></i>
+        </div>
+        <div style="flex:1; font-size:0.95rem; font-weight:800; color:#0A1628; text-align:center;">Other Relief Options</div>
+        <div style="width:36px; flex-shrink:0;"></div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 90px; gap: 14px;">
+
+        <!-- Intro text -->
+        <div class="stagger-item d1" style="text-align:center; padding:2px 0 6px;">
+          <div style="font-size:0.82rem; color:#64748B; line-height:1.5;">
+            Beyond standard payment plans and offers, these relief options may apply to your situation.
+          </div>
+        </div>
+
+        <!-- Card 1: Currently Not Collectible -->
+        <div class="stagger-item d2 relief-card" style="background:white; border:1px solid #E2E8F0; border-radius:18px; padding:18px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); position:relative; overflow:hidden;">
+          <!-- Accent top bar -->
+          <div style="position:absolute; top:0; left:0; right:0; height:3px; background: #D97706;"></div>
+
+          <div style="display:flex; align-items:flex-start; gap:14px;">
+            <div style="width:44px; height:44px; border-radius:14px; background:#FEF3C7; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-pause-circle" style="font-size:20px; color:#D97706;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <div style="font-size:0.92rem; font-weight:800; color:#0A1628;">Currently Not Collectible</div>
+              </div>
+              <div style="font-size:0.78rem; color:#64748B; line-height:1.55; margin-bottom:12px;">
+                Temporarily stop all IRS collection activity. The IRS acknowledges you cannot afford to pay and suspends enforcement actions like levies and garnishments.
+              </div>
+
+              <!-- Details -->
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+                <div class="detail-tag" style="background:#FFFBEB; color:#92400E;">
+                  <i class="fas fa-coins" style="font-size:8px;"></i> MDI $0 requirement
+                </div>
+                <div class="detail-tag" style="background:#FFFBEB; color:#92400E;">
+                  <i class="fas fa-file-lines" style="font-size:8px;"></i> Form 433-F
+                </div>
+                <div class="detail-tag" style="background:#FFFBEB; color:#92400E;">
+                  <i class="fas fa-clock" style="font-size:8px;"></i> Debt continues accruing
+                </div>
+              </div>
+
+              <!-- Learn More -->
+              <div class="learn-more-link" style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; font-weight:700; color:#D97706; cursor:pointer;">
+                Learn More <i class="fas fa-arrow-right" style="font-size:10px;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Innocent Spouse Relief -->
+        <div class="stagger-item d3 relief-card" style="background:white; border:1px solid #E2E8F0; border-radius:18px; padding:18px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); position:relative; overflow:hidden;">
+          <div style="position:absolute; top:0; left:0; right:0; height:3px; background: #E63946;"></div>
+
+          <div style="display:flex; align-items:flex-start; gap:14px;">
+            <div style="width:44px; height:44px; border-radius:14px; background:#FFF0F1; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-shield-halved" style="font-size:20px; color:#E63946;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <div style="font-size:0.92rem; font-weight:800; color:#0A1628;">Innocent Spouse Relief</div>
+              </div>
+              <div style="font-size:0.78rem; color:#64748B; line-height:1.55; margin-bottom:12px;">
+                If your spouse (or former spouse) improperly reported items or omitted items on a joint return, you may be relieved of responsibility for the tax, interest, and penalties.
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+                <div class="detail-tag" style="background:#FFF0F1; color:#9F1239;">
+                  <i class="fas fa-file-signature" style="font-size:8px;"></i> Form 8857
+                </div>
+                <div class="detail-tag" style="background:#FFF0F1; color:#9F1239;">
+                  <i class="fas fa-list-ol" style="font-size:8px;"></i> 3 types available
+                </div>
+                <div class="detail-tag" style="background:#FFF0F1; color:#9F1239;">
+                  <i class="fas fa-calendar" style="font-size:8px;"></i> 2-year filing deadline
+                </div>
+              </div>
+
+              <div class="learn-more-link" style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; font-weight:700; color:#E63946; cursor:pointer;">
+                Learn More <i class="fas fa-arrow-right" style="font-size:10px;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: CDP Hearing -->
+        <div class="stagger-item d4 relief-card" style="background:white; border:1px solid #E2E8F0; border-radius:18px; padding:18px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); position:relative; overflow:hidden;">
+          <div style="position:absolute; top:0; left:0; right:0; height:3px; background: #4F46E5;"></div>
+
+          <div style="display:flex; align-items:flex-start; gap:14px;">
+            <div style="width:44px; height:44px; border-radius:14px; background:#EEF2FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-gavel" style="font-size:20px; color:#4F46E5;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <div style="font-size:0.92rem; font-weight:800; color:#0A1628;">CDP Hearing</div>
+              </div>
+              <div style="font-size:0.78rem; color:#64748B; line-height:1.55; margin-bottom:12px;">
+                A Collection Due Process hearing gives you the right to challenge IRS collection actions. It pauses enforcement while your case is reviewed by an independent appeals officer.
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+                <div class="detail-tag" style="background:#EEF2FF; color:#3730A3;">
+                  <i class="fas fa-file-lines" style="font-size:8px;"></i> Form 12153
+                </div>
+                <div class="detail-tag" style="background:#EEF2FF; color:#3730A3;">
+                  <i class="fas fa-clock" style="font-size:8px;"></i> Within 30 days of notice
+                </div>
+                <div class="detail-tag" style="background:#EEF2FF; color:#3730A3;">
+                  <i class="fas fa-ban" style="font-size:8px;"></i> Stops levies
+                </div>
+              </div>
+
+              <div class="learn-more-link" style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; font-weight:700; color:#4F46E5; cursor:pointer;">
+                Learn More <i class="fas fa-arrow-right" style="font-size:10px;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Bankruptcy Discharge -->
+        <div class="stagger-item d5 relief-card" style="background:white; border:1px solid #E2E8F0; border-radius:18px; padding:18px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); position:relative; overflow:hidden;">
+          <div style="position:absolute; top:0; left:0; right:0; height:3px; background: #6B7280;"></div>
+
+          <div style="display:flex; align-items:flex-start; gap:14px;">
+            <div style="width:44px; height:44px; border-radius:14px; background:#F3F4F6; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-scale-balanced" style="font-size:20px; color:#6B7280;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <div style="font-size:0.92rem; font-weight:800; color:#0A1628;">Bankruptcy Discharge</div>
+              </div>
+              <div style="font-size:0.78rem; color:#64748B; line-height:1.55; margin-bottom:12px;">
+                In certain circumstances, tax debts can be discharged through Chapter 7 bankruptcy. Strict timing rules must be met before the debt qualifies for discharge.
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+                <div class="detail-tag" style="background:#F3F4F6; color:#374151;">
+                  <i class="fas fa-calendar-days" style="font-size:8px;"></i> 3-year rule
+                </div>
+                <div class="detail-tag" style="background:#F3F4F6; color:#374151;">
+                  <i class="fas fa-calendar-check" style="font-size:8px;"></i> 2-year rule
+                </div>
+                <div class="detail-tag" style="background:#F3F4F6; color:#374151;">
+                  <i class="fas fa-hourglass-end" style="font-size:8px;"></i> 240-day rule
+                </div>
+              </div>
+
+              <div class="learn-more-link" style="display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; font-weight:700; color:#6B7280; cursor:pointer;">
+                Learn More <i class="fas fa-arrow-right" style="font-size:10px;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+        <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>
+</body>
+</html>

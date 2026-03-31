@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax Prototype — Screen Navigator</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-blue:       #0A1628;
+      --brand-blue-dark:  #060D17;
+      --brand-blue-vivid: #2563EB;
+      --brand-blue-light: #EFF4FF;
+      --brand-red:        #E63946;
+      --brand-red-light:  #FFF0F1;
+      --brand-green:      #00A651;
+      --brand-green-dark: #008C44;
+      --brand-green-light:#ECFDF5;
+      --color-success:    #10B981;
+      --color-warning:    #F59E0B;
+      --color-danger:     #EF4444;
+      --color-info:       #6366F1;
+      --color-muted:      #64748B;
+      --color-muted-light:#94A3B8;
+      --color-placeholder:#CBD5E1;
+      --color-border:     #F1F5F9;
+      --color-border-strong:#E2E8F0;
+      --color-surface:    #FFFFFF;
+      --color-surface-alt:#F8FAFC;
+      --color-text:       #1E293B;
+      --color-foreground: #0A1628;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+      --shadow-xs: 0 1px 2px rgba(10,22,40,0.04);
+      --shadow-sm: 0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04);
+      --shadow-md: 0 4px 6px -1px rgba(10,22,40,0.06), 0 2px 4px -2px rgba(10,22,40,0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(10,22,40,0.08), 0 4px 6px -4px rgba(10,22,40,0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      background: #F1F5F9;
+      color: var(--color-text);
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+
+    /* ── PHONE FRAME ── */
+    .phone-frame {
+      width: 393px;
+      min-width: 393px;
+      max-width: 393px;
+      height: 852px;
+      min-height: 852px;
+      max-height: 852px;
+      background: #FFFFFF;
+      border-radius: 44px;
+      overflow: hidden;
+      position: relative;
+      border: 8px solid var(--brand-blue);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Notch */
+    .phone-frame::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 126px; height: 28px;
+      background: var(--brand-blue);
+      border-radius: 0 0 18px 18px;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* ── STATUS BAR ── */
+    .phone-status-bar {
+      height: 54px;
+      min-height: 54px;
+      padding: 16px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1F2937;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 51;
+      background: #FFFFFF;
+    }
+
+    .phone-status-icons {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    /* ── MAIN SCROLL AREA ── */
+    .screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      min-height: 0;
+    }
+
+    .screen::-webkit-scrollbar { width: 0; }
+
+    .screen-content {
+      flex: 1;
+      padding: 0 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ── HEADER / BRANDING ── */
+    .nav-header {
+      padding: 8px 8px 12px;
+      text-align: center;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .nav-logo .blast { color: var(--brand-red); }
+    .nav-logo .tax { color: var(--brand-blue); }
+
+    .nav-subtitle {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--color-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    .total-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 14px;
+      background: var(--brand-blue);
+      color: white;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── SEARCH ── */
+    .search-bar {
+      position: relative;
+      margin: 0 0 4px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-foreground);
+      outline: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .search-bar input:focus {
+      border-color: var(--brand-blue-vivid);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+      background: white;
+    }
+    .search-bar input::placeholder { color: var(--color-placeholder); font-weight: 400; }
+
+    .search-bar i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--color-muted-light);
+      pointer-events: none;
+    }
+
+    .search-count {
+      font-size: 0.65rem;
+      color: var(--color-muted-light);
+      text-align: right;
+      padding: 2px 4px 0;
+      font-weight: 500;
+      min-height: 16px;
+    }
+
+    /* ── CONTROLS ── */
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .ctrl-btn {
+      flex: 1;
+      padding: 7px 0;
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--color-muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 150ms ease;
+    }
+    .ctrl-btn:hover { background: var(--brand-blue-light); color: var(--brand-blue); border-color: var(--brand-blue-vivid); }
+    .ctrl-btn:active { transform: scale(0.97); }
+
+    /* ── ACCORDION SECTION ── */
+    .section {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      background: white;
+      transition: box-shadow 200ms ease;
+    }
+    .section:hover { box-shadow: var(--shadow-sm); }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 150ms ease;
+    }
+    .section-header:hover { background: var(--color-surface-alt); }
+
+    .section-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      flex: 1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-foreground);
+      line-height: 1.3;
+    }
+
+    .section-count {
+      padding: 2px 8px;
+      background: var(--color-surface-alt);
+      border-radius: var(--radius-full);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--color-muted);
+      flex-shrink: 0;
+    }
+
+    .section-chevron {
+      font-size: 12px;
+      color: var(--color-muted-light);
+      transition: transform 250ms cubic-bezier(0.4,0,0.2,1);
+      flex-shrink: 0;
+    }
+
+    .section.open .section-chevron { transform: rotate(180deg); }
+
+    .section-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 350ms cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .section.open .section-body {
+      max-height: 5000px;
+    }
+
+    .section-body-inner {
+      padding: 0 10px 10px;
+    }
+
+    /* ── SCREEN LINK ── */
+    .screen-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--color-text);
+      transition: background 150ms ease, transform 100ms ease;
+      border: 1px solid transparent;
+    }
+    .screen-link:hover {
+      background: var(--color-surface-alt);
+      border-color: var(--color-border);
+    }
+    .screen-link:active { transform: scale(0.98); }
+
+    .screen-link-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      background: var(--color-surface-alt);
+      color: var(--color-muted);
+    }
+
+    .screen-link-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .screen-link-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-foreground);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .screen-link-file {
+      font-size: 0.6rem;
+      color: var(--color-muted-light);
+      font-weight: 500;
+      font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge-new {
+      padding: 2px 7px;
+      background: var(--brand-green-light);
+      color: var(--brand-green);
+      border-radius: var(--radius-full);
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .badge-updated {
+      padding: 2px 7px;
+      background: var(--brand-blue-light);
+      color: var(--brand-blue-vivid);
+      border-radius: var(--radius-full);
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .badge-existing {
+      display: none;
+    }
+
+    /* ── NO RESULTS ── */
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--color-muted-light);
+    }
+    .no-results i { font-size: 28px; margin-bottom: 12px; display: block; }
+    .no-results .nr-text { font-size: 0.82rem; font-weight: 600; }
+    .no-results .nr-sub { font-size: 0.7rem; margin-top: 4px; }
+
+    /* ── FADE IN ANIMATION ── */
+    .section {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.4s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* stagger delays */
+    .section:nth-child(1)  { animation-delay: 0.02s; }
+    .section:nth-child(2)  { animation-delay: 0.04s; }
+    .section:nth-child(3)  { animation-delay: 0.06s; }
+    .section:nth-child(4)  { animation-delay: 0.08s; }
+    .section:nth-child(5)  { animation-delay: 0.10s; }
+    .section:nth-child(6)  { animation-delay: 0.12s; }
+    .section:nth-child(7)  { animation-delay: 0.14s; }
+    .section:nth-child(8)  { animation-delay: 0.16s; }
+    .section:nth-child(9)  { animation-delay: 0.18s; }
+    .section:nth-child(10) { animation-delay: 0.20s; }
+    .section:nth-child(11) { animation-delay: 0.22s; }
+    .section:nth-child(12) { animation-delay: 0.24s; }
+    .section:nth-child(13) { animation-delay: 0.26s; }
+    .section:nth-child(14) { animation-delay: 0.28s; }
+    .section:nth-child(15) { animation-delay: 0.30s; }
+    .section:nth-child(16) { animation-delay: 0.32s; }
+    .section:nth-child(17) { animation-delay: 0.34s; }
+
+    /* ── SECTION COLOR THEMES ── */
+    .theme-auth .section-icon    { background: #EEF2FF; color: #4F46E5; }
+    .theme-main .section-icon    { background: #EFF4FF; color: #0A1628; }
+    .theme-pq .section-icon      { background: #FFF7ED; color: #EA580C; }
+    .theme-data .section-icon    { background: #F0FDFA; color: #0D9488; }
+    .theme-biz .section-icon     { background: #FDF4FF; color: #A855F7; }
+    .theme-results .section-icon { background: #FEF2F2; color: #DC2626; }
+    .theme-forms .section-icon   { background: #FFFBEB; color: #D97706; }
+    .theme-tfrp .section-icon    { background: #FFF0F1; color: #E63946; }
+    .theme-submit .section-icon  { background: #ECFDF5; color: #059669; }
+    .theme-expert .section-icon  { background: #EFF6FF; color: #2563EB; }
+    .theme-billing .section-icon { background: #F5F3FF; color: #7C3AED; }
+    .theme-account .section-icon { background: #F0F9FF; color: #0284C7; }
+    .theme-support .section-icon { background: #FEFCE8; color: #CA8A04; }
+    .theme-notif .section-icon   { background: #FFF1F2; color: #E11D48; }
+    .theme-error .section-icon   { background: #FEF2F2; color: #B91C1C; }
+    .theme-tax .section-icon     { background: #F0FDF4; color: #16A34A; }
+    .theme-cases .section-icon   { background: #FAF5FF; color: #9333EA; }
+
+    /* Highlighted link icon in section theme color */
+    .theme-auth .screen-link-icon    { background: #EEF2FF; color: #6366F1; }
+    .theme-main .screen-link-icon    { background: #EFF4FF; color: #2563EB; }
+    .theme-pq .screen-link-icon      { background: #FFF7ED; color: #EA580C; }
+    .theme-data .screen-link-icon    { background: #F0FDFA; color: #0D9488; }
+    .theme-biz .screen-link-icon     { background: #FDF4FF; color: #A855F7; }
+    .theme-results .screen-link-icon { background: #FEF2F2; color: #DC2626; }
+    .theme-forms .screen-link-icon   { background: #FFFBEB; color: #D97706; }
+    .theme-tfrp .screen-link-icon    { background: #FFF0F1; color: #E63946; }
+    .theme-submit .screen-link-icon  { background: #ECFDF5; color: #059669; }
+    .theme-expert .screen-link-icon  { background: #EFF6FF; color: #2563EB; }
+    .theme-billing .screen-link-icon { background: #F5F3FF; color: #7C3AED; }
+    .theme-account .screen-link-icon { background: #F0F9FF; color: #0284C7; }
+    .theme-support .screen-link-icon { background: #FEFCE8; color: #CA8A04; }
+    .theme-notif .screen-link-icon   { background: #FFF1F2; color: #E11D48; }
+    .theme-error .screen-link-icon   { background: #FEF2F2; color: #B91C1C; }
+    .theme-tax .screen-link-icon     { background: #F0FDF4; color: #16A34A; }
+    .theme-cases .screen-link-icon   { background: #FAF5FF; color: #9333EA; }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen">
+      <div class="screen-content">
+
+        <!-- Branding -->
+        <div class="nav-header">
+          <div class="nav-logo"><span class="blast">Blast</span><span class="tax">Tax</span></div>
+          <div class="nav-subtitle">Prototype Navigator</div>
+          <div class="total-count">
+            <i class="fas fa-layer-group" style="font-size:10px;"></i>
+            <span id="totalCount">0</span> screens
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-bar">
+          <i class="fas fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search screens..." autocomplete="off">
+        </div>
+        <div class="search-count" id="searchCount"></div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <button class="ctrl-btn" id="expandAll" onclick="toggleAll(true)">
+            <i class="fas fa-angles-down" style="margin-right:4px; font-size:10px;"></i>Expand All
+          </button>
+          <button class="ctrl-btn" id="collapseAll" onclick="toggleAll(false)">
+            <i class="fas fa-angles-up" style="margin-right:4px; font-size:10px;"></i>Collapse All
+          </button>
+        </div>
+
+        <!-- Sections Container -->
+        <div id="sectionsContainer">
+
+          <!-- ============================================================ -->
+          <!-- 1. AUTHENTICATION & ONBOARDING -->
+          <!-- ============================================================ -->
+          <div class="section theme-auth" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-fingerprint"></i></div>
+              <div class="section-title">Authentication & Onboarding</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/01-splash.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-bolt"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Splash Screen</div>
+                    <div class="screen-link-file">01-splash.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/02-login.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-right-to-bracket"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Login</div>
+                    <div class="screen-link-file">02-login.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/02b-register.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-user-plus"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Register</div>
+                    <div class="screen-link-file">02b-register.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/02c-email-verify.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-envelope-circle-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Email Verify</div>
+                    <div class="screen-link-file">02c-email-verify.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/02d-password-reset.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-key"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Password Reset</div>
+                    <div class="screen-link-file">02d-password-reset.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/03-onboarding-welcome.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hand-wave"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Welcome</div>
+                    <div class="screen-link-file">03-onboarding-welcome.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/04-onboarding-situation.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-clipboard-question"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Situation</div>
+                    <div class="screen-link-file">04-onboarding-situation.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/05-onboarding-name.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-user"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Name</div>
+                    <div class="screen-link-file">05-onboarding-name.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/06-onboarding-dob.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-cake-candles"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Date of Birth</div>
+                    <div class="screen-link-file">06-onboarding-dob.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/07-onboarding-email.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-envelope"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Email</div>
+                    <div class="screen-link-file">07-onboarding-email.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/08-onboarding-filing.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-invoice"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Filing Status</div>
+                    <div class="screen-link-file">08-onboarding-filing.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/08b-onboarding-spouse.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-heart"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Spouse</div>
+                    <div class="screen-link-file">08b-onboarding-spouse.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/08c-onboarding-dependents.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-children"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Dependents</div>
+                    <div class="screen-link-file">08c-onboarding-dependents.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/08d-onboarding-income.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-money-bill-wave"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Income</div>
+                    <div class="screen-link-file">08d-onboarding-income.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/08e-onboarding-business.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-briefcase"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Business</div>
+                    <div class="screen-link-file">08e-onboarding-business.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/09-onboarding-address.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-location-dot"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Address</div>
+                    <div class="screen-link-file">09-onboarding-address.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/09b-onboarding-complete.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-circle-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Onboarding: Complete</div>
+                    <div class="screen-link-file">09b-onboarding-complete.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 2. MAIN APP -->
+          <!-- ============================================================ -->
+          <div class="section theme-main" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-house"></i></div>
+              <div class="section-title">Main App</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/10-dashboard.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-gauge-high"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Dashboard</div>
+                    <div class="screen-link-file">10-dashboard.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/10-dashboard-empty.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-gauge"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Dashboard (Empty State)</div>
+                    <div class="screen-link-file">10-dashboard-empty.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/11-resolution-center.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-scale-balanced"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Resolution Center</div>
+                    <div class="screen-link-file">11-resolution-center.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/11b-notice-decoder.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-envelope-open-text"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">IRS Notice Decoder</div>
+                    <div class="screen-link-file">11b-notice-decoder.html</div>
+                  </div>
+                  <span class="badge-new">NEW</span>
+                </a>
+                <a class="screen-link" href="screens/12-ai-chat.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-sparkles"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">AI Chat</div>
+                    <div class="screen-link-file">12-ai-chat.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/13-learn.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-graduation-cap"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Learn</div>
+                    <div class="screen-link-file">13-learn.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/13b-learn-article.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-newspaper"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Learn Article</div>
+                    <div class="screen-link-file">13b-learn-article.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 3. ANALYSIS -- PRE-QUALIFIER (Individual) -->
+          <!-- ============================================================ -->
+          <div class="section theme-pq" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-clipboard-check"></i></div>
+              <div class="section-title">Analysis: Pre-Qualifier</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/23-analysis-type.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-list-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Analysis Type</div>
+                    <div class="screen-link-file">23-analysis-type.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/24-analysis-welcome.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hand-wave"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Analysis Welcome</div>
+                    <div class="screen-link-file">24-analysis-welcome.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-01-returns-filed.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-1"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 1: Returns Filed</div>
+                    <div class="screen-link-file">25-pq-01-returns-filed.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-02-bankruptcy.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-2"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 2: Bankruptcy</div>
+                    <div class="screen-link-file">25-pq-02-bankruptcy.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-03-estimated-payments.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-3"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 3: Estimated Payments</div>
+                    <div class="screen-link-file">25-pq-03-estimated-payments.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-04-audit.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-4"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 4: Audit</div>
+                    <div class="screen-link-file">25-pq-04-audit.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-05-existing-ia.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-5"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 5: Existing IA</div>
+                    <div class="screen-link-file">25-pq-05-existing-ia.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-06-pending-oic.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-6"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 6: Pending OIC</div>
+                    <div class="screen-link-file">25-pq-06-pending-oic.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-07-penalties.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-7"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 7: Penalties</div>
+                    <div class="screen-link-file">25-pq-07-penalties.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-08-cnc-status.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-8"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 8: CNC Status</div>
+                    <div class="screen-link-file">25-pq-08-cnc-status.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-09-nftl.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-9"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 9: NFTL</div>
+                    <div class="screen-link-file">25-pq-09-nftl.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-10-levy-notice.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hashtag"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 10: Levy Notice</div>
+                    <div class="screen-link-file">25-pq-10-levy-notice.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-11-active-garnishment.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hashtag"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 11: Active Garnishment</div>
+                    <div class="screen-link-file">25-pq-11-active-garnishment.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-12-bank-levy.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hashtag"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 12: Bank Levy</div>
+                    <div class="screen-link-file">25-pq-12-bank-levy.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-13-us-citizen.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hashtag"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 13: US Citizen</div>
+                    <div class="screen-link-file">25-pq-13-us-citizen.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-14-living-abroad.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hashtag"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 14: Living Abroad</div>
+                    <div class="screen-link-file">25-pq-14-living-abroad.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-15-asset-transfers.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hashtag"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 15: Asset Transfers</div>
+                    <div class="screen-link-file">25-pq-15-asset-transfers.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-pq-16-state-returns.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hashtag"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">PQ 16: State Returns</div>
+                    <div class="screen-link-file">25-pq-16-state-returns.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25-screening.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-filter"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Screening</div>
+                    <div class="screen-link-file">25-screening.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25b-screening-result.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-chart-pie"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Screening Result</div>
+                    <div class="screen-link-file">25b-screening-result.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25i-personal-info.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-id-card"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Personal Info</div>
+                    <div class="screen-link-file">25i-personal-info.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25j-employment-info.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-building"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Employment Info</div>
+                    <div class="screen-link-file">25j-employment-info.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25d-household-info.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-house-chimney-user"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Household Info</div>
+                    <div class="screen-link-file">25d-household-info.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25e-transcript-upload.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Transcript Upload</div>
+                    <div class="screen-link-file">25e-transcript-upload.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25f-compliance-check.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-shield-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Compliance Check</div>
+                    <div class="screen-link-file">25f-compliance-check.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25h-situation-screening.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Situation Screening</div>
+                    <div class="screen-link-file">25h-situation-screening.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25c-penalty-screening.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Penalty Screening</div>
+                    <div class="screen-link-file">25c-penalty-screening.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 4. ANALYSIS -- DATA COLLECTION -->
+          <!-- ============================================================ -->
+          <div class="section theme-data" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-database"></i></div>
+              <div class="section-title">Analysis: Data Collection</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/26-case-info.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-lines"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Case Info</div>
+                    <div class="screen-link-file">26-case-info.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/26b-case-info-review.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-circle-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Case Info Review</div>
+                    <div class="screen-link-file">26b-case-info-review.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/27-asset-00-overview.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-layer-group"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Asset Overview</div>
+                    <div class="screen-link-file">27-asset-00-overview.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/27-asset-01-bank-accounts.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-building-columns"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Asset 1: Bank Accounts</div>
+                    <div class="screen-link-file">27-asset-01-bank-accounts.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/27-asset-02-investments.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-chart-line"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Asset 2: Investments</div>
+                    <div class="screen-link-file">27-asset-02-investments.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/27-asset-03-retirement.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-piggy-bank"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Asset 3: Retirement</div>
+                    <div class="screen-link-file">27-asset-03-retirement.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/27-asset-04-real-estate.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-house"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Asset 4: Real Estate</div>
+                    <div class="screen-link-file">27-asset-04-real-estate.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/27-asset-05-vehicles.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-car"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Asset 5: Vehicles</div>
+                    <div class="screen-link-file">27-asset-05-vehicles.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/27-asset-06-life-insurance.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-shield-heart"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Asset 6: Life Insurance</div>
+                    <div class="screen-link-file">27-asset-06-life-insurance.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/27-asset-07-crypto.html" data-screen>
+                  <div class="screen-link-icon"><i class="fab fa-bitcoin"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Asset 7: Crypto</div>
+                    <div class="screen-link-file">27-asset-07-crypto.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/27-asset-08-other.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-ellipsis"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Asset 8: Other Assets</div>
+                    <div class="screen-link-file">27-asset-08-other.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/27-assets.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-coins"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Assets Summary</div>
+                    <div class="screen-link-file">27-assets.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/28-income-expenses.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-receipt"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Income & Expenses</div>
+                    <div class="screen-link-file">28-income-expenses.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/30-csed-review.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hourglass-half"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">CSED Review</div>
+                    <div class="screen-link-file">30-csed-review.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/41-final-verification.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-clipboard-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Final Verification</div>
+                    <div class="screen-link-file">41-final-verification.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/42-analysis-processing.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-gear fa-spin"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Analysis Processing</div>
+                    <div class="screen-link-file">42-analysis-processing.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/42b-analysis-error.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-circle-xmark"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Analysis Error</div>
+                    <div class="screen-link-file">42b-analysis-error.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 5. ANALYSIS -- BUSINESS TRACK -->
+          <!-- ============================================================ -->
+          <div class="section theme-biz" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-building"></i></div>
+              <div class="section-title">Analysis: Business Track</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/25g-business-screening.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-magnifying-glass-dollar"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Business Screening</div>
+                    <div class="screen-link-file">25g-business-screening.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25g2-business-entity-type.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-sitemap"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Business Entity Type</div>
+                    <div class="screen-link-file">25g2-business-entity-type.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25g3-business-compliance.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-list-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Business Compliance</div>
+                    <div class="screen-link-file">25g3-business-compliance.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25g4-deposit-compliance.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-money-check-dollar"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Deposit Compliance</div>
+                    <div class="screen-link-file">25g4-deposit-compliance.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/25g5-trust-fund-split.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-split"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Trust Fund Split</div>
+                    <div class="screen-link-file">25g5-trust-fund-split.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/26b2-business-case-info.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Business Case Info</div>
+                    <div class="screen-link-file">26b2-business-case-info.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/28b-business-income-expenses.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-chart-bar"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Business Income & Expenses</div>
+                    <div class="screen-link-file">28b-business-income-expenses.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/29b3-business-rcp.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-calculator"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Business RCP</div>
+                    <div class="screen-link-file">29b3-business-rcp.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/29b4-business-results.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-chart-column"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Business Results</div>
+                    <div class="screen-link-file">29b4-business-results.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/43b-resolution-plan-business.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-map"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Business Resolution Plan</div>
+                    <div class="screen-link-file">43b-resolution-plan-business.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 6. RESULTS & RESOLUTION DETAILS -->
+          <!-- ============================================================ -->
+          <div class="section theme-results" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-chart-pie"></i></div>
+              <div class="section-title">Results & Resolution Details</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/29-results.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-trophy"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Results</div>
+                    <div class="screen-link-file">29-results.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/29b-resolution-detail-ia.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-handshake"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">IA Detail</div>
+                    <div class="screen-link-file">29b-resolution-detail-ia.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/29b2-individual-rcp.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-calculator"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Individual RCP Calculator</div>
+                    <div class="screen-link-file">29b2-individual-rcp.html</div>
+                  </div>
+                  <span class="badge-new">NEW</span>
+                </a>
+                <a class="screen-link" href="screens/29c-resolution-detail-oic.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">OIC Detail</div>
+                    <div class="screen-link-file">29c-resolution-detail-oic.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/29e-resolution-detail-cnc.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-pause-circle"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">CNC Detail</div>
+                    <div class="screen-link-file">29e-resolution-detail-cnc.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/29f-resolution-detail-penalty.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-gavel"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Penalty Abatement Detail</div>
+                    <div class="screen-link-file">29f-resolution-detail-penalty.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/29d-resolution-compare.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-code-compare"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Resolution Compare</div>
+                    <div class="screen-link-file">29d-resolution-compare.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/29g-strategic-plays.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-chess"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Strategic Plays</div>
+                    <div class="screen-link-file">29g-strategic-plays.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/29h-compatibility-matrix.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-table-cells"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Compatibility Matrix</div>
+                    <div class="screen-link-file">29h-compatibility-matrix.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/43-resolution-plan.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-route"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Resolution Plan</div>
+                    <div class="screen-link-file">43-resolution-plan.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/29i-calculation-methodology.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-square-root-variable"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Calculation Methodology</div>
+                    <div class="screen-link-file">29i-calculation-methodology.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 7. IRS FORMS -->
+          <!-- ============================================================ -->
+          <div class="section theme-forms" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-file-signature"></i></div>
+              <div class="section-title">IRS Forms</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/44-form-656.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-contract"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 656 (OIC Application)</div>
+                    <div class="screen-link-file">44-form-656.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/44b-form-656l.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-contract"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 656-L (Lump Sum)</div>
+                    <div class="screen-link-file">44b-form-656l.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/44d-form-656a-income-cert.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-contract"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 656-A (Income Cert)</div>
+                    <div class="screen-link-file">44d-form-656a-income-cert.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/44e-form-433a.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-lines"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 433-A — Collection Info Statement</div>
+                    <div class="screen-link-file">44e-form-433a.html</div>
+                  </div>
+                  <span class="badge-new">NEW</span>
+                </a>
+                <a class="screen-link" href="screens/44c-form-433a-oic.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-lines"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 433-A (OIC)</div>
+                    <div class="screen-link-file">44c-form-433a-oic.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/37c-form-433f.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-lines"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 433-F</div>
+                    <div class="screen-link-file">37c-form-433f.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/37d-spouse-relief-hub.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-people-arrows"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Spouse Relief Hub</div>
+                    <div class="screen-link-file">37d-spouse-relief-hub.html</div>
+                  </div>
+                  <span class="badge-new">NEW</span>
+                </a>
+                <a class="screen-link" href="screens/45b-form-433b.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-lines"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 433-B</div>
+                    <div class="screen-link-file">45b-form-433b.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/45-form-9465.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 9465 (IA Request)</div>
+                    <div class="screen-link-file">45-form-9465.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/46-form-843.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-circle-minus"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 843 (Refund/Abatement)</div>
+                    <div class="screen-link-file">46-form-843.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/36b-form-8857.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-user-shield"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 8857 (Innocent Spouse)</div>
+                    <div class="screen-link-file">36b-form-8857.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/36c-form-12153.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-gavel"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 12153 (CDP Hearing)</div>
+                    <div class="screen-link-file">36c-form-12153.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/33b-form-2848-education.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-user-tie"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 2848 Education (POA)</div>
+                    <div class="screen-link-file">33b-form-2848-education.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/33d-form-8821.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-shield"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 8821 — Tax Info Authorization</div>
+                    <div class="screen-link-file">33d-form-8821.html</div>
+                  </div>
+                  <span class="badge-new">NEW</span>
+                </a>
+                <a class="screen-link" href="screens/40-foundational-datl.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-landmark"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">DATL (Foundational)</div>
+                    <div class="screen-link-file">40-foundational-datl.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 8. PENALTY ABATEMENT & RELIEF -->
+          <!-- ============================================================ -->
+          <div class="section theme-tfrp" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-shield-halved"></i></div>
+              <div class="section-title">Penalty Abatement & Relief</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/36-penalty-abatement.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-gavel"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Penalty Abatement</div>
+                    <div class="screen-link-file">36-penalty-abatement.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/36d-penalty-statutory.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-scale-balanced"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Penalty: Statutory Exception</div>
+                    <div class="screen-link-file">36d-penalty-statutory.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/36e-penalty-admin-waiver.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-pen"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Penalty: Admin Waiver</div>
+                    <div class="screen-link-file">36e-penalty-admin-waiver.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/36f-penalty-disaster.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-cloud-bolt"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Penalty: Disaster Relief</div>
+                    <div class="screen-link-file">36f-penalty-disaster.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/36g-penalty-combat-zone.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-helmet-battle"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Penalty: Combat Zone</div>
+                    <div class="screen-link-file">36g-penalty-combat-zone.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/36h-penalty-irs-error.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-bug"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Penalty: IRS Error</div>
+                    <div class="screen-link-file">36h-penalty-irs-error.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/37-other-relief.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Other Relief Options</div>
+                    <div class="screen-link-file">37-other-relief.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/37b-cnc-guidance.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-compass"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">CNC Guidance</div>
+                    <div class="screen-link-file">37b-cnc-guidance.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 9. TFRP & EDGE CASES -->
+          <!-- ============================================================ -->
+          <div class="section theme-tfrp" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-exclamation-triangle"></i></div>
+              <div class="section-title">TFRP & Edge Cases</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/70-tfrp-detail.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-shield"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">TFRP Detail</div>
+                    <div class="screen-link-file">70-tfrp-detail.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/70b-responsible-persons.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-users"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Responsible Persons</div>
+                    <div class="screen-link-file">70b-responsible-persons.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/70c-form-4180-prep.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-pen"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Form 4180 Prep</div>
+                    <div class="screen-link-file">70c-form-4180-prep.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/70d-tfrp-assessment.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-chart-simple"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">TFRP Assessment</div>
+                    <div class="screen-link-file">70d-tfrp-assessment.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/70e-payment-designation.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-money-check-dollar"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Payment Designation (TFRP)</div>
+                    <div class="screen-link-file">70e-payment-designation.html</div>
+                  </div>
+                  <span class="badge-new">NEW</span>
+                </a>
+                <a class="screen-link" href="screens/71-sfr-dispute.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-circle-question"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">SFR Dispute</div>
+                    <div class="screen-link-file">71-sfr-dispute.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/72-fbar-penalties.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-globe"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">FBAR Penalties</div>
+                    <div class="screen-link-file">72-fbar-penalties.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/73-deceased-taxpayer.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-cross"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Deceased Taxpayer</div>
+                    <div class="screen-link-file">73-deceased-taxpayer.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/74-military-scra.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-shield"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Military / SCRA</div>
+                    <div class="screen-link-file">74-military-scra.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/75-revenue-officer.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-user-secret"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Revenue Officer</div>
+                    <div class="screen-link-file">75-revenue-officer.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/76-csed-tolling-calc.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-stopwatch"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">CSED Tolling Calculator</div>
+                    <div class="screen-link-file">76-csed-tolling-calc.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/77-injured-spouse.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-heart-crack"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Injured Spouse</div>
+                    <div class="screen-link-file">77-injured-spouse.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/78-audit-recon.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-magnifying-glass"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Audit Reconsideration</div>
+                    <div class="screen-link-file">78-audit-recon.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/79-amended-return.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-pen"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Amended Return</div>
+                    <div class="screen-link-file">79-amended-return.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/80-lien-levy-release.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-lock-open"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Lien/Levy Release</div>
+                    <div class="screen-link-file">80-lien-levy-release.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/81-passport-cert.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-passport"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Passport Certification</div>
+                    <div class="screen-link-file">81-passport-cert.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 10. SUBMISSION & POST-SUBMISSION -->
+          <!-- ============================================================ -->
+          <div class="section theme-submit" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-paper-plane"></i></div>
+              <div class="section-title">Submission & Post-Submission</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/47-submission-confirm.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-check-double"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Submission Confirm</div>
+                    <div class="screen-link-file">47-submission-confirm.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/47b-counter-offer.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-arrows-rotate"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Counter Offer</div>
+                    <div class="screen-link-file">47b-counter-offer.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/22-submission-tracker.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-satellite-dish"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Submission Tracker</div>
+                    <div class="screen-link-file">22-submission-tracker.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/22-submission-tracker-empty.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-satellite-dish"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Submission Tracker (Empty)</div>
+                    <div class="screen-link-file">22-submission-tracker-empty.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/60-post-submission-ia.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-clock-rotate-left"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Post-Submission: IA</div>
+                    <div class="screen-link-file">60-post-submission-ia.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/61-post-submission-oic.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-clock-rotate-left"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Post-Submission: OIC</div>
+                    <div class="screen-link-file">61-post-submission-oic.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/64-post-submission-cnc.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-clock-rotate-left"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Post-Submission: CNC</div>
+                    <div class="screen-link-file">64-post-submission-cnc.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/62-failure-ia-default.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-circle-exclamation"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Failure: IA Default</div>
+                    <div class="screen-link-file">62-failure-ia-default.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/63-failure-oic-rejection.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-circle-exclamation"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Failure: OIC Rejection</div>
+                    <div class="screen-link-file">63-failure-oic-rejection.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/65-failure-cnc-removal.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-circle-exclamation"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Failure: CNC Removal</div>
+                    <div class="screen-link-file">65-failure-cnc-removal.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/66-failure-penalty-denial.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-circle-exclamation"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Failure: Penalty Denial</div>
+                    <div class="screen-link-file">66-failure-penalty-denial.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/67-resolution-switching.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-shuffle"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Resolution Switching</div>
+                    <div class="screen-link-file">67-resolution-switching.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 11. EXPERT PORTAL -->
+          <!-- ============================================================ -->
+          <div class="section theme-expert" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-headset"></i></div>
+              <div class="section-title">Expert Portal</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/31-expert-landing.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-rocket"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Expert Landing</div>
+                    <div class="screen-link-file">31-expert-landing.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/32-expert-pending.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-hourglass"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Expert Pending</div>
+                    <div class="screen-link-file">32-expert-pending.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/33-expert-agreement.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-signature"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Expert Agreement</div>
+                    <div class="screen-link-file">33-expert-agreement.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/34-expert-workspace.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-desktop"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Expert Workspace</div>
+                    <div class="screen-link-file">34-expert-workspace.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/35-expert-chat.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-comments"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Expert Chat</div>
+                    <div class="screen-link-file">35-expert-chat.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/expert-bridge.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-bridge"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Expert Bridge</div>
+                    <div class="screen-link-file">expert-bridge.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/48-handoff-intake.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-right-left"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Handoff: Intake</div>
+                    <div class="screen-link-file">48-handoff-intake.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/49-handoff-document-package.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-box-archive"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Handoff: Document Package</div>
+                    <div class="screen-link-file">49-handoff-document-package.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/50-handoff-expert-review.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-user-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Handoff: Expert Review</div>
+                    <div class="screen-link-file">50-handoff-expert-review.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/51-expert-recommendation.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-lightbulb"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Expert Recommendation</div>
+                    <div class="screen-link-file">51-expert-recommendation.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/52-handoff-acceptance.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-thumbs-up"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Handoff: Acceptance</div>
+                    <div class="screen-link-file">52-handoff-acceptance.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 12. BILLING & PAYMENTS -->
+          <!-- ============================================================ -->
+          <div class="section theme-billing" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-credit-card"></i></div>
+              <div class="section-title">Billing & Payments</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/14-billing.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Billing</div>
+                    <div class="screen-link-file">14-billing.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14b-billing-plans.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-list-ol"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Billing Plans</div>
+                    <div class="screen-link-file">14b-billing-plans.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14c-billing-agreements.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-contract"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Billing Agreements</div>
+                    <div class="screen-link-file">14c-billing-agreements.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14d-billing-invoices.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-receipt"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Invoices</div>
+                    <div class="screen-link-file">14d-billing-invoices.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14e-contracts.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-signature"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Contracts</div>
+                    <div class="screen-link-file">14e-contracts.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14f-payment-portal.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-money-bill-transfer"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Payment Portal</div>
+                    <div class="screen-link-file">14f-payment-portal.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14g-checkout.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-cart-shopping"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Checkout</div>
+                    <div class="screen-link-file">14g-checkout.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14g2-payment-processing.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-spinner"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Payment Processing</div>
+                    <div class="screen-link-file">14g2-payment-processing.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14h-upgrade-confirm.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-arrow-up-right-dots"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Upgrade Confirm</div>
+                    <div class="screen-link-file">14h-upgrade-confirm.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14i-payment-success.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-circle-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Payment Success</div>
+                    <div class="screen-link-file">14i-payment-success.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14j-payment-methods.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-wallet"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Payment Methods</div>
+                    <div class="screen-link-file">14j-payment-methods.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14k-add-payment.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-plus-circle"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Add Payment Method</div>
+                    <div class="screen-link-file">14k-add-payment.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14l-cancel-subscription.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-ban"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Cancel Subscription</div>
+                    <div class="screen-link-file">14l-cancel-subscription.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14m-cancel-confirmed.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-circle-xmark"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Cancel Confirmed</div>
+                    <div class="screen-link-file">14m-cancel-confirmed.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14n-payment-failed.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Payment Failed</div>
+                    <div class="screen-link-file">14n-payment-failed.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/14o-trial-active.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-gift"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Trial Active</div>
+                    <div class="screen-link-file">14o-trial-active.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 13. ACCOUNT & SETTINGS -->
+          <!-- ============================================================ -->
+          <div class="section theme-account" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-user-gear"></i></div>
+              <div class="section-title">Account & Settings</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/15-account.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-user"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Account</div>
+                    <div class="screen-link-file">15-account.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/15b-account-edit.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-user-pen"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Account Edit</div>
+                    <div class="screen-link-file">15b-account-edit.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/15c-change-password.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-lock"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Change Password</div>
+                    <div class="screen-link-file">15c-change-password.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/15d-2fa-setup.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-shield-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">2FA Setup</div>
+                    <div class="screen-link-file">15d-2fa-setup.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/15e-change-email.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-at"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Change Email</div>
+                    <div class="screen-link-file">15e-change-email.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/53-settings.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-gear"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Settings</div>
+                    <div class="screen-link-file">53-settings.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/53b-delete-account.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-user-xmark"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Delete Account</div>
+                    <div class="screen-link-file">53b-delete-account.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/82-documents.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-folder-open"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Documents</div>
+                    <div class="screen-link-file">82-documents.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/21b-case-notes.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-sticky-note"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Case Notes</div>
+                    <div class="screen-link-file">21b-case-notes.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 14. CASES & TAX FILING -->
+          <!-- ============================================================ -->
+          <div class="section theme-cases" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-folder-tree"></i></div>
+              <div class="section-title">Cases & Tax Filing</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/20-cases-list.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-list"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Cases List</div>
+                    <div class="screen-link-file">20-cases-list.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/21-case-detail.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-circle-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Case Detail</div>
+                    <div class="screen-link-file">21-case-detail.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/18-tax-filing.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-invoice"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Tax Filing</div>
+                    <div class="screen-link-file">18-tax-filing.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/19-tax-filing-personal.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-user-pen"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Tax Filing: Personal</div>
+                    <div class="screen-link-file">19-tax-filing-personal.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/19b-tax-filing-taxpayer.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-id-card"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Tax Filing: Taxpayer</div>
+                    <div class="screen-link-file">19b-tax-filing-taxpayer.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/19c-tax-filing-security.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-shield-halved"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Tax Filing: Security</div>
+                    <div class="screen-link-file">19c-tax-filing-security.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/19d-income-checklist.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-clipboard-list"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Income Checklist</div>
+                    <div class="screen-link-file">19d-income-checklist.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/19e-w2-entry.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">W-2 Entry</div>
+                    <div class="screen-link-file">19e-w2-entry.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/19e2-other-income.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-money-bills"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Other Income</div>
+                    <div class="screen-link-file">19e2-other-income.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/19e3-1099-contractor.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">1099 / Contractor Income</div>
+                    <div class="screen-link-file">19e3-1099-contractor.html</div>
+                  </div>
+                  <span class="badge-new">NEW</span>
+                </a>
+                <a class="screen-link" href="screens/19e3-state-filing.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-flag-usa"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">State Filing</div>
+                    <div class="screen-link-file">19e3-state-filing.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/19f-tax-deductions.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-percentage"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Tax Deductions</div>
+                    <div class="screen-link-file">19f-tax-deductions.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/19g-tax-credits.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-coins"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Tax Credits</div>
+                    <div class="screen-link-file">19g-tax-credits.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/19h-tax-review.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-magnifying-glass-dollar"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Tax Review</div>
+                    <div class="screen-link-file">19h-tax-review.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/19i-filing-success.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-circle-check"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Filing Success</div>
+                    <div class="screen-link-file">19i-filing-success.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 15. SUPPORT & LEGAL -->
+          <!-- ============================================================ -->
+          <div class="section theme-support" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-life-ring"></i></div>
+              <div class="section-title">Support & Legal</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/16-faq.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-circle-question"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">FAQ</div>
+                    <div class="screen-link-file">16-faq.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/16b-glossary.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-book"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Glossary</div>
+                    <div class="screen-link-file">16b-glossary.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/16c-contact-support.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-envelope"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Contact Support</div>
+                    <div class="screen-link-file">16c-contact-support.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/17-paywall.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-lock"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Paywall</div>
+                    <div class="screen-link-file">17-paywall.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/legal-terms.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-scale-balanced"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Terms of Service</div>
+                    <div class="screen-link-file">legal-terms.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/legal-privacy.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-user-lock"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Privacy Policy</div>
+                    <div class="screen-link-file">legal-privacy.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/legal-disclaimer.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Disclaimer</div>
+                    <div class="screen-link-file">legal-disclaimer.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 16. NOTIFICATIONS & MODALS -->
+          <!-- ============================================================ -->
+          <div class="section theme-notif" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-bell"></i></div>
+              <div class="section-title">Notifications & Modals</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/10b-notifications.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-bell"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Notification Center</div>
+                    <div class="screen-link-file">10b-notifications.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/modal-delete-confirm.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-trash-can"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Delete Confirm Modal</div>
+                    <div class="screen-link-file">modal-delete-confirm.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/modal-unsaved-changes.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-floppy-disk"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Unsaved Changes Modal</div>
+                    <div class="screen-link-file">modal-unsaved-changes.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/modal-submit-confirm.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-paper-plane"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Submit Confirm Modal</div>
+                    <div class="screen-link-file">modal-submit-confirm.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/modal-signout.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-right-from-bracket"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Sign Out Modal</div>
+                    <div class="screen-link-file">modal-signout.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/modal-consent.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-handshake-angle"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Consent Modal</div>
+                    <div class="screen-link-file">modal-consent.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 17. ERROR STATES -->
+          <!-- ============================================================ -->
+          <div class="section theme-error" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-circle-exclamation"></i></div>
+              <div class="section-title">Error States</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/00-loading-skeleton.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-spinner"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Loading Skeleton</div>
+                    <div class="screen-link-file">00-loading-skeleton.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/error-network.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-wifi-slash"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Network Error</div>
+                    <div class="screen-link-file">error-network.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/error-session-timeout.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-clock"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Session Timeout</div>
+                    <div class="screen-link-file">error-session-timeout.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/error-server.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-server"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Server Error</div>
+                    <div class="screen-link-file">error-server.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/error-404.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-ghost"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">404 Not Found</div>
+                    <div class="screen-link-file">error-404.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================ -->
+          <!-- 18. UTILITIES & TOOLS -->
+          <!-- ============================================================ -->
+          <div class="section theme-tax" data-section>
+            <div class="section-header" onclick="toggleSection(this)">
+              <div class="section-icon"><i class="fas fa-toolbox"></i></div>
+              <div class="section-title">Utilities & Tools</div>
+              <div class="section-count" data-count></div>
+              <i class="fas fa-chevron-down section-chevron"></i>
+            </div>
+            <div class="section-body">
+              <div class="section-body-inner">
+                <a class="screen-link" href="screens/38-plaid-link.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-link"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Plaid Link</div>
+                    <div class="screen-link-file">38-plaid-link.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+                <a class="screen-link" href="screens/39-transcript-codes.html" data-screen>
+                  <div class="screen-link-icon"><i class="fas fa-barcode"></i></div>
+                  <div class="screen-link-info">
+                    <div class="screen-link-title">Transcript Codes</div>
+                    <div class="screen-link-file">39-transcript-codes.html</div>
+                  </div>
+                  <span class="badge-existing">Existing</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /sectionsContainer -->
+
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults">
+          <i class="fas fa-search"></i>
+          <div class="nr-text">No screens found</div>
+          <div class="nr-sub">Try a different search term</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── INIT ──
+    (function() {
+      // Count screens per section & total
+      const sections = document.querySelectorAll('[data-section]');
+      let total = 0;
+      sections.forEach(sec => {
+        const links = sec.querySelectorAll('[data-screen]');
+        const countEl = sec.querySelector('[data-count]');
+        if (countEl) countEl.textContent = links.length;
+        total += links.length;
+      });
+      document.getElementById('totalCount').textContent = total;
+    })();
+
+    // ── TOGGLE SECTION ──
+    function toggleSection(headerEl) {
+      const section = headerEl.closest('[data-section]');
+      section.classList.toggle('open');
+    }
+
+    // ── EXPAND / COLLAPSE ALL ──
+    function toggleAll(expand) {
+      const sections = document.querySelectorAll('[data-section]');
+      sections.forEach(sec => {
+        if (expand) {
+          sec.classList.add('open');
+        } else {
+          sec.classList.remove('open');
+        }
+      });
+    }
+
+    // ── SEARCH ──
+    const searchInput = document.getElementById('searchInput');
+    const searchCount = document.getElementById('searchCount');
+    const noResults = document.getElementById('noResults');
+    const sectionsContainer = document.getElementById('sectionsContainer');
+
+    searchInput.addEventListener('input', function() {
+      const query = this.value.toLowerCase().trim();
+      const sections = document.querySelectorAll('[data-section]');
+      let totalVisible = 0;
+      let sectionsVisible = 0;
+
+      sections.forEach(sec => {
+        const links = sec.querySelectorAll('[data-screen]');
+        let sectionMatches = 0;
+
+        links.forEach(link => {
+          const title = link.querySelector('.screen-link-title').textContent.toLowerCase();
+          const file = link.querySelector('.screen-link-file').textContent.toLowerCase();
+          const matches = !query || title.includes(query) || file.includes(query);
+          link.style.display = matches ? '' : 'none';
+          if (matches) sectionMatches++;
+        });
+
+        // Hide entire section if no matches
+        sec.style.display = sectionMatches > 0 ? '' : 'none';
+        if (sectionMatches > 0) sectionsVisible++;
+        totalVisible += sectionMatches;
+
+        // Auto-expand sections with matches when searching
+        if (query && sectionMatches > 0) {
+          sec.classList.add('open');
+        } else if (!query) {
+          // When clearing search, collapse all
+          sec.classList.remove('open');
+        }
+      });
+
+      // Update search count
+      if (query) {
+        searchCount.textContent = totalVisible + ' result' + (totalVisible !== 1 ? 's' : '') + ' found';
+      } else {
+        searchCount.textContent = '';
+      }
+
+      // Show/hide no results
+      noResults.style.display = (query && totalVisible === 0) ? 'block' : 'none';
+    });
+
+    // Focus search on Ctrl+K or /
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey && e.key === 'k') || (e.key === '/' && document.activeElement !== searchInput)) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+      if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.blur();
+      }
+    });
+  </script>
+</body>
+</html>

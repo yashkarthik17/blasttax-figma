@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Compatibility Matrix</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.20s; }
+    .d4 { animation-delay: 0.30s; }
+    .d5 { animation-delay: 0.40s; }
+    .d6 { animation-delay: 0.50s; }
+    .d7 { animation-delay: 0.60s; }
+    .d8 { animation-delay: 0.70s; }
+
+    .compat-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-light);
+      border-radius: 12px;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .compat-row:hover {
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      transform: translateY(-1px);
+    }
+
+    .compat-icon-green {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #E6F9EE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .compat-icon-red {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFF0F1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .compat-icon-blue {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #EBF0FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      margin-top: 4px;
+    }
+    .section-label-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .special-card {
+      padding: 14px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-light);
+      border-radius: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .special-card:hover {
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="phone-status-bar">
+    <span>9:41</span>
+    <div class="phone-status-icons">
+      <i class="fa-solid fa-signal" style="font-size:12px"></i>
+      <i class="fa-solid fa-wifi" style="font-size:12px"></i>
+      <i class="fa-solid fa-battery-full" style="font-size:12px"></i>
+    </div>
+  </div>
+
+  <div class="screen">
+    <!-- Header -->
+    <div class="screen-header">
+      <button class="btn-icon"><i class="fa-solid fa-arrow-left"></i></button>
+      <span class="screen-header-title">Can I Combine?</span>
+    </div>
+
+    <div class="screen-content" style="padding-bottom: 20px;">
+      <!-- Title -->
+      <div class="stagger-item d1" style="margin-bottom: 4px;">
+        <h1 style="font-size: 1.25rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">Resolution Compatibility</h1>
+      </div>
+      <div class="stagger-item d2" style="margin-bottom: 22px;">
+        <p style="font-size: 0.8125rem; color: var(--color-muted);">Not all resolutions can run together</p>
+      </div>
+
+      <!-- SIMULTANEOUS Section -->
+      <div class="stagger-item d3" style="margin-bottom: 16px;">
+        <div class="section-label">
+          <div class="section-label-dot" style="background: #00A651;"></div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: #00A651; text-transform: uppercase; letter-spacing: 0.06em;">Simultaneous</span>
+          <span style="font-size: 0.6875rem; color: var(--color-muted-light); font-weight: 500;">Can coexist</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="compat-row">
+            <div class="compat-icon-green"><i class="fa-solid fa-check" style="font-size: 11px; color: #00A651;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">IA + Penalty Abatement</p>
+            </div>
+          </div>
+          <div class="compat-row">
+            <div class="compat-icon-green"><i class="fa-solid fa-check" style="font-size: 11px; color: #00A651;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">IA + Innocent Spouse (pending)</p>
+            </div>
+          </div>
+          <div class="compat-row">
+            <div class="compat-icon-green"><i class="fa-solid fa-check" style="font-size: 11px; color: #00A651;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">IA + Amended Return</p>
+            </div>
+          </div>
+          <div class="compat-row">
+            <div class="compat-icon-green"><i class="fa-solid fa-check" style="font-size: 11px; color: #00A651;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">CNC + Penalty Abatement</p>
+            </div>
+          </div>
+          <div class="compat-row">
+            <div class="compat-icon-green"><i class="fa-solid fa-check" style="font-size: 11px; color: #00A651;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">CDP + Any collection alternative</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MUTUALLY EXCLUSIVE Section -->
+      <div class="stagger-item d4" style="margin-bottom: 16px;">
+        <div class="section-label">
+          <div class="section-label-dot" style="background: #E63946;"></div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: #E63946; text-transform: uppercase; letter-spacing: 0.06em;">Mutually Exclusive</span>
+          <span style="font-size: 0.6875rem; color: var(--color-muted-light); font-weight: 500;">Cannot coexist</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="compat-row" style="border-color: rgba(230,57,70,0.12);">
+            <div class="compat-icon-red"><i class="fa-solid fa-xmark" style="font-size: 12px; color: #E63946;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">IA + OIC</p>
+              <p style="font-size: 0.6875rem; color: var(--color-muted-light);">Must terminate IA first</p>
+            </div>
+          </div>
+          <div class="compat-row" style="border-color: rgba(230,57,70,0.12);">
+            <div class="compat-icon-red"><i class="fa-solid fa-xmark" style="font-size: 12px; color: #E63946;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">IA + CNC</p>
+              <p style="font-size: 0.6875rem; color: var(--color-muted-light);">Paying vs. can't pay conflict</p>
+            </div>
+          </div>
+          <div class="compat-row" style="border-color: rgba(230,57,70,0.12);">
+            <div class="compat-icon-red"><i class="fa-solid fa-xmark" style="font-size: 12px; color: #E63946;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">OIC + CNC</p>
+              <p style="font-size: 0.6875rem; color: var(--color-muted-light);">Both address inability to pay</p>
+            </div>
+          </div>
+          <div class="compat-row" style="border-color: rgba(230,57,70,0.12);">
+            <div class="compat-icon-red"><i class="fa-solid fa-xmark" style="font-size: 12px; color: #E63946;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">OIC + Bankruptcy</p>
+              <p style="font-size: 0.6875rem; color: var(--color-muted-light);">TC 520 blocks OIC processing</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEQUENTIAL Section -->
+      <div class="stagger-item d5" style="margin-bottom: 16px;">
+        <div class="section-label">
+          <div class="section-label-dot" style="background: #2563EB;"></div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: #2563EB; text-transform: uppercase; letter-spacing: 0.06em;">Sequential</span>
+          <span style="font-size: 0.6875rem; color: var(--color-muted-light); font-weight: 500;">Do one, then the other</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="compat-row" style="border-color: rgba(37,99,235,0.12);">
+            <div class="compat-icon-blue"><i class="fa-solid fa-arrow-right" style="font-size: 11px; color: #2563EB;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Penalty Abatement <i class="fa-solid fa-arrow-right" style="font-size: 9px; color: var(--color-placeholder); margin: 0 2px;"></i> OIC</p>
+              <p style="font-size: 0.6875rem; color: var(--color-muted-light);">Reduce balance first, then offer</p>
+            </div>
+          </div>
+          <div class="compat-row" style="border-color: rgba(37,99,235,0.12);">
+            <div class="compat-icon-blue"><i class="fa-solid fa-arrow-right" style="font-size: 11px; color: #2563EB;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Amended Return <i class="fa-solid fa-arrow-right" style="font-size: 9px; color: var(--color-placeholder); margin: 0 2px;"></i> OIC</p>
+              <p style="font-size: 0.6875rem; color: var(--color-muted-light);">Wait for processing before filing</p>
+            </div>
+          </div>
+          <div class="compat-row" style="border-color: rgba(37,99,235,0.12);">
+            <div class="compat-icon-blue"><i class="fa-solid fa-arrow-right" style="font-size: 11px; color: #2563EB;"></i></div>
+            <div style="flex: 1;">
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Innocent Spouse <i class="fa-solid fa-arrow-right" style="font-size: 9px; color: var(--color-placeholder); margin: 0 2px;"></i> IA/OIC</p>
+              <p style="font-size: 0.6875rem; color: var(--color-muted-light);">Resolve allocation first</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPECIAL CASES Section -->
+      <div class="stagger-item d6" style="margin-bottom: 16px;">
+        <div class="section-label">
+          <div class="section-label-dot" style="background: #7C3AED;"></div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: #7C3AED; text-transform: uppercase; letter-spacing: 0.06em;">Special Cases</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="special-card">
+            <i class="fa-solid fa-circle-check" style="color: #00A651; font-size: 14px; margin-top: 2px;"></i>
+            <div>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Different resolutions for different tax years</p>
+              <p style="font-size: 0.6875rem; color: var(--color-muted-light); margin-top: 2px;">CNC for 2020, IA for 2023 — allowed</p>
+            </div>
+          </div>
+          <div class="special-card">
+            <i class="fa-solid fa-circle-check" style="color: #00A651; font-size: 14px; margin-top: 2px;"></i>
+            <div>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Business 941 + Individual 1040</p>
+              <p style="font-size: 0.6875rem; color: var(--color-muted-light); margin-top: 2px;">Separate tracks, separate resolutions</p>
+            </div>
+          </div>
+          <div class="special-card">
+            <i class="fa-solid fa-circle-xmark" style="color: #E63946; font-size: 14px; margin-top: 2px;"></i>
+            <div>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Cannot have two IAs for same tax type</p>
+              <p style="font-size: 0.6875rem; color: var(--color-muted-light); margin-top: 2px;">Only one active IA per entity type</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Back link -->
+      <div class="stagger-item d7" style="margin-top: 20px; text-align: center;">
+        <a href="#" style="font-size: 0.8125rem; font-weight: 600; color: var(--color-muted);">
+          <i class="fa-solid fa-arrow-left" style="font-size: 10px; margin-right: 4px;"></i>
+          Back to Strategy
+        </a>
+      </div>
+    </div>
+  </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='29-results.html'">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <span>Analyze</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Strategic Plays</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.20s; }
+    .d4 { animation-delay: 0.28s; }
+    .d5 { animation-delay: 0.36s; }
+    .d6 { animation-delay: 0.44s; }
+    .d7 { animation-delay: 0.52s; }
+    .d8 { animation-delay: 0.60s; }
+    .d9 { animation-delay: 0.68s; }
+    .d10 { animation-delay: 0.76s; }
+    .d11 { animation-delay: 0.84s; }
+    .d12 { animation-delay: 0.92s; }
+    .d13 { animation-delay: 1.00s; }
+    .d14 { animation-delay: 1.08s; }
+
+    .strategy-card {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .strategy-card:hover {
+      border-color: rgba(0, 61, 165, 0.2);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .strategy-card.expanded {
+      border-color: #0A1628;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .strategy-card.recommended {
+      border-color: #00A651;
+      background: white;
+    }
+    .strategy-card.recommended.expanded {
+      border-color: #00A651;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .strategy-header {
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .strategy-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .strategy-card.expanded .strategy-body {
+      max-height: 600px;
+    }
+
+    .strategy-body-inner {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .step-flow {
+      position: relative;
+      padding-left: 24px;
+    }
+    .step-flow::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: #0A1628;
+      border-radius: 2px;
+    }
+    .step-item {
+      position: relative;
+      padding: 8px 0;
+    }
+    .step-item::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 14px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #0A1628;
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px #0A1628;
+    }
+
+    .chevron-icon {
+      transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .strategy-card.expanded .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .complexity-stars {
+      display: flex;
+      gap: 2px;
+    }
+
+    .flow-arrow {
+      display: inline-flex;
+      align-items: center;
+      color: var(--color-placeholder);
+      font-size: 10px;
+      margin: 0 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="phone-status-bar">
+    <span>9:41</span>
+    <div class="phone-status-icons">
+      <i class="fa-solid fa-signal" style="font-size:12px"></i>
+      <i class="fa-solid fa-wifi" style="font-size:12px"></i>
+      <i class="fa-solid fa-battery-full" style="font-size:12px"></i>
+    </div>
+  </div>
+
+  <div class="screen">
+    <!-- Header -->
+    <div class="screen-header">
+      <button class="btn-icon"><i class="fa-solid fa-arrow-left"></i></button>
+      <span class="screen-header-title">Resolution Strategies</span>
+      <button class="btn-icon"><i class="fa-solid fa-info-circle text-muted-light"></i></button>
+    </div>
+
+    <div class="screen-content" style="padding-bottom: 20px;">
+      <!-- Title Section -->
+      <div class="stagger-item d1" style="margin-bottom: 6px;">
+        <h1 style="font-size: 1.25rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">Advanced Resolution Strategies</h1>
+      </div>
+      <div class="stagger-item d2" style="margin-bottom: 20px;">
+        <p style="font-size: 0.8125rem; color: var(--color-muted);">Combine multiple approaches for optimal outcomes</p>
+      </div>
+
+      <!-- Strategy Cards -->
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+
+        <!-- Play A: Balance Reducer (Recommended) -->
+        <div class="strategy-card recommended stagger-item d3" onclick="toggleCard(this)">
+          <div class="strategy-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #E6F9EE; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <span style="font-size: 18px;">&#9312;</span>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="font-size: 0.6875rem; font-weight: 700; color: #00A651; text-transform: uppercase; letter-spacing: 0.04em;">Play A</span>
+                <span style="font-size: 0.625rem; font-weight: 600; color: white; background: #00A651; padding: 2px 8px; border-radius: 20px;">Recommended for you</span>
+              </div>
+              <p style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 2px;">Balance Reducer</p>
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #0A1628; background: #EBF0FF; padding: 2px 8px; border-radius: 8px;">Penalty Abatement</span>
+                <span class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #7C3AED; background: #F5F0FF; padding: 2px 8px; border-radius: 8px;">OIC</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon" style="color: var(--color-placeholder); font-size: 12px; margin-top: 4px;"></i>
+          </div>
+          <div class="strategy-body">
+            <div class="strategy-body-inner" style="padding-top: 14px;">
+              <!-- Meta Row -->
+              <div style="display: flex; gap: 16px; margin-bottom: 14px;">
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Savings</p>
+                  <p style="font-size: 0.875rem; font-weight: 800; color: #00A651;">~$25K+</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Timeline</p>
+                  <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground);">4-8 mo</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Complexity</p>
+                  <div class="complexity-stars" style="margin-top: 2px;">
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-regular fa-star" style="font-size: 10px; color: #E8E8F0;"></i>
+                    <i class="fa-regular fa-star" style="font-size: 10px; color: #E8E8F0;"></i>
+                  </div>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Qualify?</p>
+                  <span style="font-size: 0.6875rem; font-weight: 700; color: #00A651;"><i class="fa-solid fa-circle-check"></i> Yes</span>
+                </div>
+              </div>
+
+              <!-- Steps -->
+              <div class="step-flow">
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 1: Request FTA</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Remove penalties via First Time Abate</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 2: TC 271 Posts</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Balance drops after penalty removal</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 3: File OIC on Lower Balance</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Offer in Compromise on reduced amount</p>
+                </div>
+              </div>
+
+              <!-- Example -->
+              <div style="margin-top: 14px; padding: 12px; background: var(--color-surface-alt); border-radius: 12px; border: 1px solid var(--color-border-light);">
+                <p style="font-size: 0.6875rem; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Example</p>
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span style="font-size: 0.8125rem; font-weight: 700; color: var(--brand-red);">$80K</span>
+                  <i class="fa-solid fa-arrow-right" style="font-size: 9px; color: var(--color-placeholder);"></i>
+                  <span style="font-size: 0.75rem; color: var(--color-muted);">FTA removes $25K</span>
+                  <i class="fa-solid fa-arrow-right" style="font-size: 9px; color: var(--color-placeholder);"></i>
+                  <span style="font-size: 0.8125rem; font-weight: 700; color: #00A651;">OIC on $55K</span>
+                  <span style="font-size: 0.6875rem; color: var(--color-muted);">= lower offer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play B: Double Reduction -->
+        <div class="strategy-card stagger-item d4" onclick="toggleCard(this)">
+          <div class="strategy-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <span style="font-size: 18px;">&#9313;</span>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 0.6875rem; font-weight: 700; color: #7C3AED; text-transform: uppercase; letter-spacing: 0.04em;">Play B</span>
+              <p style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 2px;">Double Reduction</p>
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #0D9488; background: #F0FDFA; padding: 2px 8px; border-radius: 8px;">Amended Return</span>
+                <span class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #0A1628; background: #EBF0FF; padding: 2px 8px; border-radius: 8px;">FTA</span>
+                <span class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #7C3AED; background: #F5F0FF; padding: 2px 8px; border-radius: 8px;">OIC</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon" style="color: var(--color-placeholder); font-size: 12px; margin-top: 4px;"></i>
+          </div>
+          <div class="strategy-body">
+            <div class="strategy-body-inner" style="padding-top: 14px;">
+              <div style="display: flex; gap: 16px; margin-bottom: 14px;">
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Savings</p>
+                  <p style="font-size: 0.875rem; font-weight: 800; color: #00A651;">~$50K+</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Timeline</p>
+                  <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground);">6-12 mo</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Complexity</p>
+                  <div class="complexity-stars" style="margin-top: 2px;">
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-regular fa-star" style="font-size: 10px; color: #E8E8F0;"></i>
+                  </div>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Qualify?</p>
+                  <span style="font-size: 0.6875rem; font-weight: 700; color: #00A651;"><i class="fa-solid fa-circle-check"></i> Yes</span>
+                </div>
+              </div>
+              <div class="step-flow">
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">File 1040-X (Amended Return)</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">TC 291 posts, balance decreases</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Request FTA</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">TC 271 posts, penalties removed</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">File OIC on Minimal Balance</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Offer based on greatly reduced amount</p>
+                </div>
+              </div>
+              <div style="margin-top: 14px; padding: 12px; background: var(--color-surface-alt); border-radius: 12px; border: 1px solid var(--color-border-light);">
+                <p style="font-size: 0.6875rem; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Example</p>
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span style="font-size: 0.8125rem; font-weight: 700; color: var(--brand-red);">$100K</span>
+                  <i class="fa-solid fa-arrow-right" style="font-size: 9px; color: var(--color-placeholder);"></i>
+                  <span style="font-size: 0.75rem; color: var(--color-muted);">$70K (amended)</span>
+                  <i class="fa-solid fa-arrow-right" style="font-size: 9px; color: var(--color-placeholder);"></i>
+                  <span style="font-size: 0.75rem; color: var(--color-muted);">$50K (FTA)</span>
+                  <i class="fa-solid fa-arrow-right" style="font-size: 9px; color: var(--color-placeholder);"></i>
+                  <span style="font-size: 0.8125rem; font-weight: 700; color: #00A651;">OIC on $50K</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play C: CDP Leverage -->
+        <div class="strategy-card stagger-item d5" onclick="toggleCard(this)">
+          <div class="strategy-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #FEF3C7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <span style="font-size: 18px;">&#9314;</span>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 0.6875rem; font-weight: 700; color: #D97706; text-transform: uppercase; letter-spacing: 0.04em;">Play C</span>
+              <p style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 2px;">CDP Leverage</p>
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #D97706; background: #FEF3C7; padding: 2px 8px; border-radius: 8px;">CDP Hearing</span>
+                <span class="flow-arrow"><i class="fa-solid fa-plus" style="font-size: 8px;"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #7C3AED; background: #F5F0FF; padding: 2px 8px; border-radius: 8px;">OIC Proposal</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon" style="color: var(--color-placeholder); font-size: 12px; margin-top: 4px;"></i>
+          </div>
+          <div class="strategy-body">
+            <div class="strategy-body-inner" style="padding-top: 14px;">
+              <div style="display: flex; gap: 16px; margin-bottom: 14px;">
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Savings</p>
+                  <p style="font-size: 0.875rem; font-weight: 800; color: #00A651;">Varies</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Timeline</p>
+                  <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground);">3-9 mo</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Complexity</p>
+                  <div class="complexity-stars" style="margin-top: 2px;">
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-regular fa-star" style="font-size: 10px; color: #E8E8F0;"></i>
+                  </div>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Qualify?</p>
+                  <span style="font-size: 0.6875rem; font-weight: 700; color: #F5A623;"><i class="fa-solid fa-circle-exclamation"></i> Maybe</span>
+                </div>
+              </div>
+              <div class="step-flow">
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Receive Levy Notice</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Letter 1058 or LT11 triggers CDP right</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">File Form 12153</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Within 30 days of notice</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Propose OIC at Hearing</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Present offer during CDP hearing</p>
+                </div>
+              </div>
+              <div style="margin-top: 14px; padding: 10px 12px; background: #EBF0FF; border-radius: 10px; display: flex; gap: 8px; align-items: flex-start;">
+                <i class="fa-solid fa-shield-halved" style="color: #0A1628; font-size: 13px; margin-top: 2px;"></i>
+                <p style="font-size: 0.75rem; color: #0A1628; font-weight: 500;">Benefits: levy protection + OIC consideration in one process</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play D: Spouse Shield -->
+        <div class="strategy-card stagger-item d6" onclick="toggleCard(this)">
+          <div class="strategy-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #FFF0F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <span style="font-size: 18px;">&#9315;</span>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 0.6875rem; font-weight: 700; color: #E63946; text-transform: uppercase; letter-spacing: 0.04em;">Play D</span>
+              <p style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 2px;">Spouse Shield</p>
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #E63946; background: #FFF0F1; padding: 2px 8px; border-radius: 8px;">Innocent Spouse</span>
+                <span class="flow-arrow"><i class="fa-solid fa-plus" style="font-size: 8px;"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #0A1628; background: #EBF0FF; padding: 2px 8px; border-radius: 8px;">IA</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon" style="color: var(--color-placeholder); font-size: 12px; margin-top: 4px;"></i>
+          </div>
+          <div class="strategy-body">
+            <div class="strategy-body-inner" style="padding-top: 14px;">
+              <div style="display: flex; gap: 16px; margin-bottom: 14px;">
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Savings</p>
+                  <p style="font-size: 0.875rem; font-weight: 800; color: #00A651;">Up to 50%</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Timeline</p>
+                  <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground);">6-18 mo</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Complexity</p>
+                  <div class="complexity-stars" style="margin-top: 2px;">
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                  </div>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Qualify?</p>
+                  <span style="font-size: 0.6875rem; font-weight: 700; color: #F5A623;"><i class="fa-solid fa-circle-exclamation"></i> Maybe</span>
+                </div>
+              </div>
+              <div class="step-flow">
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">File Form 8857</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Request innocent spouse relief</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Enter IA on Full Balance</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Protect against collection while pending</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">If Relief Granted: Modify IA</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Reduce IA payments based on new allocation</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play E: Expiration Play -->
+        <div class="strategy-card stagger-item d7" onclick="toggleCard(this)">
+          <div class="strategy-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #F0FDFA; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <span style="font-size: 18px;">&#9316;</span>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 0.6875rem; font-weight: 700; color: #0D9488; text-transform: uppercase; letter-spacing: 0.04em;">Play E</span>
+              <p style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 2px;">Expiration Play</p>
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #0D9488; background: #F0FDFA; padding: 2px 8px; border-radius: 8px;">CNC</span>
+                <span class="flow-arrow"><i class="fa-solid fa-plus" style="font-size: 8px;"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #0A1628; background: #EBF0FF; padding: 2px 8px; border-radius: 8px;">FTA</span>
+                <span class="flow-arrow"><i class="fa-solid fa-plus" style="font-size: 8px;"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #D97706; background: #FEF3C7; padding: 2px 8px; border-radius: 8px;">CSED</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon" style="color: var(--color-placeholder); font-size: 12px; margin-top: 4px;"></i>
+          </div>
+          <div class="strategy-body">
+            <div class="strategy-body-inner" style="padding-top: 14px;">
+              <div style="display: flex; gap: 16px; margin-bottom: 14px;">
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Savings</p>
+                  <p style="font-size: 0.875rem; font-weight: 800; color: #00A651;">100%</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Timeline</p>
+                  <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground);">Until CSED</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Complexity</p>
+                  <div class="complexity-stars" style="margin-top: 2px;">
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-regular fa-star" style="font-size: 10px; color: #E8E8F0;"></i>
+                    <i class="fa-regular fa-star" style="font-size: 10px; color: #E8E8F0;"></i>
+                    <i class="fa-regular fa-star" style="font-size: 10px; color: #E8E8F0;"></i>
+                  </div>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Qualify?</p>
+                  <span style="font-size: 0.6875rem; font-weight: 700; color: #00A651;"><i class="fa-solid fa-circle-check"></i> Yes</span>
+                </div>
+              </div>
+              <div class="step-flow">
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Get CNC Status</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Demonstrate hardship, TC 530 posts</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Request FTA</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Reduce balance while in CNC</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Monitor CSED</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Debt expires, TC 608 posts. Pay $0.</p>
+                </div>
+              </div>
+              <div style="margin-top: 14px; padding: 10px 12px; background: #E6F9EE; border-radius: 10px; display: flex; gap: 8px; align-items: flex-start;">
+                <i class="fa-solid fa-clock" style="color: #00A651; font-size: 13px; margin-top: 2px;"></i>
+                <p style="font-size: 0.75rem; color: #065F46; font-weight: 500;">Pay $0, debt legally gone when CSED expires</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play F: Multi-Year Split -->
+        <div class="strategy-card stagger-item d8" onclick="toggleCard(this)">
+          <div class="strategy-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #EEF2FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <span style="font-size: 18px;">&#9317;</span>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <span style="font-size: 0.6875rem; font-weight: 700; color: #2563EB; text-transform: uppercase; letter-spacing: 0.04em;">Play F</span>
+              <p style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 2px;">Multi-Year Split</p>
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #2563EB; background: #EEF2FF; padding: 2px 8px; border-radius: 8px;">Different Resolution Per Year</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon" style="color: var(--color-placeholder); font-size: 12px; margin-top: 4px;"></i>
+          </div>
+          <div class="strategy-body">
+            <div class="strategy-body-inner" style="padding-top: 14px;">
+              <div style="display: flex; gap: 16px; margin-bottom: 14px;">
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Savings</p>
+                  <p style="font-size: 0.875rem; font-weight: 800; color: #00A651;">Varies</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Timeline</p>
+                  <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground);">Ongoing</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Complexity</p>
+                  <div class="complexity-stars" style="margin-top: 2px;">
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-solid fa-star" style="font-size: 10px; color: #F5A623;"></i>
+                    <i class="fa-regular fa-star" style="font-size: 10px; color: #E8E8F0;"></i>
+                    <i class="fa-regular fa-star" style="font-size: 10px; color: #E8E8F0;"></i>
+                  </div>
+                </div>
+                <div>
+                  <p style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em;">Qualify?</p>
+                  <span style="font-size: 0.6875rem; font-weight: 700; color: #00A651;"><i class="fa-solid fa-circle-check"></i> Yes</span>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="padding: 12px; background: #F0FDFA; border-radius: 10px; border: 1px solid rgba(13,148,136,0.15);">
+                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                    <span style="font-size: 0.6875rem; font-weight: 700; color: #0D9488;">2020</span>
+                    <span style="font-size: 0.625rem; font-weight: 600; background: #F0FDFA; color: #0D9488; border: 1px solid rgba(13,148,136,0.2); padding: 1px 8px; border-radius: 8px;">CNC</span>
+                  </div>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Near CSED expiration — let it expire</p>
+                </div>
+                <div style="padding: 12px; background: #EBF0FF; border-radius: 10px; border: 1px solid rgba(0,61,165,0.1);">
+                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                    <span style="font-size: 0.6875rem; font-weight: 700; color: #0A1628;">2023</span>
+                    <span style="font-size: 0.625rem; font-weight: 600; background: #EBF0FF; color: #0A1628; border: 1px solid rgba(0,61,165,0.15); padding: 1px 8px; border-radius: 8px;">IA</span>
+                  </div>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Recent year — installment agreement</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specialty Section Divider -->
+        <div class="stagger-item d9" style="margin-top: 8px; display: flex; align-items: center; gap: 10px;">
+          <div style="flex: 1; height: 1px; background: var(--color-border);"></div>
+          <span style="font-size: 0.6875rem; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap;">Specialty-Aware Plays</span>
+          <div style="flex: 1; height: 1px; background: var(--color-border);"></div>
+        </div>
+
+        <!-- Play G: CSED Expiration Play -->
+        <div class="strategy-card stagger-item d9" onclick="toggleCard(this)">
+          <div class="strategy-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #F5F0FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-hourglass-half" style="font-size: 16px; color: #7C3AED;"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="font-size: 0.6875rem; font-weight: 700; color: #7C3AED; text-transform: uppercase; letter-spacing: 0.04em;">Play G</span>
+                <span style="font-size: 0.625rem; font-weight: 600; color: #7C3AED; background: #F5F0FF; border: 1px solid rgba(124,58,237,0.2); padding: 2px 8px; border-radius: 20px;">Best if CSED &lt; 3 years</span>
+              </div>
+              <p style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 2px;">CSED Expiration Play</p>
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #0D9488; background: #F0FDFA; padding: 2px 8px; border-radius: 8px;">CNC</span>
+                <span class="flow-arrow"><i class="fa-solid fa-plus" style="font-size: 8px;"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #D97706; background: #FEF3C7; padding: 2px 8px; border-radius: 8px;">CSED Wait</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon" style="color: var(--color-placeholder); font-size: 12px; margin-top: 4px;"></i>
+          </div>
+          <div class="strategy-body">
+            <div class="strategy-body-inner" style="padding-top: 14px;">
+              <p style="font-size: 0.8125rem; color: var(--color-muted); line-height: 1.5; margin-bottom: 14px;">If your Collection Statute Expiration Date is within 3 years, combining CNC status with strategic waiting may result in the debt expiring entirely — at zero cost.</p>
+              <div class="step-flow" style="--step-color: #7C3AED;">
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 1: Request CNC Status</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Demonstrate financial hardship to halt collections</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 2: Maintain Compliance</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">File and pay current taxes on time</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 3: Wait for CSED Expiration</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Monitor countdown without triggering tolling events</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 4: Debt Legally Expires (TC 608)</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">IRS can no longer collect — balance goes to $0</p>
+                </div>
+              </div>
+              <a href="76-csed-tolling-calc.html" style="display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 12px; background: #F5F0FF; border-radius: 10px; text-decoration: none;">
+                <i class="fa-solid fa-calculator" style="color: #7C3AED; font-size: 13px;"></i>
+                <p style="font-size: 0.75rem; color: #7C3AED; font-weight: 600;">Open CSED Tolling Calculator</p>
+                <i class="fa-solid fa-arrow-right" style="color: #7C3AED; font-size: 10px; margin-left: auto;"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play H: Lien-First Strategy -->
+        <div class="strategy-card stagger-item d10" onclick="toggleCard(this)">
+          <div class="strategy-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #FFF0F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-lock-open" style="font-size: 16px; color: #E63946;"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="font-size: 0.6875rem; font-weight: 700; color: #E63946; text-transform: uppercase; letter-spacing: 0.04em;">Play H</span>
+                <span style="font-size: 0.625rem; font-weight: 600; color: #E63946; background: #FFF0F1; border: 1px solid rgba(230,57,70,0.2); padding: 2px 8px; border-radius: 20px;">If active lien exists</span>
+              </div>
+              <p style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 2px;">Lien Release Before Resolution</p>
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #E63946; background: #FFF0F1; padding: 2px 8px; border-radius: 8px;">Lien Subordination</span>
+                <span class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #7C3AED; background: #F5F0FF; padding: 2px 8px; border-radius: 8px;">OIC</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon" style="color: var(--color-placeholder); font-size: 12px; margin-top: 4px;"></i>
+          </div>
+          <div class="strategy-body">
+            <div class="strategy-body-inner" style="padding-top: 14px;">
+              <p style="font-size: 0.8125rem; color: var(--color-muted); line-height: 1.5; margin-bottom: 14px;">If you have an active NFTL, getting a lien subordination or discharge first enables refinancing or property sales that fund your OIC or IA.</p>
+              <div class="step-flow" style="--step-color: #E63946;">
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 1: Request Form 14134 (Subordination)</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Apply for lien subordination or discharge</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 2: Refinance/Sell Property</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Leverage freed-up equity for resolution funds</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 3: Use Proceeds for OIC Initial Payment</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Fund your OIC with refinance or sale proceeds</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 4: File OIC with Stronger Position</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Submit offer backed by demonstrated ability to pay</p>
+                </div>
+              </div>
+              <a href="80-lien-levy-release.html" style="display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 12px; background: #FFF0F1; border-radius: 10px; text-decoration: none;">
+                <i class="fa-solid fa-file-lines" style="color: #E63946; font-size: 13px;"></i>
+                <p style="font-size: 0.75rem; color: #E63946; font-weight: 600;">Lien &amp; Levy Release Guide</p>
+                <i class="fa-solid fa-arrow-right" style="color: #E63946; font-size: 10px; margin-left: auto;"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play I: SFR Correction Play -->
+        <div class="strategy-card stagger-item d11" onclick="toggleCard(this)">
+          <div class="strategy-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #FEF3C7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-file-pen" style="font-size: 16px; color: #D97706;"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="font-size: 0.6875rem; font-weight: 700; color: #D97706; text-transform: uppercase; letter-spacing: 0.04em;">Play I</span>
+                <span style="font-size: 0.625rem; font-weight: 600; color: #D97706; background: #FEF3C7; border: 1px solid rgba(217,119,6,0.2); padding: 2px 8px; border-radius: 20px;">If IRS filed your return</span>
+              </div>
+              <p style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 2px;">SFR Correction + Amend + Resolve</p>
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #D97706; background: #FEF3C7; padding: 2px 8px; border-radius: 8px;">SFR Replace</span>
+                <span class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #0A1628; background: #EBF0FF; padding: 2px 8px; border-radius: 8px;">FTA</span>
+                <span class="flow-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #7C3AED; background: #F5F0FF; padding: 2px 8px; border-radius: 8px;">OIC/IA</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon" style="color: var(--color-placeholder); font-size: 12px; margin-top: 4px;"></i>
+          </div>
+          <div class="strategy-body">
+            <div class="strategy-body-inner" style="padding-top: 14px;">
+              <p style="font-size: 0.8125rem; color: var(--color-muted); line-height: 1.5; margin-bottom: 14px;">Substitute for Returns overstate your tax because they miss your deductions and credits. Filing your own return first can reduce your balance by 40-60% before starting resolution.</p>
+              <div class="step-flow" style="--step-color: #D97706;">
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 1: File Correct Return (Replaces SFR)</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Include all deductions and credits the IRS missed</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 2: TC 291 Posts (Assessment Drops)</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Balance reduced by 40-60% on average</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 3: Request FTA on Remaining Penalties</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Remove penalties from the corrected balance</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 4: File OIC/IA on Reduced Balance</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Resolve at a fraction of the original SFR amount</p>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; margin-top: 14px;">
+                <a href="71-sfr-dispute.html" style="flex: 1; display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #FEF3C7; border-radius: 10px; text-decoration: none;">
+                  <i class="fa-solid fa-file-circle-xmark" style="color: #D97706; font-size: 12px;"></i>
+                  <p style="font-size: 0.6875rem; color: #D97706; font-weight: 600;">SFR Dispute</p>
+                </a>
+                <a href="79-amended-return.html" style="flex: 1; display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #EBF0FF; border-radius: 10px; text-decoration: none;">
+                  <i class="fa-solid fa-file-pen" style="color: #0A1628; font-size: 12px;"></i>
+                  <p style="font-size: 0.6875rem; color: #0A1628; font-weight: 600;">Amended Return</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play J: Military SCRA Shield -->
+        <div class="strategy-card stagger-item d12" onclick="toggleCard(this)">
+          <div class="strategy-header">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #EBF0FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-shield-halved" style="font-size: 16px; color: #0A1628;"></i>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span style="font-size: 0.6875rem; font-weight: 700; color: #0A1628; text-transform: uppercase; letter-spacing: 0.04em;">Play J</span>
+                <span style="font-size: 0.625rem; font-weight: 600; color: #0A1628; background: #EBF0FF; border: 1px solid rgba(0,61,165,0.2); padding: 2px 8px; border-radius: 20px;">Active-duty military</span>
+              </div>
+              <p style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 2px;">SCRA Protection Stack</p>
+              <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #0A1628; background: #EBF0FF; padding: 2px 8px; border-radius: 8px;">SCRA</span>
+                <span class="flow-arrow"><i class="fa-solid fa-plus" style="font-size: 8px;"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #0D9488; background: #F0FDFA; padding: 2px 8px; border-radius: 8px;">CSED Tolling</span>
+                <span class="flow-arrow"><i class="fa-solid fa-plus" style="font-size: 8px;"></i></span>
+                <span style="font-size: 0.6875rem; font-weight: 600; color: #D97706; background: #FEF3C7; padding: 2px 8px; border-radius: 8px;">Extensions</span>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-down chevron-icon" style="color: var(--color-placeholder); font-size: 12px; margin-top: 4px;"></i>
+          </div>
+          <div class="strategy-body">
+            <div class="strategy-body-inner" style="padding-top: 14px;">
+              <p style="font-size: 0.8125rem; color: var(--color-muted); line-height: 1.5; margin-bottom: 14px;">Servicemembers can stack multiple protections: 6% interest cap, CSED tolling during service, filing extensions, and collection halt — maximizing time and reducing cost.</p>
+              <div class="step-flow" style="--step-color: #0A1628;">
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 1: Notify IRS of Military Status</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Submit orders and SCRA documentation</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 2: Request 6% Interest Cap</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Reduce interest on pre-service debt to 6%</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 3: File Extensions for Combat Zone Years</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">Deadline extensions for deployed servicemembers</p>
+                </div>
+                <div class="step-item">
+                  <p style="font-size: 0.8125rem; font-weight: 600; color: var(--color-foreground);">Step 4: Apply for Resolution After Service</p>
+                  <p style="font-size: 0.75rem; color: var(--color-muted);">File OIC/IA with tolled CSED advantage</p>
+                </div>
+              </div>
+              <a href="74-military-scra.html" style="display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 12px; background: #EBF0FF; border-radius: 10px; text-decoration: none;">
+                <i class="fa-solid fa-shield-halved" style="color: #0A1628; font-size: 13px;"></i>
+                <p style="font-size: 0.75rem; color: #0A1628; font-weight: 600;">Military SCRA Protections</p>
+                <i class="fa-solid fa-arrow-right" style="color: #0A1628; font-size: 10px; margin-left: auto;"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CTA Section -->
+      <div class="stagger-item d13" style="margin-top: 24px;">
+        <button class="btn btn-primary" style="width: 100%;">
+          <i class="fa-solid fa-comments"></i>
+          Discuss with Expert
+        </button>
+      </div>
+      <div class="stagger-item d14" style="margin-top: 12px; text-align: center;">
+        <a href="#" style="font-size: 0.8125rem; font-weight: 600; color: var(--color-muted);">
+          <i class="fa-solid fa-arrow-left" style="font-size: 10px; margin-right: 4px;"></i>
+          Back to Results
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleCard(card) {
+    const wasExpanded = card.classList.contains('expanded');
+    // Close all cards
+    document.querySelectorAll('.strategy-card').forEach(c => c.classList.remove('expanded'));
+    // Toggle clicked card
+    if (!wasExpanded) {
+      card.classList.add('expanded');
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+  }
+</script>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='29-results.html'">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <span>Analyze</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Expert Chat</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: { 'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)' },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.15s; }
+    .d3 { animation-delay: 0.25s; }
+    .d4 { animation-delay: 0.35s; }
+    .d5 { animation-delay: 0.45s; }
+    .d6 { animation-delay: 0.55s; }
+    .d7 { animation-delay: 0.65s; }
+    .d8 { animation-delay: 0.75s; }
+
+    .chat-bubble-expert {
+      background: white;
+      border: 1px solid #E2E8F0;
+      border-radius: 18px 18px 18px 4px;
+      padding: 12px 16px;
+      font-size: 0.84rem;
+      color: #0A1628;
+      line-height: 1.55;
+      max-width: 82%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .chat-bubble-user {
+      background: #0A1628;
+      border-radius: 18px 18px 4px 18px;
+      padding: 12px 16px;
+      font-size: 0.84rem;
+      color: white;
+      line-height: 1.55;
+      max-width: 82%;
+      margin-left: auto;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #CBD5E1;
+      display: inline-block;
+      animation: typingBounce 1.4s ease-in-out infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    .file-attachment {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .file-attachment:hover {
+      background: #EFF4FF;
+      border-color: rgba(0,61,165,0.15);
+    }
+
+    .schedule-pill {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      transition: all 0.25s ease;
+    }
+    .schedule-pill:hover {
+      transform: translateX(-50%) translateY(-2px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen" style="display:flex; flex-direction:column;">
+      <!-- Chat Header -->
+      <div class="screen-header stagger-item d1" style="border-bottom:1px solid #E2E8F0;">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <div style="width:36px; height:36px; border-radius:50%; background: #0A1628; display:flex; align-items:center; justify-content:center; flex-shrink:0; position:relative;">
+          <span style="font-size:0.78rem; font-weight:700; color:white;">MC</span>
+          <div style="position:absolute; bottom:-1px; right:-1px; width:11px; height:11px; background:#00A651; border-radius:50%; border:2px solid white;"></div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:0.88rem; font-weight:700; color:#0A1628;">Michael Chen, EA</div>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <span style="width:6px; height:6px; border-radius:50%; background:#00A651;"></span>
+            <span style="font-size:0.7rem; color:#00A651; font-weight:500;">Online</span>
+          </div>
+        </div>
+        <button class="btn-icon">
+          <i class="fas fa-phone" style="font-size:14px;"></i>
+        </button>
+      </div>
+
+      <!-- Chat Messages -->
+      <div style="flex:1; overflow-y:auto; padding:16px 20px; display:flex; flex-direction:column; gap:16px; position:relative;">
+
+        <!-- Date separator -->
+        <div class="stagger-item d2" style="text-align:center;">
+          <span style="font-size:0.68rem; font-weight:600; color:#CBD5E1; background:#F8FAFC; padding:4px 12px; border-radius:9999px; border:1px solid #F1F5F9;">Today, 10:24 AM</span>
+        </div>
+
+        <!-- Expert message 1 -->
+        <div class="stagger-item d3" style="display:flex; align-items:flex-end; gap:8px;">
+          <div style="width:28px; height:28px; border-radius:50%; background: #0A1628; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <span style="font-size:0.6rem; font-weight:700; color:white;">MC</span>
+          </div>
+          <div class="chat-bubble-expert">
+            Hi Jane, I've reviewed your OIC application. Everything looks great. I have a few suggestions to strengthen your case.
+          </div>
+        </div>
+
+        <!-- Expert message 2 -->
+        <div class="stagger-item d4" style="display:flex; align-items:flex-end; gap:8px;">
+          <div style="width:28px; flex-shrink:0;"></div>
+          <div class="chat-bubble-expert">
+            For the income section, I'd recommend including documentation of your medical expenses as they may increase your allowable expenses.
+          </div>
+        </div>
+
+        <!-- User message -->
+        <div class="stagger-item d5">
+          <div class="chat-bubble-user">
+            That makes sense. Should I include the receipts from last year too?
+          </div>
+          <div style="text-align:right; margin-top:4px;">
+            <span style="font-size:0.65rem; color:#CBD5E1;">10:28 AM</span>
+            <i class="fas fa-check-double" style="font-size:10px; color:#2563EB; margin-left:4px;"></i>
+          </div>
+        </div>
+
+        <!-- Expert message 3 -->
+        <div class="stagger-item d6" style="display:flex; align-items:flex-end; gap:8px;">
+          <div style="width:28px; height:28px; border-radius:50%; background: #0A1628; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <span style="font-size:0.6rem; font-weight:700; color:white;">MC</span>
+          </div>
+          <div class="chat-bubble-expert">
+            Yes, include the last 12 months of medical receipts. This could reduce your offer amount by ~$1,200.
+          </div>
+        </div>
+
+        <!-- File attachment from expert -->
+        <div class="stagger-item d7" style="display:flex; align-items:flex-end; gap:8px;">
+          <div style="width:28px; flex-shrink:0;"></div>
+          <div style="max-width:82%;">
+            <div class="file-attachment">
+              <div style="width:38px; height:38px; border-radius:10px; background:#FFF0F1; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <i class="fas fa-file-pdf" style="font-size:16px; color:#E63946;"></i>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:0.8rem; font-weight:600; color:#0A1628; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">OIC_Tips_Guide.pdf</div>
+                <div style="font-size:0.68rem; color:#94A3B8;">245 KB</div>
+              </div>
+              <i class="fas fa-download" style="font-size:13px; color:#0A1628;"></i>
+            </div>
+            <div style="margin-top:4px;">
+              <span style="font-size:0.65rem; color:#CBD5E1;">10:31 AM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing indicator -->
+        <div class="stagger-item d8" style="display:flex; align-items:flex-end; gap:8px;">
+          <div style="width:28px; height:28px; border-radius:50%; background: #0A1628; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <span style="font-size:0.6rem; font-weight:700; color:white;">MC</span>
+          </div>
+          <div style="background:white; border:1px solid #E2E8F0; border-radius:18px 18px 18px 4px; padding:14px 18px; display:flex; gap:5px; align-items:center;">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+
+        <!-- Bottom spacer for floating pill -->
+        <div style="height:40px;"></div>
+      </div>
+
+      <!-- Schedule Call Floating Pill -->
+      <div class="schedule-pill">
+        <button style="display:inline-flex; align-items:center; gap:8px; padding:10px 20px; background: #7C3AED; color:white; border:none; border-radius:9999px; font-family:inherit; font-size:0.8rem; font-weight:600; cursor:pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+          <i class="fas fa-calendar-check" style="font-size:13px;"></i>
+          Schedule a call
+        </button>
+      </div>
+
+      <!-- Message Input -->
+      <div style="padding:12px 16px 20px; background:white;  border-top:1px solid #E2E8F0; flex-shrink:0;">
+        <div style="display:flex; align-items:center; gap:10px; background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:9999px; padding:6px 8px 6px 16px;">
+          <button style="background:none; border:none; cursor:pointer; padding:4px;">
+            <i class="fas fa-paperclip" style="font-size:16px; color:#94A3B8;"></i>
+          </button>
+          <input type="text" placeholder="Type a message..." style="flex:1; border:none; outline:none; font-family:inherit; font-size:0.84rem; color:#0A1628; background:transparent;">
+          <button style="width:36px; height:36px; border-radius:50%; background: #0A1628; border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+            <i class="fas fa-paper-plane" style="font-size:13px; color:white;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>
+</body>
+</html>

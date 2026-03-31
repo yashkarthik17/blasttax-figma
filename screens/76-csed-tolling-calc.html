@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - CSED Calculator</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.20s; }
+    .d4 { animation-delay: 0.30s; }
+    .d5 { animation-delay: 0.40s; }
+    .d6 { animation-delay: 0.50s; }
+    .d7 { animation-delay: 0.60s; }
+    .d8 { animation-delay: 0.70s; }
+    .d9 { animation-delay: 0.80s; }
+
+    .info-card {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+    .input-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .input-field {
+      width: 100%;
+      height: 44px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      padding: 0 14px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-foreground);
+      background: var(--color-surface);
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.5s ease;
+      box-sizing: border-box;
+    }
+    .input-field:focus {
+      border-color: #0A1628;
+      box-shadow: 0 0 0 3px rgba(0,61,165,0.1);
+    }
+
+    .event-card {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 14px;
+      padding: 14px;
+      position: relative;
+      transition: all 0.5s ease;
+    }
+    .event-card.active {
+      border-color: rgba(0, 61, 165, 0.25);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .event-type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+    }
+
+    .remove-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #FFF0F1;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .remove-btn:hover {
+      background: #E63946;
+      color: white;
+    }
+
+    .add-event-btn {
+      width: 100%;
+      height: 44px;
+      border: 2px dashed var(--color-border);
+      border-radius: 12px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #0A1628;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      font-family: inherit;
+    }
+    .add-event-btn:hover {
+      border-color: #0A1628;
+      background: #EBF0FF;
+    }
+
+    .result-card {
+      background: #0A1628;
+      border-radius: 18px;
+      padding: 20px;
+      color: white;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .overlap-bar {
+      height: 32px;
+      border-radius: 8px;
+      background: var(--color-surface-alt, #F8FAFC);
+      position: relative;
+      overflow: hidden;
+    }
+    .overlap-segment {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.5625rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .warning-card {
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .toll-days {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      font-family: 'Geist', monospace;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--color-surface-alt, #F8FAFC);
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="phone-status-bar">
+    <span>9:41</span>
+    <div class="phone-status-icons">
+      <i class="fa-solid fa-signal" style="font-size:12px"></i>
+      <i class="fa-solid fa-wifi" style="font-size:12px"></i>
+      <i class="fa-solid fa-battery-full" style="font-size:12px"></i>
+    </div>
+  </div>
+
+  <div class="screen">
+    <!-- Header -->
+    <div class="screen-header">
+      <button class="btn-icon"><i class="fa-solid fa-arrow-left"></i></button>
+      <span class="screen-header-title">CSED Calculator</span>
+    </div>
+
+    <div class="screen-content" style="padding-bottom: 120px;">
+
+      <!-- Title -->
+      <div class="stagger-item d1" style="margin-bottom: 16px;">
+        <h1 style="font-size: 1.25rem; font-weight: 800; color: var(--color-foreground); line-height: 1.3;">Calculate Your True Expiration Date</h1>
+      </div>
+
+      <!-- Input Section -->
+      <div class="info-card stagger-item d2" style="margin-bottom: 16px;">
+        <div class="input-group">
+          <label class="input-label">Tax Year</label>
+          <input type="text" class="input-field" value="2022" readonly>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Original TC 150 Date</label>
+          <input type="text" class="input-field" value="Sep 10, 2022" readonly>
+        </div>
+        <div class="input-group" style="margin-bottom: 0;">
+          <label class="input-label">Base CSED (10 Years from TC 150)</label>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 12px; background: #EBF0FF; border-radius: 12px;">
+            <i class="fa-solid fa-calendar" style="color: #0A1628; font-size: 14px;"></i>
+            <span style="font-size: 0.9375rem; font-weight: 800; color: #0A1628;">Sep 10, 2032</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tolling Events -->
+      <div class="stagger-item d3" style="margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
+        <h2 style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground);">Tolling Events</h2>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;">
+        <!-- Event 1: OIC Pending -->
+        <div class="event-card active stagger-item d3">
+          <button class="remove-btn"><i class="fa-solid fa-xmark" style="font-size: 10px; color: #E63946;"></i></button>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <span class="event-type-badge" style="background: #EDE9FE; color: #7C3AED;">
+              <i class="fa-solid fa-hand-holding-dollar" style="font-size: 10px;"></i> OIC Pending
+            </span>
+            <span class="event-type-badge" style="background: #F8FAFC; color: var(--color-muted);">TC 480</span>
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+            <div style="flex: 1;">
+              <span style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); display: block; margin-bottom: 4px;">Start</span>
+              <div style="padding: 8px 10px; background: var(--color-surface-alt, #F8FAFC); border-radius: 8px; font-size: 0.75rem; font-weight: 600; color: var(--color-foreground);">Mar 15, 2024</div>
+            </div>
+            <div style="flex: 1;">
+              <span style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); display: block; margin-bottom: 4px;">End</span>
+              <div style="padding: 8px 10px; background: var(--color-surface-alt, #F8FAFC); border-radius: 8px; font-size: 0.75rem; font-weight: 600; color: var(--color-foreground);">Nov 15, 2024</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 0.6875rem; color: var(--color-muted);">Duration + 30 days</span>
+            <span class="toll-days" style="color: #7C3AED;">8 mo + 30 days</span>
+          </div>
+        </div>
+
+        <!-- Event 2: Bankruptcy -->
+        <div class="event-card active stagger-item d4">
+          <button class="remove-btn"><i class="fa-solid fa-xmark" style="font-size: 10px; color: #E63946;"></i></button>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <span class="event-type-badge" style="background: #FFF0F1; color: #E63946;">
+              <i class="fa-solid fa-building-columns" style="font-size: 10px;"></i> Bankruptcy
+            </span>
+            <span class="event-type-badge" style="background: #F8FAFC; color: var(--color-muted);">TC 520</span>
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+            <div style="flex: 1;">
+              <span style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); display: block; margin-bottom: 4px;">Start</span>
+              <div style="padding: 8px 10px; background: var(--color-surface-alt, #F8FAFC); border-radius: 8px; font-size: 0.75rem; font-weight: 600; color: var(--color-foreground);">Sep 1, 2024</div>
+            </div>
+            <div style="flex: 1;">
+              <span style="font-size: 0.625rem; font-weight: 600; color: var(--color-muted); display: block; margin-bottom: 4px;">End</span>
+              <div style="padding: 8px 10px; background: var(--color-surface-alt, #F8FAFC); border-radius: 8px; font-size: 0.75rem; font-weight: 600; color: var(--color-foreground);">Feb 1, 2025</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 0.6875rem; color: var(--color-muted);">Duration + 6 months</span>
+            <span class="toll-days" style="color: #E63946;">5 mo + 6 mo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Event Button -->
+      <button class="add-event-btn stagger-item d5" style="margin-bottom: 20px;">
+        <i class="fa-solid fa-plus" style="font-size: 12px;"></i>
+        Add Tolling Event
+      </button>
+
+      <!-- Concurrent Tolling Rules -->
+      <div class="stagger-item d5" style="margin-bottom: 8px;">
+        <h2 style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground);">Concurrent Tolling Rules</h2>
+      </div>
+
+      <div class="info-card stagger-item d6" style="margin-bottom: 6px;">
+        <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px;">
+          <i class="fa-solid fa-circle-info" style="color: #2563EB; font-size: 14px; margin-top: 2px;"></i>
+          <p style="font-size: 0.75rem; color: var(--color-foreground); line-height: 1.6;">If OIC + Bankruptcy overlap, tolling does <strong>NOT</strong> double. Only the longest concurrent period counts.</p>
+        </div>
+
+        <!-- Visual Overlap Diagram -->
+        <div style="margin-bottom: 8px;">
+          <p style="font-size: 0.625rem; font-weight: 700; color: var(--color-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em;">Visual Overlap</p>
+          <div class="overlap-bar" style="margin-bottom: 6px;">
+            <!-- OIC bar -->
+            <div class="overlap-segment" style="left: 0%; width: 65%; background: rgba(124,58,237,0.7); z-index: 1;">OIC (Mar-Nov 2024)</div>
+          </div>
+          <div class="overlap-bar" style="margin-bottom: 6px;">
+            <!-- BK bar -->
+            <div class="overlap-segment" style="left: 45%; width: 42%; background: rgba(230,57,70,0.7); z-index: 1;">BK (Sep 24 - Feb 25)</div>
+          </div>
+          <div class="overlap-bar">
+            <!-- Overlap zone -->
+            <div class="overlap-segment" style="left: 45%; width: 20%; background: rgba(245,166,35,0.8); z-index: 2;">Overlap (2 mo)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculated Result -->
+      <div class="stagger-item d7" style="margin-bottom: 8px;">
+        <h2 style="font-size: 0.9375rem; font-weight: 700; color: var(--color-foreground);">Calculated Result</h2>
+      </div>
+
+      <div class="result-card stagger-item d7" style="margin-bottom: 16px;">
+        <div class="result-row" style="border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 10px;">
+          <span style="font-size: 0.75rem; font-weight: 500; opacity: 0.8;">Base CSED</span>
+          <span style="font-size: 0.875rem; font-weight: 700;">Sep 10, 2032</span>
+        </div>
+        <div class="result-row" style="border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 10px;">
+          <span style="font-size: 0.75rem; font-weight: 500; opacity: 0.8;">Total Tolling</span>
+          <span style="font-size: 0.875rem; font-weight: 700;">14 months</span>
+        </div>
+        <div style="padding: 6px 0 10px; border-bottom: 1px solid rgba(255,255,255,0.15);">
+          <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+            <span style="font-size: 0.625rem; padding: 3px 8px; background: rgba(124,58,237,0.3); border-radius: 6px;">OIC: 8 mo + 30 days</span>
+            <span style="font-size: 0.625rem; padding: 3px 8px; background: rgba(230,57,70,0.3); border-radius: 6px;">BK: 5 mo + 6 mo</span>
+            <span style="font-size: 0.625rem; padding: 3px 8px; background: rgba(245,166,35,0.3); border-radius: 6px;">Overlap: -2 mo</span>
+          </div>
+        </div>
+        <div class="result-row" style="padding-top: 12px; padding-bottom: 4px;">
+          <span style="font-size: 0.875rem; font-weight: 700;">Adjusted CSED</span>
+          <span style="font-size: 1.125rem; font-weight: 800; color: #FDE68A;">Nov 10, 2033</span>
+        </div>
+        <div style="text-align: center; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.15); margin-top: 4px;">
+          <p style="font-size: 0.75rem; opacity: 0.7; margin-bottom: 2px;">Time Remaining</p>
+          <p style="font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em;">7 years, 8 months</p>
+        </div>
+      </div>
+
+      <!-- Warning -->
+      <div class="warning-card stagger-item d8" style="margin-bottom: 20px;">
+        <div style="display: flex; align-items: flex-start; gap: 10px;">
+          <i class="fa-solid fa-triangle-exclamation" style="color: #F5A623; font-size: 16px; margin-top: 1px;"></i>
+          <p style="font-size: 0.8125rem; color: #0A1628; font-weight: 600; line-height: 1.5;">Filing an OIC <strong>extends your CSED</strong>. Weigh this against potential savings.</p>
+        </div>
+      </div>
+
+    </div><!-- /screen-content -->
+
+    <!-- Bottom CTA -->
+    <div style="; padding: 16px 20px; padding-bottom: 28px; background: #FFFFFF; z-index: 10;">
+      <button style="width: 100%; height: 52px; border-radius: 16px; background: #00A651; color: white; font-size: 0.9375rem; font-weight: 700; border: none; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <i class="fa-solid fa-floppy-disk"></i>
+        Save Calculation
+      </button>
+    </div>
+
+  </div><!-- /screen -->
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div><!-- /phone-frame -->
+
+</body>
+</html>

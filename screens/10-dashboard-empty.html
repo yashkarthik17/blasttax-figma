@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Welcome</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+
+    @keyframes wave {
+      0% { transform: rotate(0deg); }
+      10% { transform: rotate(14deg); }
+      20% { transform: rotate(-8deg); }
+      30% { transform: rotate(14deg); }
+      40% { transform: rotate(-4deg); }
+      50% { transform: rotate(10deg); }
+      60% { transform: rotate(0deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .action-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 16px;
+      background: white;
+      border: 1px solid #F3F4F6;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .action-card:hover {
+      border-color: #E2E8F0;
+      box-shadow: 0 4px 6px -1px rgba(10,22,40,0.06), 0 2px 4px -2px rgba(10,22,40,0.04);
+      transform: translateY(-2px);
+    }
+    .action-card:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen">
+      <div class="screen-content" style="padding-bottom: 20px; gap: 20px;">
+
+        <!-- Header -->
+        <div class="stagger-item d1" style="display:flex; align-items:center; justify-content:space-between; padding-top:4px;">
+          <div>
+            <div style="font-size:0.8rem; color:#94A3B8; font-weight:500;">Good morning</div>
+            <div style="font-size:1.3rem; font-weight:800; color:#1F2937; letter-spacing:-0.01em;">Welcome, Jane! <span style="display:inline-block; animation: wave 2s 1s ease-in-out 2;">&#128075;</span></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="position:relative; cursor:pointer;">
+              <i class="far fa-bell" style="font-size:20px; color:#64748B;"></i>
+            </div>
+            <div style="width:38px; height:38px; border-radius:50%; background:#0A1628; display:flex; align-items:center; justify-content:center; color:white; font-size:0.82rem; font-weight:700; cursor:pointer;">JD</div>
+          </div>
+        </div>
+
+        <!-- Progress Card -->
+        <div class="stagger-item d2" style="background:linear-gradient(135deg, #0A1628 0%, #2563EB 100%); border-radius:20px; padding:20px; position:relative; overflow:hidden;">
+          <div style="position:absolute; top:-20px; right:-20px; width:80px; height:80px; border-radius:50%; background:rgba(255,255,255,0.08);"></div>
+          <div style="position:absolute; bottom:-15px; left:-15px; width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,0.05);"></div>
+          <div style="position:relative; z-index:1;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+              <span style="font-size:0.72rem; font-weight:600; color:rgba(255,255,255,0.7); text-transform:uppercase; letter-spacing:0.06em;">Your Progress</span>
+              <span style="font-size:0.85rem; font-weight:800; color:white;">0%</span>
+            </div>
+            <!-- Progress bar -->
+            <div style="height:6px; background:rgba(255,255,255,0.15); border-radius:9999px; overflow:hidden; margin-bottom:14px;">
+              <div style="height:100%; width:0%; background:white; border-radius:9999px; transition:width 1s ease;"></div>
+            </div>
+            <p style="font-size:0.78rem; color:rgba(255,255,255,0.75); line-height:1.5;">Your dashboard will fill up as you work through your resolution journey.</p>
+          </div>
+        </div>
+
+        <!-- Let's Get Started -->
+        <div class="stagger-item d3">
+          <div style="font-size:0.75rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; padding:0 4px;">Let's Get Started</div>
+        </div>
+
+        <!-- Action Card 1: Start Analysis -->
+        <div class="stagger-item d4">
+          <div class="action-card" onclick="location.href='23-analysis-type.html'">
+            <div style="width:48px; height:48px; border-radius:14px; background:#EFF4FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-chart-line" style="font-size:20px; color:#2563EB;"></i>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:0.92rem; font-weight:700; color:#0A1628; margin-bottom:3px;">Start Your Analysis</div>
+              <div style="font-size:0.78rem; color:#94A3B8; line-height:1.4;">Begin the tax resolution wizard to discover your options</div>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size:12px; color:#CBD5E1; flex-shrink:0;"></i>
+          </div>
+        </div>
+
+        <!-- Action Card 2: Upload Transcripts -->
+        <div class="stagger-item d5">
+          <div class="action-card" onclick="location.href='25e-transcript-upload.html'">
+            <div style="width:48px; height:48px; border-radius:14px; background:#F0FDFA; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-cloud-arrow-up" style="font-size:20px; color:#0D9488;"></i>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:0.92rem; font-weight:700; color:#0A1628; margin-bottom:3px;">Upload Transcripts</div>
+              <div style="font-size:0.78rem; color:#94A3B8; line-height:1.4;">Connect your IRS account or upload tax transcripts</div>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size:12px; color:#CBD5E1; flex-shrink:0;"></i>
+          </div>
+        </div>
+
+        <!-- Action Card 3: Talk to Expert -->
+        <div class="stagger-item d6">
+          <div class="action-card" onclick="location.href='expert-bridge.html'">
+            <div style="width:48px; height:48px; border-radius:14px; background:#F5F0FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-headset" style="font-size:20px; color:#7C3AED;"></i>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:0.92rem; font-weight:700; color:#0A1628; margin-bottom:3px;">Talk to an Expert</div>
+              <div style="font-size:0.78rem; color:#94A3B8; line-height:1.4;">Connect with a licensed tax professional</div>
+            </div>
+            <i class="fas fa-chevron-right" style="font-size:12px; color:#CBD5E1; flex-shrink:0;"></i>
+          </div>
+        </div>
+
+        <!-- Social Proof -->
+        <div class="stagger-item d7" style="display:flex; align-items:center; gap:10px; padding:14px 16px; background:#ECFDF5; border-radius:14px; border:1px solid #D1FAE5;">
+          <i class="fas fa-chart-line" style="font-size:16px; color:#10B981;"></i>
+          <div>
+            <span style="font-size:0.78rem; font-weight:600; color:#065F46;">$127M+ in tax debt resolved</span>
+            <span style="font-size:0.68rem; color:#6B7280; display:block;">Trusted by 15,000+ taxpayers nationwide</span>
+          </div>
+        </div>
+
+        <!-- Reassurance -->
+        <div class="stagger-item d8" style="display:flex; align-items:center; justify-content:center; gap:6px; padding:8px 0;">
+          <i class="fas fa-lock" style="font-size:11px; color:#10B981;"></i>
+          <span style="font-size:0.72rem; color:#94A3B8; font-weight:500;">Your data is encrypted and secure</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Floating AI Chat Button -->
+    <div style="position: absolute; bottom: 90px; right: 20px; z-index: 25; animation: fadeInScale 0.5s 1.5s cubic-bezier(0.25,0.1,0.25,1) both;">
+      <button onclick="location.href='12-ai-chat.html'" style="width: 56px; height: 56px; border-radius: 50%; background: #2563EB; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(37,99,235,0.3); transition: transform 0.2s ease;">
+        <i class="fas fa-sparkles" style="font-size: 22px; color: white;"></i>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item active" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>
+</body>
+</html>

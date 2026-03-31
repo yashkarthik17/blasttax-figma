@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Spouse Tax Relief</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+
+    .relief-card {
+      background: white;
+      border: 1.5px solid #F3F4F6;
+      border-radius: 16px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .relief-card:hover {
+      border-color: #0A1628;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(10,22,40,0.06), 0 2px 4px -2px rgba(10,22,40,0.04);
+    }
+    .relief-card:active {
+      transform: scale(0.98);
+    }
+
+    .comparison-toggle {
+      background: white;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .comparison-toggle:hover {
+      border-color: rgba(10,22,40,0.15);
+    }
+
+    .comparison-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      user-select: none;
+    }
+
+    .comparison-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+      padding: 0 16px;
+    }
+    .comparison-toggle.open .comparison-body {
+      max-height: 800px;
+      padding: 0 16px 16px;
+    }
+    .comparison-toggle.open {
+      border-color: rgba(10,22,40,0.15);
+    }
+
+    .comparison-chevron {
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    .comparison-toggle.open .comparison-chevron {
+      transform: rotate(180deg);
+    }
+
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .diff-table th {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 6px;
+      text-align: left;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .diff-table td {
+      font-size: 0.72rem;
+      color: #64748B;
+      padding: 8px 6px;
+      border-bottom: 1px solid #F8FAFC;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+    .diff-table tr:last-child td { border-bottom: none; }
+
+    .btn-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      cursor: pointer;
+    }
+    .btn-hover:hover {
+      transform: translateY(-2px);
+    }
+    .btn-hover:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fas fa-signal" style="font-size:12px"></i>
+        <i class="fas fa-wifi" style="font-size:12px"></i>
+        <i class="fas fa-battery-full" style="font-size:12px"></i>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen -->
+    <div class="screen">
+
+      <!-- Header -->
+      <div class="screen-header" style="padding:14px 20px 12px;">
+        <div onclick="history.back()" style="width:36px; height:36px; border-radius:12px; background:#F8FAFC; border:1px solid #F3F4F6; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s ease; flex-shrink:0;">
+          <i class="fas fa-arrow-left" style="font-size:14px; color:#64748B;"></i>
+        </div>
+        <div style="flex:1; font-size:0.95rem; font-weight:800; color:#0A1628; text-align:center;">Spouse Relief</div>
+        <div style="width:36px; flex-shrink:0;"></div>
+      </div>
+
+      <div class="screen-content" style="padding-bottom: 20px; gap: 14px; padding-top:8px;">
+
+        <!-- Heading -->
+        <div class="stagger-item d1">
+          <div style="font-size:1.25rem; font-weight:800; color:#0A1628; letter-spacing:-0.01em; line-height:1.3;">Spouse Tax Relief</div>
+          <div style="font-size:0.78rem; color:#94A3B8; margin-top:4px; line-height:1.5;">Choose the type of relief that fits your situation</div>
+        </div>
+
+        <!-- Innocent Spouse Card -->
+        <div class="stagger-item d2 relief-card" onclick="window.location.href='36b-form-8857.html'">
+          <div style="display:flex; align-items:flex-start; gap:14px;">
+            <div style="width:48px; height:48px; border-radius:14px; background:#F5F0FF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-shield-heart" style="font-size:20px; color:#7C3AED;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span style="font-size:0.92rem; font-weight:800; color:#0A1628;">Innocent Spouse</span>
+                <span style="display:inline-flex; padding:2px 8px; background:#F5F0FF; border-radius:9999px; font-size:0.58rem; font-weight:700; color:#7C3AED;">FORM 8857</span>
+              </div>
+              <div style="font-size:0.78rem; color:#64748B; line-height:1.5;">
+                Request relief from joint tax liability caused by your spouse's errors or omissions on a joint return.
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; margin-top:10px;">
+                <span style="font-size:0.72rem; font-weight:600; color:#2563EB;">Get started</span>
+                <i class="fas fa-arrow-right" style="font-size:10px; color:#2563EB;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Injured Spouse Card -->
+        <div class="stagger-item d3 relief-card" onclick="window.location.href='77-injured-spouse.html'">
+          <div style="display:flex; align-items:flex-start; gap:14px;">
+            <div style="width:48px; height:48px; border-radius:14px; background:#FFF0F1; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i class="fas fa-hand-holding-heart" style="font-size:20px; color:#E63946;"></i>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span style="font-size:0.92rem; font-weight:800; color:#0A1628;">Injured Spouse</span>
+                <span style="display:inline-flex; padding:2px 8px; background:#FFF0F1; border-radius:9999px; font-size:0.58rem; font-weight:700; color:#E63946;">FORM 8379</span>
+              </div>
+              <div style="font-size:0.78rem; color:#64748B; line-height:1.5;">
+                Claim your share of a joint refund that was offset by your spouse's prior debt (child support, student loans, back taxes).
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; margin-top:10px;">
+                <span style="font-size:0.72rem; font-weight:600; color:#2563EB;">Get started</span>
+                <i class="fas fa-arrow-right" style="font-size:10px; color:#2563EB;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- "Which do I need?" Expandable -->
+        <div class="stagger-item d4 comparison-toggle" onclick="toggleComparison(this)">
+          <div class="comparison-header">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:30px; height:30px; border-radius:8px; background:#EBF0FF; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-circle-question" style="font-size:12px; color:#2563EB;"></i>
+              </div>
+              <span style="font-size:0.85rem; font-weight:700; color:#0A1628;">Which do I need?</span>
+            </div>
+            <i class="fas fa-chevron-down comparison-chevron" style="font-size:11px; color:#CBD5E1;"></i>
+          </div>
+          <div class="comparison-body">
+            <!-- Quick descriptions -->
+            <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+              <div style="padding:10px 12px; background:#F5F0FF; border-radius:10px;">
+                <div style="font-size:0.72rem; font-weight:700; color:#7C3AED; margin-bottom:2px;">Innocent Spouse</div>
+                <div style="font-size:0.72rem; color:#64748B; line-height:1.5;">You were wrongly assessed tax due to your spouse's actions &mdash; underreported income, false deductions, or fraud on a joint return.</div>
+              </div>
+              <div style="padding:10px 12px; background:#FFF0F1; border-radius:10px;">
+                <div style="font-size:0.72rem; font-weight:700; color:#E63946; margin-bottom:2px;">Injured Spouse</div>
+                <div style="font-size:0.72rem; color:#64748B; line-height:1.5;">Your share of a joint refund was taken (offset) to pay your spouse's separate debt &mdash; past-due child support, federal student loans, or prior-year taxes.</div>
+              </div>
+              <div style="padding:10px 12px; background:#F0FDFA; border-radius:10px;">
+                <div style="font-size:0.72rem; font-weight:700; color:#0D9488; margin-bottom:2px;">Equitable Relief</div>
+                <div style="font-size:0.72rem; color:#64748B; line-height:1.5;">A catch-all when you don't qualify for innocent or injured spouse. Available when it would be inequitable to hold you liable. Filed via Form 8857.</div>
+              </div>
+            </div>
+
+            <!-- Key Differences Table -->
+            <div style="font-size:0.68rem; font-weight:700; color:#CBD5E1; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Key Differences</div>
+            <table class="diff-table">
+              <thead>
+                <tr>
+                  <th style="width:28%;"></th>
+                  <th style="width:36%;">Innocent</th>
+                  <th style="width:36%;">Injured</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600; color:#0A1628;">IRS Form</td>
+                  <td>8857</td>
+                  <td>8379</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600; color:#0A1628;">Issue</td>
+                  <td>Spouse caused wrong tax amount</td>
+                  <td>Refund taken for spouse's debt</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600; color:#0A1628;">Relief Type</td>
+                  <td>Remove liability from you</td>
+                  <td>Refund your portion</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600; color:#0A1628;">Deadline</td>
+                  <td>Generally 2 years from first collection</td>
+                  <td>File with return or within 3 years</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600; color:#0A1628;">Knowledge</td>
+                  <td>Must show you didn't know of errors</td>
+                  <td>No knowledge requirement</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Not sure? CTA -->
+        <div class="stagger-item d5" style="background:linear-gradient(135deg, #0A1628 0%, #1E3A5F 100%); border-radius:16px; padding:20px; text-align:center;">
+          <div style="width:44px; height:44px; border-radius:12px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; margin:0 auto 12px;">
+            <i class="fas fa-headset" style="font-size:18px; color:white;"></i>
+          </div>
+          <div style="font-size:0.92rem; font-weight:800; color:white; margin-bottom:4px;">Not sure which you need?</div>
+          <div style="font-size:0.75rem; color:rgba(255,255,255,0.6); line-height:1.5; margin-bottom:14px;">
+            Our tax experts can review your situation and recommend the right path forward.
+          </div>
+          <div class="btn-hover" onclick="window.location.href='35-expert-chat.html'" style="padding:12px 24px; background:#00A651; border-radius:9999px; color:white; font-size:0.82rem; font-weight:700; display:inline-flex; align-items:center; gap:8px;">
+            <i class="fas fa-message" style="font-size:12px;"></i> Talk to an Expert
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='43-resolution-plan.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function toggleComparison(el) {
+      el.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

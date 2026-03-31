@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Splash</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #0A1628;
+    }
+
+    .phone-frame {
+      background: #0A1628;
+    }
+
+    /* Floating pill shapes -- hidden for flat design */
+    .glass-pill {
+      display: none;
+    }
+
+    .pill-1 {
+      width: 180px;
+      height: 50px;
+      top: 12%;
+      left: -30px;
+      transform: rotate(-25deg);
+      animation: pillFloat1 14s ease-in-out infinite, pillFadeIn 1.2s 0.3s ease-out forwards;
+    }
+
+    .pill-2 {
+      width: 220px;
+      height: 55px;
+      top: 28%;
+      right: -50px;
+      transform: rotate(15deg);
+      animation: pillFloat2 16s ease-in-out infinite, pillFadeIn 1.2s 0.5s ease-out forwards;
+    }
+
+    .pill-3 {
+      width: 160px;
+      height: 45px;
+      bottom: 28%;
+      left: -20px;
+      transform: rotate(20deg);
+      animation: pillFloat3 12s ease-in-out infinite, pillFadeIn 1.2s 0.5s ease-out forwards;
+    }
+
+    .pill-4 {
+      width: 200px;
+      height: 48px;
+      bottom: 14%;
+      right: -40px;
+      transform: rotate(-12deg);
+      animation: pillFloat4 18s ease-in-out infinite, pillFadeIn 1.2s 0.5s ease-out forwards;
+    }
+
+    @keyframes pillFadeIn {
+      from { opacity: 0; transform: scale(0.8) rotate(var(--rotate, 0deg)); }
+      to { opacity: 1; }
+    }
+
+    @keyframes pillFloat1 {
+      0%, 100% { transform: rotate(-25deg) translateY(0) translateX(0); }
+      33% { transform: rotate(-22deg) translateY(-12px) translateX(5px); }
+      66% { transform: rotate(-28deg) translateY(8px) translateX(-3px); }
+    }
+
+    @keyframes pillFloat2 {
+      0%, 100% { transform: rotate(15deg) translateY(0) translateX(0); }
+      33% { transform: rotate(18deg) translateY(10px) translateX(-6px); }
+      66% { transform: rotate(12deg) translateY(-8px) translateX(4px); }
+    }
+
+    @keyframes pillFloat3 {
+      0%, 100% { transform: rotate(20deg) translateY(0) translateX(0); }
+      50% { transform: rotate(23deg) translateY(-14px) translateX(6px); }
+    }
+
+    @keyframes pillFloat4 {
+      0%, 100% { transform: rotate(-12deg) translateY(0) translateX(0); }
+      50% { transform: rotate(-15deg) translateY(10px) translateX(-5px); }
+    }
+
+    /* Gradient overlay -- removed for flat design */
+    .splash-gradient {
+      display: none;
+    }
+
+    /* Logo animation */
+    .logo-container {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      animation: logoEntrance 1.4s 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes logoEntrance {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .logo-text {
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .logo-text .blast {
+      color: #E63946;
+    }
+
+    .logo-text .tax {
+      color: #0A1628;
+    }
+
+    /* DEBT wordmark */
+    .debt-wordmark {
+      opacity: 0;
+      transform: translateY(15px);
+      animation: debtEntrance 1s 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #64748B;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    @keyframes debtEntrance {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tagline */
+    .tagline {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: taglineEntrance 1s 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      color: #94A3B8;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 40px;
+    }
+
+    @keyframes taglineEntrance {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bouncing dots */
+    .dots-loader {
+      display: flex;
+      gap: 8px;
+      margin-top: 32px;
+      opacity: 0;
+      animation: dotsEntrance 0.5s 2s ease-out forwards;
+    }
+
+    @keyframes dotsEntrance {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(10, 22, 40, 0.5);
+      animation: dotBounce 1.4s ease-in-out infinite;
+    }
+
+    .dot:nth-child(1) { animation-delay: 0s; }
+    .dot:nth-child(2) { animation-delay: 0.16s; }
+    .dot:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Tap to continue */
+    .tap-continue {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #94A3B8;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      cursor: pointer;
+    }
+
+    .tap-continue.visible {
+      opacity: 1;
+      animation: gentlePulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Subtle noise texture overlay */
+    .noise-overlay {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame" style="overflow: hidden;">
+    <!-- Background layers -->
+    <div class="splash-gradient"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Glassmorphic floating pills -->
+    <div class="glass-pill pill-1"></div>
+    <div class="glass-pill pill-2"></div>
+    <div class="glass-pill pill-3"></div>
+    <div class="glass-pill pill-4"></div>
+
+    <!-- Center content -->
+    <div class="screen" style="justify-content: center; align-items: center; text-align: center; position: relative; z-index: 5;">
+      <div class="logo-container">
+        <div class="logo-text">
+          <span class="blast">Blast</span><span class="tax">Tax</span>
+        </div>
+        <div class="debt-wordmark">DEBT</div>
+      </div>
+
+      <div class="tagline">Your path to tax freedom</div>
+
+      <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; opacity: 0; animation: fadeIn 1s 2s ease forwards;">
+        <div style="display: flex;">
+          <i class="fas fa-star" style="font-size: 11px; color: #F59E0B;"></i>
+          <i class="fas fa-star" style="font-size: 11px; color: #F59E0B;"></i>
+          <i class="fas fa-star" style="font-size: 11px; color: #F59E0B;"></i>
+          <i class="fas fa-star" style="font-size: 11px; color: #F59E0B;"></i>
+          <i class="fas fa-star-half-stroke" style="font-size: 11px; color: #F59E0B;"></i>
+        </div>
+        <span style="font-size: 0.72rem; color: #64748B; font-weight: 500;">Trusted by 15,000+ taxpayers</span>
+      </div>
+
+      <div class="dots-loader">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <!-- Tap to continue -->
+    <div class="tap-continue" id="tapContinue" role="button" aria-label="Tap to continue to login">Tap to continue</div>
+  </div>
+
+  <style>
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+
+  <script>
+    // Show "Tap to continue" after 3 seconds
+    setTimeout(() => {
+      document.getElementById('tapContinue').classList.add('visible');
+    }, 3000);
+
+    // Navigate on tap
+    document.getElementById('tapContinue').addEventListener('click', () => {
+      document.querySelector('.phone-frame').style.transition = 'opacity 0.5s ease';
+      document.querySelector('.phone-frame').style.opacity = '0';
+      setTimeout(() => {
+        window.location.href = '02-login.html';
+      }, 500);
+    });
+  </script>
+</body>
+</html>

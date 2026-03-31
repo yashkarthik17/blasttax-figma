@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Liens & Levies</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.20s; }
+    .d4 { animation-delay: 0.30s; }
+    .d5 { animation-delay: 0.40s; }
+    .d6 { animation-delay: 0.50s; }
+    .d7 { animation-delay: 0.60s; }
+    .d8 { animation-delay: 0.70s; }
+    .d9 { animation-delay: 0.80s; }
+    .d10 { animation-delay: 0.90s; }
+
+    .info-card {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .tab-bar {
+      display: flex;
+      background: var(--color-surface-alt, #F8FAFC);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--color-muted);
+      cursor: pointer;
+      transition: all 0.5s ease;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: white;
+      color: #0A1628;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    .lien-type {
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .stop-method {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+    }
+    .stop-dot {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.6875rem;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="phone-status-bar">
+    <span>9:41</span>
+    <div class="phone-status-icons">
+      <i class="fa-solid fa-signal" style="font-size:12px"></i>
+      <i class="fa-solid fa-wifi" style="font-size:12px"></i>
+      <i class="fa-solid fa-battery-full" style="font-size:12px"></i>
+    </div>
+  </div>
+
+  <div class="screen">
+    <!-- Header -->
+    <div class="screen-header">
+      <button class="btn-icon"><i class="fa-solid fa-arrow-left"></i></button>
+      <span class="screen-header-title">Liens & Levies</span>
+    </div>
+
+    <div class="screen-content" style="padding-bottom: 20px;">
+      <!-- Title -->
+      <div class="stagger-item d1" style="margin-bottom: 4px;">
+        <h1 style="font-size: 1.25rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">Remove IRS Liens and Stop Levies</h1>
+      </div>
+      <div class="stagger-item d2" style="margin-bottom: 18px;">
+        <p style="font-size: 0.8125rem; color: var(--color-muted);">Protect your property and bank accounts</p>
+      </div>
+
+      <!-- Tab Bar -->
+      <div class="stagger-item d3" style="margin-bottom: 18px;">
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab('liens')">
+            <i class="fa-solid fa-link" style="margin-right: 4px; font-size: 11px;"></i> Liens
+          </button>
+          <button class="tab-btn" onclick="switchTab('levies')">
+            <i class="fa-solid fa-hand" style="margin-right: 4px; font-size: 11px;"></i> Levies
+          </button>
+        </div>
+      </div>
+
+      <!-- LIENS TAB -->
+      <div id="tab-liens" class="tab-content active">
+        <!-- What is a lien -->
+        <div class="stagger-item d4" style="margin-bottom: 14px;">
+          <div style="padding: 12px 14px; background: #EBF0FF; border-radius: 12px; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-info-circle" style="color: #0A1628; font-size: 14px;"></i>
+            <p style="font-size: 0.8125rem; color: #0A1628; font-weight: 600;">A legal claim on your property (TC 582 -- NFTL filed)</p>
+          </div>
+        </div>
+
+        <!-- Lien Types -->
+        <div class="stagger-item d5">
+          <!-- Lien Release -->
+          <div class="lien-type">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="width: 32px; height: 32px; border-radius: 10px; background: #E6F9EE; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fa-solid fa-unlock" style="font-size: 14px; color: #00A651;"></i>
+              </div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Lien Release</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">Form 668(Z)</p>
+              </div>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--color-muted);">Removes lien after full payment or CSED expiration</p>
+          </div>
+
+          <!-- Lien Withdrawal -->
+          <div class="lien-type">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="width: 32px; height: 32px; border-radius: 10px; background: #EBF0FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fa-solid fa-eraser" style="font-size: 14px; color: #0A1628;"></i>
+              </div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Lien Withdrawal</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">Form 12277</p>
+              </div>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--color-muted); margin-bottom: 8px;">Removes NFTL from public record</p>
+            <div style="padding: 8px 10px; background: var(--color-surface-alt, #F8FAFC); border-radius: 8px;">
+              <p style="font-size: 0.6875rem; color: var(--color-muted);">Conditions: IA with DDIA, balance &lt;$25K, 3 consecutive payments</p>
+            </div>
+          </div>
+
+          <!-- Lien Subordination -->
+          <div class="lien-type">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="width: 32px; height: 32px; border-radius: 10px; background: #F5F0FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fa-solid fa-layer-group" style="font-size: 14px; color: #7C3AED;"></i>
+              </div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Lien Subordination</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">Form 14134</p>
+              </div>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--color-muted);">Allows another creditor priority (e.g., refinancing a mortgage)</p>
+          </div>
+
+          <!-- Lien Discharge -->
+          <div class="lien-type">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <div style="width: 32px; height: 32px; border-radius: 10px; background: #FFF7ED; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fa-solid fa-house-circle-xmark" style="font-size: 14px; color: #D97706;"></i>
+              </div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Lien Discharge</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">Form 14135</p>
+              </div>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--color-muted);">Removes lien from specific property (e.g., selling a property)</p>
+          </div>
+        </div>
+
+        <!-- Current Status -->
+        <div class="stagger-item d6" style="margin-top: 6px; margin-bottom: 18px;">
+          <div style="padding: 14px 16px; background: #FFF0F1; border: 1px solid rgba(230,57,70,0.15); border-radius: 14px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <i class="fa-solid fa-circle-exclamation" style="font-size: 13px; color: #E63946;"></i>
+              <span style="font-size: 0.8125rem; font-weight: 700; color: #991B1B;">Current Status</span>
+            </div>
+            <p style="font-size: 0.75rem; color: #B91C1C;">NFTL filed -- TC 582 -- Recorded Los Angeles County, CA</p>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="stagger-item d7">
+          <button class="btn btn-primary" style="width: 100%; background: #00A651; border-color: #00A651;">
+            <i class="fa-solid fa-file-signature"></i>
+            Request Lien Withdrawal
+          </button>
+        </div>
+      </div>
+
+      <!-- LEVIES TAB -->
+      <div id="tab-levies" class="tab-content">
+        <!-- What is a levy -->
+        <div style="margin-bottom: 14px;">
+          <div style="padding: 12px 14px; background: #FFF0F1; border-radius: 12px; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #E63946; font-size: 14px;"></i>
+            <p style="font-size: 0.8125rem; color: #991B1B; font-weight: 600;">IRS seizes your property -- bank accounts, wages, etc.</p>
+          </div>
+        </div>
+
+        <!-- Levy Types -->
+        <div style="margin-bottom: 16px;">
+          <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 10px;">Types of Levies</p>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: 14px;">
+              <div style="width: 36px; height: 36px; border-radius: 10px; background: #EBF0FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fa-solid fa-building-columns" style="font-size: 14px; color: #0A1628;"></i>
+              </div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Bank Levy</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">One-time freeze, 21-day hold before seizure</p>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: 14px;">
+              <div style="width: 36px; height: 36px; border-radius: 10px; background: #FFF7ED; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fa-solid fa-money-bill-wave" style="font-size: 14px; color: #D97706;"></i>
+              </div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Wage Garnishment</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">Continuous until resolved</p>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: 14px;">
+              <div style="width: 36px; height: 36px; border-radius: 10px; background: #FFF0F1; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <i class="fa-solid fa-house-circle-xmark" style="font-size: 14px; color: #E63946;"></i>
+              </div>
+              <div>
+                <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Property Seizure</p>
+                <p style="font-size: 0.6875rem; color: var(--color-muted);">Real estate, vehicles (requires manager approval)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How to Stop -->
+        <div style="margin-bottom: 16px;">
+          <div class="info-card">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+              <div style="width: 28px; height: 28px; border-radius: 8px; background: #E6F9EE; display: flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-shield-halved" style="font-size: 13px; color: #00A651;"></i>
+              </div>
+              <span style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">How to Stop a Levy</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <div class="stop-method">
+                <div class="stop-dot" style="background: #EBF0FF; color: #0A1628;">1</div>
+                <div>
+                  <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Enter Installment Agreement</p>
+                  <p style="font-size: 0.6875rem; color: var(--color-muted);">Immediate levy release</p>
+                </div>
+              </div>
+              <div class="stop-method">
+                <div class="stop-dot" style="background: #F5F0FF; color: #7C3AED;">2</div>
+                <div>
+                  <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">File OIC</p>
+                  <p style="font-size: 0.6875rem; color: var(--color-muted);">TC 480 stops levies</p>
+                </div>
+              </div>
+              <div class="stop-method">
+                <div class="stop-dot" style="background: #F0FDFA; color: #0D9488;">3</div>
+                <div>
+                  <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Request CNC</p>
+                  <p style="font-size: 0.6875rem; color: var(--color-muted);">Hardship stops levies</p>
+                </div>
+              </div>
+              <div class="stop-method">
+                <div class="stop-dot" style="background: #FFF7ED; color: #D97706;">4</div>
+                <div>
+                  <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">File CDP Hearing</p>
+                  <p style="font-size: 0.6875rem; color: var(--color-muted);">Form 12153 within 30 days of notice</p>
+                </div>
+              </div>
+              <div class="stop-method">
+                <div class="stop-dot" style="background: #E6F9EE; color: #00A651;">5</div>
+                <div>
+                  <p style="font-size: 0.8125rem; font-weight: 700; color: var(--color-foreground);">Prove economic hardship</p>
+                  <p style="font-size: 0.6875rem; color: var(--color-muted);">IRS must release if levy causes hardship</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form 668-D -->
+        <div style="margin-bottom: 18px;">
+          <div style="padding: 12px 14px; background: #E6F9EE; border-radius: 12px; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-file-circle-check" style="color: #00A651; font-size: 14px;"></i>
+            <p style="font-size: 0.8125rem; color: #166534; font-weight: 600;">Form 668-D: Certificate of Release of Federal Tax Levy</p>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div>
+          <button class="btn btn-primary" style="width: 100%; background: #E63946; border-color: #E63946;">
+            <i class="fa-solid fa-hand"></i>
+            Stop Active Levy
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>
+
+<script>
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+    if (tab === 'liens') {
+      document.querySelectorAll('.tab-btn')[0].classList.add('active');
+      document.getElementById('tab-liens').classList.add('active');
+    } else {
+      document.querySelectorAll('.tab-btn')[1].classList.add('active');
+      document.getElementById('tab-levies').classList.add('active');
+    }
+  }
+</script>
+
+</body>
+</html>

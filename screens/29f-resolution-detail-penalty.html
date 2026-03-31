@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Penalty Abatement</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      position: relative;
+    }
+    .step-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 42px;
+      bottom: 0;
+      width: 2px;
+      background: var(--color-border);
+    }
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: #0A1628;
+      color: white;
+      z-index: 1;
+    }
+
+    .penalty-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+    }
+    .penalty-bar-fill {
+      flex: 1;
+      height: 8px;
+      background: var(--color-border-light);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .penalty-bar-fill-inner {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Penalty Abatement</span>
+        <div style="width: 40px;"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="gap: 16px; padding-bottom: 24px;">
+        <!-- Heading -->
+        <div class="stagger-item d1">
+          <h1 class="text-h1" style="margin-bottom: 4px; color: #00A651;">Remove $5,300 in Penalties</h1>
+          <p class="text-body-sm text-muted-light">Eliminate IRS penalties from your balance</p>
+        </div>
+
+        <!-- Plain-English Summary -->
+        <div style="background: #FFFBEB; border-radius: 16px; padding: 18px; margin-bottom: 16px; border: 1px solid rgba(245,166,35,0.12);">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <div style="width: 36px; height: 36px; border-radius: 10px; background: #F59E0B; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-eraser" style="font-size: 14px; color: white;"></i>
+            </div>
+            <h3 style="font-size: 0.95rem; font-weight: 800; color: #0A1628;">What is Penalty Abatement?</h3>
+          </div>
+          <p style="font-size: 0.82rem; color: #374151; line-height: 1.6;"><strong>Removing penalties</strong> the IRS added to your tax debt. If you had a good reason for filing late or paying late (like illness, disaster, or a clean prior record), the IRS may waive those penalties entirely.</p>
+        </div>
+
+        <!-- Penalty Breakdown -->
+        <div class="card stagger-item d2">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-placeholder); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;">
+            Your Penalty Breakdown
+          </div>
+
+          <div class="penalty-bar">
+            <div style="min-width: 100px;">
+              <div style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">Failure to File</div>
+              <div style="font-size: 10px; color: var(--color-muted);">TC 170</div>
+            </div>
+            <div class="penalty-bar-fill">
+              <div class="penalty-bar-fill-inner" style="width: 60%; background: #E63946;"></div>
+            </div>
+            <span style="font-size: 14px; font-weight: 700; color: var(--brand-red); min-width: 50px; text-align: right;">$3,200</span>
+          </div>
+
+          <div class="penalty-bar">
+            <div style="min-width: 100px;">
+              <div style="font-size: 12px; font-weight: 600; color: var(--color-foreground);">Failure to Pay</div>
+              <div style="font-size: 10px; color: var(--color-muted);">TC 276</div>
+            </div>
+            <div class="penalty-bar-fill">
+              <div class="penalty-bar-fill-inner" style="width: 40%; background: #F59E0B;"></div>
+            </div>
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-warning); min-width: 50px; text-align: right;">$2,100</span>
+          </div>
+
+          <div style="border-top: 2px solid var(--color-border); margin-top: 8px; padding-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Total Penalties</span>
+            <span style="font-size: 20px; font-weight: 800; color: var(--brand-red);">$5,300</span>
+          </div>
+        </div>
+
+        <!-- FTA Eligibility -->
+        <div class="card stagger-item d3" style="border-color: rgba(0, 166, 81, 0.25); background: white; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
+            <div style="width: 36px; height: 36px; border-radius: 10px; background: #00A651; display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-shield-check" style="color: white; font-size: 16px;"></i>
+            </div>
+            <div>
+              <div style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">FTA Eligibility</div>
+              <span class="badge badge-success" style="font-size: 10px; margin-top: 2px;">You Qualify!</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+              <i class="fa-solid fa-circle-check" style="color: #00A651; font-size: 13px;"></i>
+              <span style="color: var(--color-foreground); font-weight: 500;">No penalties in past 3 years (2022-2024 clean)</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+              <i class="fa-solid fa-circle-check" style="color: #00A651; font-size: 13px;"></i>
+              <span style="color: var(--color-foreground); font-weight: 500;">All returns filed</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 12px;">
+              <i class="fa-solid fa-circle-check" style="color: #00A651; font-size: 13px;"></i>
+              <span style="color: var(--color-foreground); font-weight: 500;">Current on payments/IA</span>
+            </div>
+          </div>
+
+          <div style="background: white; border-radius: 12px; padding: 14px; text-align: center; border: 1px solid rgba(0, 166, 81, 0.15);">
+            <div style="font-size: 12px; color: var(--color-muted); margin-bottom: 4px;">Estimated Savings</div>
+            <div style="font-size: 28px; font-weight: 900; color: #00A651; letter-spacing: -0.02em;">$5,300</div>
+            <div style="font-size: 11px; color: #065F46; font-weight: 600;">100% of penalties removed</div>
+          </div>
+        </div>
+
+        <!-- How FTA Works -->
+        <div class="card stagger-item d4">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-placeholder); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px;">
+            How FTA Works
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">1</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Call IRS at 800-829-1040</div>
+              <div style="font-size: 11px; color: var(--color-muted); margin-top: 2px;">Or have your representative call on your behalf</div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">2</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Request First-Time Abatement</div>
+              <div style="font-size: 11px; color: var(--color-muted); margin-top: 2px;">Reference IRC &sect; 6651 administrative waiver</div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number">3</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">TC 271 posts &mdash; penalties removed</div>
+              <div style="font-size: 11px; color: var(--color-muted); margin-top: 2px;">Usually processed same day by phone</div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-number" style="background: #00A651;">4</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Balance drops to $41,950</div>
+              <div style="font-size: 11px; color: var(--color-muted); margin-top: 2px;">From $47,250 &rarr; $41,950 (saved $5,300)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strategic Tip -->
+        <div class="alert stagger-item d5" style="background: white; border: 1.5px solid rgba(0, 61, 165, 0.15); border-radius: 14px;">
+          <i class="fa-solid fa-chess-knight" style="color: var(--brand-blue); font-size: 18px;"></i>
+          <div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground); margin-bottom: 4px;">
+              Pro Tip: Apply FTA BEFORE Filing an OIC
+            </div>
+            <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5;">
+              Lower balance = lower RCP = lower offer amount. This is <strong style="color: var(--brand-blue);">"Play A: Balance Reducer"</strong> strategy.
+            </div>
+          </div>
+        </div>
+
+        <!-- Reasonable Cause Backup -->
+        <div class="card stagger-item d6" style="background: var(--color-surface-alt); border-color: var(--color-border-light);">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <i class="fa-solid fa-shield-halved" style="color: var(--color-muted); font-size: 14px;"></i>
+            <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Reasonable Cause (Backup)</span>
+          </div>
+          <div style="font-size: 12px; color: var(--color-muted); line-height: 1.5; margin-bottom: 8px;">
+            If FTA is denied, try Reasonable Cause abatement. Qualifying reasons include:
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--color-muted-light);">
+              <i class="fa-solid fa-circle" style="font-size: 4px;"></i> Serious illness or hospitalization
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--color-muted-light);">
+              <i class="fa-solid fa-circle" style="font-size: 4px;"></i> Natural disaster or casualty
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--color-muted-light);">
+              <i class="fa-solid fa-circle" style="font-size: 4px;"></i> Death of immediate family member
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--color-muted-light);">
+              <i class="fa-solid fa-circle" style="font-size: 4px;"></i> Inability to obtain records
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--color-muted-light);">
+              <i class="fa-solid fa-circle" style="font-size: 4px;"></i> IRS error or incorrect advice
+            </div>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="stagger-item d7" style="margin-top: 4px;">
+          <button class="btn btn-primary" style="margin-bottom: 12px;">
+            Request FTA Now <i class="fa-solid fa-phone" style="font-size: 12px;"></i>
+          </button>
+          <div style="text-align: center;">
+            <a href="29c-resolution-detail-oic.html" style="font-size: 13px; font-weight: 600; color: var(--brand-blue);">
+              <i class="fa-solid fa-chess" style="font-size: 11px; margin-right: 4px;"></i>
+              Use with OIC Strategy
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='29-results.html'">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <span>Analyze</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+    </nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Form 12153 CDP Hearing</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B', danger: '#E63946',
+          info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: { 'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)' },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .section-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .section-card.animate-in {
+      animation: cardIn 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-foreground);
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .field-input:focus {
+      border-color: var(--brand-blue);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(0, 61, 165, 0.08);
+    }
+
+    .field-input::placeholder {
+      color: var(--color-placeholder);
+      font-weight: 400;
+    }
+
+    .field-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238585A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .field-row .field-group {
+      flex: 1;
+    }
+
+    .countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .countdown-badge.warning {
+      background: var(--color-warning-light);
+      color: #92400E;
+      border: 1px solid var(--color-warning-border);
+    }
+
+    .countdown-badge.danger {
+      background: var(--color-danger-light);
+      color: #991B1B;
+      border: 1px solid var(--color-danger-border);
+      animation: countdownPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes countdownPulse { 0%, 100% { transform: scale(1); } }
+
+    .issue-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border-light);
+      cursor: pointer;
+      transition: background 0.2s ease;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .issue-check:last-child {
+      border-bottom: none;
+    }
+
+    .issue-check.animate-in {
+      animation: issueIn 0.4s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+
+    @keyframes issueIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .issue-checkbox {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--color-border);
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      margin-top: 1px;
+    }
+
+    .issue-check.checked .issue-checkbox {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue);
+    }
+
+    .issue-check.checked .issue-checkbox::after {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 11px;
+      color: white;
+    }
+
+    .other-textarea {
+      display: none;
+      margin-top: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--color-surface-alt);
+      border: 1.5px solid var(--color-border);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--color-foreground);
+      outline: none;
+      resize: vertical;
+      min-height: 60px;
+      box-sizing: border-box;
+    }
+
+    .other-textarea:focus {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(0, 61, 165, 0.08);
+    }
+
+    .other-textarea.show {
+      display: block;
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-border);
+      transition: all 0.3s ease;
+    }
+
+    .step-dot.active {
+      width: 24px;
+      border-radius: 9999px;
+      background: var(--brand-blue);
+    }
+
+    .step-dot.completed {
+      background: var(--color-success);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Form 12153 &mdash; CDP Hearing</span>
+      </div>
+
+      <!-- Progress Steps -->
+      <div style="padding: 0 20px 8px; display: flex; align-items: center; justify-content: space-between;">
+        <div class="step-dots">
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+        </div>
+        <span style="font-size: 11px; font-weight: 600; color: var(--color-muted-light);">Step 1 of 3</span>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="padding-top: 8px;">
+        <!-- Heading -->
+        <div style="margin-bottom: 6px; opacity: 0; animation: fadeInUp 0.5s 0.2s ease forwards;">
+          <h1 style="font-size: 1.2rem; font-weight: 800; color: var(--color-foreground); line-height: 1.3;">
+            Request a Collection Due Process Hearing
+          </h1>
+          <p style="font-size: 12px; color: var(--color-muted-light); margin-top: 6px; line-height: 1.5;">
+            You have 30 days from the date of your notice to request a CDP hearing
+          </p>
+        </div>
+
+        <!-- Taxpayer Identification (Lines 1-3) -->
+        <div class="section-card" id="sc0">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 32px; height: 32px; border-radius: 10px; background: var(--brand-blue-light); display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-user" style="font-size: 14px; color: var(--brand-blue);"></i>
+            </div>
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Taxpayer Information</span>
+          </div>
+
+          <div class="field-group">
+            <label>Full Name (Line 1)</label>
+            <div class="field-input" style="background: #F8FAFC; border-color: #F3F4F6; position: relative;">
+              Jane M. Doe
+              <i class="fas fa-lock" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #CBD5E1; font-size: 11px;"></i>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label>SSN / EIN (Line 2)</label>
+              <div class="field-input" style="background: #F8FAFC; border-color: #F3F4F6; letter-spacing: 0.03em;">
+                ***-**-4589
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Phone Number</label>
+              <input type="tel" class="field-input" value="(512) 555-0198">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Address (Line 3)</label>
+            <div class="field-input" style="background: #F8FAFC; border-color: #F3F4F6; position: relative;">
+              1234 Elm Street, Austin, TX 78701
+              <i class="fas fa-lock" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #CBD5E1; font-size: 11px;"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- CDP vs. Equivalent Hearing -->
+        <div class="section-card" id="sc-hearing-type">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 32px; height: 32px; border-radius: 10px; background: var(--color-info-light); display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-scale-balanced" style="font-size: 14px; color: var(--color-info);"></i>
+            </div>
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Hearing Type</span>
+          </div>
+
+          <!-- CDP Option -->
+          <div class="hearing-option" onclick="selectHearing(this, 'cdp')" style="display: flex; gap: 12px; padding: 14px; background: #EBF0FF; border: 1.5px solid #0A1628; border-radius: 14px; margin-bottom: 8px; cursor: pointer; transition: all 0.3s ease;">
+            <div style="width: 22px; height: 22px; border: 2px solid #0A1628; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px; background: #0A1628;">
+              <div style="width: 8px; height: 8px; border-radius: 50%; background: white;"></div>
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: #0A1628; margin-bottom: 4px;">CDP Hearing <span style="display: inline-flex; padding: 2px 6px; background: #E6F9EE; border-radius: 9999px; font-size: 0.58rem; font-weight: 700; color: #00A651; margin-left: 4px;">WITHIN 30 DAYS</span></div>
+              <div style="font-size: 0.72rem; color: #64748B; line-height: 1.5;">
+                <div style="margin-bottom: 2px;"><i class="fa-solid fa-check" style="font-size: 8px; color: #00A651; margin-right: 4px;"></i> Collection <strong>suspended</strong> during hearing</div>
+                <div style="margin-bottom: 2px;"><i class="fa-solid fa-check" style="font-size: 8px; color: #00A651; margin-right: 4px;"></i> CSED <strong>tolled</strong> (clock pauses)</div>
+                <div><i class="fa-solid fa-check" style="font-size: 8px; color: #00A651; margin-right: 4px;"></i> <strong>Tax Court rights</strong> if you disagree</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Equivalent Hearing Option -->
+          <div class="hearing-option" onclick="selectHearing(this, 'equivalent')" style="display: flex; gap: 12px; padding: 14px; background: white; border: 1.5px solid var(--color-border); border-radius: 14px; cursor: pointer; transition: all 0.3s ease;">
+            <div style="width: 22px; height: 22px; border: 2px solid #D5D5E0; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px;">
+            </div>
+            <div style="flex: 1;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: #0A1628; margin-bottom: 4px;">Equivalent Hearing <span style="display: inline-flex; padding: 2px 6px; background: #FFF0F1; border-radius: 9999px; font-size: 0.58rem; font-weight: 700; color: #E63946; margin-left: 4px;">AFTER 30 DAYS</span></div>
+              <div style="font-size: 0.72rem; color: #64748B; line-height: 1.5;">
+                <div style="margin-bottom: 2px;"><i class="fa-solid fa-xmark" style="font-size: 8px; color: #E63946; margin-right: 4px;"></i> Collection <strong>NOT suspended</strong></div>
+                <div style="margin-bottom: 2px;"><i class="fa-solid fa-xmark" style="font-size: 8px; color: #E63946; margin-right: 4px;"></i> CSED <strong>NOT tolled</strong></div>
+                <div><i class="fa-solid fa-xmark" style="font-size: 8px; color: #E63946; margin-right: 4px;"></i> <strong>No Tax Court rights</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tax Periods & Type (Line 4) -->
+        <div class="section-card" id="sc-tax-periods">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 32px; height: 32px; border-radius: 10px; background: var(--color-success-light); display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-calendar-days" style="font-size: 14px; color: var(--color-success);"></i>
+            </div>
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Tax Periods (Line 4)</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label>Tax Year(s)</label>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <span onclick="this.classList.toggle('selected'); this.style.background=this.classList.contains('selected')?'#0A1628':'#F8FAFC'; this.style.color=this.classList.contains('selected')?'white':'#0A1628'; this.style.borderColor=this.classList.contains('selected')?'#0A1628':'#F3F4F6';" class="selected" style="padding: 6px 12px; background: #0A1628; color: white; border: 1.5px solid #0A1628; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">2023</span>
+                <span onclick="this.classList.toggle('selected'); this.style.background=this.classList.contains('selected')?'#0A1628':'#F8FAFC'; this.style.color=this.classList.contains('selected')?'white':'#0A1628'; this.style.borderColor=this.classList.contains('selected')?'#0A1628':'#F3F4F6';" class="selected" style="padding: 6px 12px; background: #0A1628; color: white; border: 1.5px solid #0A1628; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">2022</span>
+                <span onclick="this.classList.toggle('selected'); this.style.background=this.classList.contains('selected')?'#0A1628':'#F8FAFC'; this.style.color=this.classList.contains('selected')?'white':'#0A1628'; this.style.borderColor=this.classList.contains('selected')?'#0A1628':'#F3F4F6';" style="padding: 6px 12px; background: #F8FAFC; color: #0A1628; border: 1.5px solid #F3F4F6; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">2021</span>
+                <span onclick="this.classList.toggle('selected'); this.style.background=this.classList.contains('selected')?'#0A1628':'#F8FAFC'; this.style.color=this.classList.contains('selected')?'white':'#0A1628'; this.style.borderColor=this.classList.contains('selected')?'#0A1628':'#F3F4F6';" style="padding: 6px 12px; background: #F8FAFC; color: #0A1628; border: 1.5px solid #F3F4F6; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">2020</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label>Quarter (if applicable)</label>
+              <select class="field-input field-select">
+                <option value="" selected>Annual (1040)</option>
+                <option>Q1 (Jan-Mar)</option>
+                <option>Q2 (Apr-Jun)</option>
+                <option>Q3 (Jul-Sep)</option>
+                <option>Q4 (Oct-Dec)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Tax Type</label>
+              <select class="field-input field-select">
+                <option selected>Income Tax</option>
+                <option>Employment Tax</option>
+                <option>Excise Tax</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-top: 10px;">
+            <label>Notice Number / Letter</label>
+            <input type="text" class="field-input" placeholder="e.g., LT11, Letter 1058, CP504" value="LT11">
+          </div>
+        </div>
+
+        <!-- Notice Information -->
+        <div class="section-card" id="sc1">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 32px; height: 32px; border-radius: 10px; background: var(--color-warning-light); display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-envelope-open-text" style="font-size: 14px; color: var(--color-warning);"></i>
+            </div>
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Notice Information</span>
+          </div>
+
+          <div class="field-group">
+            <label>Notice Type</label>
+            <select class="field-input field-select">
+              <option value="">Select notice type...</option>
+              <option selected>LT11 — Final Notice of Intent to Levy</option>
+              <option>Letter 1058 — Final Notice</option>
+              <option>CP504 — Intent to Levy</option>
+              <option>Letter 3172 — Notice of Federal Tax Lien</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label>Date of Notice</label>
+              <input type="date" class="field-input" value="2026-03-01">
+            </div>
+            <div class="field-group" style="display: flex; align-items: flex-end;">
+              <div class="countdown-badge warning">
+                <i class="fa-solid fa-clock" style="font-size: 12px;"></i>
+                <span>15 days remaining</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Issues to Raise -->
+        <div class="section-card" id="sc2">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <div style="width: 32px; height: 32px; border-radius: 10px; background: var(--brand-blue-light); display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-list-check" style="font-size: 14px; color: var(--brand-blue);"></i>
+            </div>
+            <span style="font-size: 14px; font-weight: 700; color: var(--color-foreground);">Issues to Raise at Hearing</span>
+          </div>
+
+          <div class="issue-check checked" id="ic1" onclick="toggleIssue(this)">
+            <div class="issue-checkbox"></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">I want to set up an installment agreement</div>
+            </div>
+          </div>
+
+          <div class="issue-check" id="ic2" onclick="toggleIssue(this)">
+            <div class="issue-checkbox"></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">I want to make an offer in compromise</div>
+            </div>
+          </div>
+
+          <div class="issue-check" id="ic3" onclick="toggleIssue(this)">
+            <div class="issue-checkbox"></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">I am currently not collectible</div>
+            </div>
+          </div>
+
+          <div class="issue-check" id="ic4" onclick="toggleIssue(this)">
+            <div class="issue-checkbox"></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">The statute of limitations has expired</div>
+            </div>
+          </div>
+
+          <div class="issue-check" id="ic5" onclick="toggleIssue(this)">
+            <div class="issue-checkbox"></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">I received a substitute return (SFR) and want to file my own</div>
+            </div>
+          </div>
+
+          <div class="issue-check" id="ic6" onclick="toggleIssue(this)">
+            <div class="issue-checkbox"></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">I want to raise an innocent spouse claim</div>
+            </div>
+          </div>
+
+          <div class="issue-check" id="ic7" onclick="toggleIssue(this)">
+            <div class="issue-checkbox"></div>
+            <div style="flex: 1;">
+              <div style="font-size: 13px; font-weight: 600; color: var(--color-foreground);">Other</div>
+              <textarea class="other-textarea" id="otherText" placeholder="Describe the issue you want to raise..." onclick="event.stopPropagation()"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Important Notice -->
+        <div style="opacity: 0; animation: fadeInUp 0.5s 1.4s ease forwards;">
+          <div class="alert alert-success">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span><strong>Important:</strong> Filing a CDP request stops levy action while your hearing is pending</span>
+          </div>
+        </div>
+
+        <!-- Spacer -->
+        <div style="flex: 1; min-height: 16px;"></div>
+
+        <!-- Continue -->
+        <div style="padding: 12px 0 20px; opacity: 0; animation: fadeInUp 0.5s 1.6s ease forwards;">
+          <button class="btn btn-primary" style="font-size: 15px; padding: 16px 28px;">
+            Continue
+            <i class="fa-solid fa-arrow-right" style="font-size: 13px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Stagger section card animations
+    const cards = document.querySelectorAll('.section-card');
+    cards.forEach((card, index) => {
+      setTimeout(() => {
+        card.classList.add('animate-in');
+      }, 300 + (index * 200));
+    });
+
+    // Stagger issue check animations
+    const issues = document.querySelectorAll('.issue-check');
+    issues.forEach((item, index) => {
+      setTimeout(() => {
+        item.classList.add('animate-in');
+      }, 600 + (index * 80));
+    });
+
+    function selectHearing(el, type) {
+      document.querySelectorAll('.hearing-option').forEach(opt => {
+        opt.style.background = 'white';
+        opt.style.borderColor = 'var(--color-border)';
+        const radio = opt.querySelector('div > div:first-child');
+        if (radio) {
+          radio.style.borderColor = '#D5D5E0';
+          radio.style.background = 'transparent';
+          radio.innerHTML = '';
+        }
+      });
+      el.style.background = '#EBF0FF';
+      el.style.borderColor = '#0A1628';
+      const radio = el.querySelector('div > div:first-child');
+      if (radio) {
+        radio.style.borderColor = '#0A1628';
+        radio.style.background = '#0A1628';
+        radio.innerHTML = '<div style="width:8px;height:8px;border-radius:50%;background:white;"></div>';
+      }
+    }
+
+    function toggleIssue(el) {
+      el.classList.toggle('checked');
+
+      // Show/hide other textarea
+      if (el.id === 'ic7') {
+        const textarea = document.getElementById('otherText');
+        if (el.classList.contains('checked')) {
+          textarea.classList.add('show');
+          textarea.focus();
+        } else {
+          textarea.classList.remove('show');
+        }
+      }
+    }
+  </script>
+</body>
+</html>

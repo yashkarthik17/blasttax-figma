@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - OIC Status</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+
+    .timeline-step {
+      display: flex;
+      gap: 14px;
+      position: relative;
+      padding-bottom: 14px;
+    }
+    .timeline-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background: var(--color-border);
+    }
+    .timeline-step.completed:not(:last-child)::after {
+      background: #00A651;
+    }
+
+    .timeline-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .timeline-dot.done {
+      background: #00A651;
+      color: white;
+    }
+    .timeline-dot.current {
+      background: #2563EB;
+      color: white;
+    }
+    .timeline-dot.pending {
+      background: var(--color-surface-alt);
+      color: var(--color-placeholder);
+      border: 2px solid var(--color-border);
+    }
+
+    .status-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #EFF4FF;
+      border: 1.5px solid rgba(37, 99, 235, 0.15);
+      border-radius: 14px;
+      width: 100%;
+    }
+
+    .reminder-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .reminder-item i {
+      font-size: 13px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">OIC Status</span>
+        <div style="width: 40px;"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="gap: 14px; padding-bottom: 24px;">
+        <!-- Heading -->
+        <div class="stagger-item d1">
+          <h1 class="text-h1 text-foreground" style="margin-bottom: 6px;">Your Offer in Compromise</h1>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="badge badge-info" style="font-size: 11px; padding: 4px 12px;">
+              <i class="fa-solid fa-clock" style="font-size: 8px;"></i> In Review
+            </span>
+            <span style="font-size: 12px; color: var(--color-muted);">DATC &mdash; $8,500</span>
+          </div>
+        </div>
+
+        <!-- Detailed Timeline -->
+        <div class="card stagger-item d2" style="padding: 16px;">
+          <div style="font-size: 11px; font-weight: 700; color: var(--color-placeholder); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;">
+            Lifecycle Timeline
+          </div>
+
+          <div class="timeline-step completed">
+            <div class="timeline-dot done"><i class="fa-solid fa-check" style="font-size: 10px;"></i></div>
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground);">Day 0: OIC Submitted</div>
+              <div style="font-size: 10px; color: var(--color-muted);">Mar 15 &mdash; Certified mail</div>
+            </div>
+          </div>
+
+          <div class="timeline-step completed">
+            <div class="timeline-dot done"><i class="fa-solid fa-check" style="font-size: 10px;"></i></div>
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground);">Wk 1-3: Processability Review</div>
+              <div style="font-size: 10px; color: #00A651; font-weight: 600;">Passed &mdash; Mar 28</div>
+            </div>
+          </div>
+
+          <div class="timeline-step completed">
+            <div class="timeline-dot done"><i class="fa-solid fa-check" style="font-size: 10px;"></i></div>
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground);">TC 480 Posted &mdash; CSED Tolled</div>
+              <div style="font-size: 10px; color: var(--color-muted);">Mar 28 &mdash; Collection statute paused</div>
+            </div>
+          </div>
+
+          <div class="timeline-step completed">
+            <div class="timeline-dot done"><i class="fa-solid fa-check" style="font-size: 10px;"></i></div>
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground);">Letter 3756 Received</div>
+              <div style="font-size: 10px; color: var(--color-muted);">Apr 5 &mdash; 24-month clock started</div>
+            </div>
+          </div>
+
+          <div class="timeline-step completed">
+            <div class="timeline-dot done"><i class="fa-solid fa-check" style="font-size: 10px;"></i></div>
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground);">Routed to COIC</div>
+              <div style="font-size: 10px; color: var(--color-muted);">Apr 20 &mdash; Brookhaven, NY</div>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <div class="timeline-dot current"><i class="fa-solid fa-hourglass-half" style="font-size: 10px;"></i></div>
+            <div>
+              <div style="font-size: 12px; font-weight: 700; color: #2563EB;">Mo 2-6: Examiner Assignment</div>
+              <div style="font-size: 10px; color: var(--color-muted);">Letter 4450 expected</div>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <div class="timeline-dot pending"><i class="fa-solid fa-magnifying-glass" style="font-size: 10px;"></i></div>
+            <div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--color-muted-light);">Mo 3-12: Investigation Phase</div>
+              <div style="font-size: 10px; color: var(--color-placeholder);">Examiner reviews financials</div>
+            </div>
+          </div>
+
+          <div class="timeline-step">
+            <div class="timeline-dot pending"><i class="fa-solid fa-gavel" style="font-size: 10px;"></i></div>
+            <div>
+              <div style="font-size: 12px; font-weight: 600; color: var(--color-muted-light);">Mo 6-18: Decision</div>
+              <div style="font-size: 10px; color: var(--color-placeholder);">Accept, reject, or counteroffer</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Current Status Card (animated pulse) -->
+        <div class="stagger-item d3">
+          <div class="status-pulse">
+            <div style="width: 40px; height: 40px; border-radius: 12px; background: #2563EB; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <i class="fa-solid fa-satellite-dish" style="color: white; font-size: 16px;"></i>
+            </div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">Awaiting Examiner Assignment</div>
+              <div style="font-size: 11px; color: var(--color-muted); margin-top: 2px;">24-month deadline: <strong>Apr 5, 2028</strong></div>
+              <div style="font-size: 10px; color: #2563EB; font-weight: 600; margin-top: 2px;">
+                If no decision by then: Deemed Accepted (IRC &sect; 7122(f))
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- During Process Reminders -->
+        <div class="card stagger-item d4">
+          <div style="font-size: 11px; font-weight: 700; color: var(--color-placeholder); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;">
+            <i class="fa-solid fa-bell" style="font-size: 10px; margin-right: 4px;"></i>
+            During Review Reminders
+          </div>
+
+          <div class="reminder-item">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #F59E0B;"></i>
+            <span style="color: var(--color-foreground); font-weight: 500;">Stay current on all tax filings</span>
+          </div>
+          <div class="reminder-item">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #F59E0B;"></i>
+            <span style="color: var(--color-foreground); font-weight: 500;">Continue periodic payments (not refunded if rejected)</span>
+          </div>
+          <div class="reminder-item">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #F59E0B;"></i>
+            <span style="color: var(--color-foreground); font-weight: 500;">Respond to all IRS requests within deadlines</span>
+          </div>
+          <div class="reminder-item">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #F59E0B;"></i>
+            <span style="color: var(--color-muted);">Refunds will be offset (TC 826)</span>
+          </div>
+          <div class="reminder-item">
+            <i class="fa-solid fa-circle-check" style="color: #00A651;"></i>
+            <span style="color: var(--color-foreground); font-weight: 500;">No levy while TC 480 active</span>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="stagger-item d5" style="margin-top: 4px;">
+          <button class="btn btn-secondary" style="margin-bottom: 10px;">
+            <i class="fa-solid fa-folder-open" style="font-size: 13px;"></i>
+            View Documents
+          </button>
+          <button class="btn btn-outline">
+            <i class="fa-solid fa-comment-dots" style="font-size: 13px;"></i>
+            Message Expert
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" style="position:absolute; bottom:0; left:0; right:0; z-index:20;">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fa-solid fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>

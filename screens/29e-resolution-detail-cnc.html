@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Currently Not Collectible</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0',
+          success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+        borderRadius: { 'sm': '6px', 'md': '8px', 'lg': '14px', 'xl': '16px', '2xl': '20px', '3xl': '24px' },
+        boxShadow: {
+          'card': '0 1px 3px rgba(10,22,40,0.06), 0 1px 2px rgba(10,22,40,0.04)',
+        },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.2s; }
+    .d4 { animation-delay: 0.3s; }
+    .d5 { animation-delay: 0.4s; }
+    .d6 { animation-delay: 0.5s; }
+    .d7 { animation-delay: 0.6s; }
+    .d8 { animation-delay: 0.7s; }
+
+    .cnc-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .cnc-point i {
+      font-size: 14px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .timeline-bar {
+      position: relative;
+      background: var(--color-surface-alt);
+      border-radius: 12px;
+      padding: 4px;
+      height: 32px;
+      overflow: hidden;
+    }
+    .timeline-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: #0D9488;
+      transition: width 1.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .vs-card {
+      flex: 1;
+      background: white;
+      border: 1.5px solid var(--color-border);
+      border-radius: 14px;
+      padding: 14px;
+      transition: all 0.3s ease;
+    }
+    .vs-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="phone-status-bar">
+      <span>9:41</span>
+      <div class="phone-status-icons">
+        <i class="fa-solid fa-signal" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-wifi" style="font-size: 12px;"></i>
+        <i class="fa-solid fa-battery-full" style="font-size: 12px;"></i>
+      </div>
+    </div>
+
+    <div class="screen">
+      <!-- Header -->
+      <div class="screen-header">
+        <button class="btn-icon" onclick="history.back()">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <span class="screen-header-title">Currently Not Collectible</span>
+        <div style="width: 40px;"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="screen-content" style="gap: 16px; padding-bottom: 24px;">
+        <!-- Heading -->
+        <div class="stagger-item d1">
+          <h1 class="text-h1 text-foreground" style="margin-bottom: 4px;">Pause Collection Activity</h1>
+          <p class="text-body-sm text-muted-light">Stop IRS collections while your debt clock runs down</p>
+        </div>
+
+        <!-- Plain-English Summary -->
+        <div style="background: #F5F3FF; border-radius: 16px; padding: 18px; margin-bottom: 16px; border: 1px solid rgba(124,58,237,0.08);">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <div style="width: 36px; height: 36px; border-radius: 10px; background: #7C3AED; display: flex; align-items: center; justify-content: center;">
+              <i class="fas fa-pause-circle" style="font-size: 14px; color: white;"></i>
+            </div>
+            <h3 style="font-size: 0.95rem; font-weight: 800; color: #0A1628;">What is Currently Not Collectible?</h3>
+          </div>
+          <p style="font-size: 0.82rem; color: #374151; line-height: 1.6;">The IRS <strong>temporarily pauses all collection efforts</strong> because paying would cause financial hardship. Your debt doesn't go away, but the IRS stops trying to collect. If the debt reaches its expiration date (CSED), it's gone forever.</p>
+        </div>
+
+        <!-- Your Profile / MDI Warning -->
+        <div class="card stagger-item d2" style="border-color: #F3F4F6; background: #FFFBEB;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <div style="width: 32px; height: 32px; border-radius: 10px; background: #F59E0B; display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid fa-triangle-exclamation" style="color: white; font-size: 13px;"></i>
+            </div>
+            <span style="font-size: 13px; font-weight: 700; color: #92400E;">ELIGIBILITY CONCERN</span>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px;">
+            <span style="font-size: 11px; color: #92400E; font-weight: 600;">Your MDI:</span>
+            <span style="font-size: 22px; font-weight: 800; color: #92400E;">$869<span style="font-size: 12px; font-weight: 500;">/mo</span></span>
+          </div>
+          <div style="font-size: 12px; color: #78350F; line-height: 1.5;">
+            CNC typically requires $0 monthly disposable income. Your MDI of $869 may disqualify you unless expenses increase or income drops.
+          </div>
+        </div>
+
+        <!-- What CNC Means -->
+        <div class="card stagger-item d3">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-placeholder); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;">
+            What CNC Means
+          </div>
+
+          <div class="cnc-point">
+            <i class="fa-solid fa-circle-check" style="color: #00A651;"></i>
+            <span style="color: var(--color-foreground); font-weight: 500;">IRS stops active collection (levies, garnishments)</span>
+          </div>
+          <div class="cnc-point">
+            <i class="fa-solid fa-circle-check" style="color: #00A651;"></i>
+            <span style="color: var(--color-foreground); font-weight: 500;">CSED continues running &mdash; debt can expire!</span>
+          </div>
+          <div class="cnc-point">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #F5A623;"></i>
+            <span style="color: var(--color-muted);">Interest & penalties continue accruing</span>
+          </div>
+          <div class="cnc-point">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #F5A623;"></i>
+            <span style="color: var(--color-muted);">IRS reviews annually &mdash; if income increases, CNC revoked</span>
+          </div>
+          <div class="cnc-point">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #F5A623;"></i>
+            <span style="color: var(--color-muted);">Tax refunds will still be offset</span>
+          </div>
+          <div class="cnc-point">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #F5A623;"></i>
+            <span style="color: var(--color-muted);">Lien may still be filed for balance &gt;$10K</span>
+          </div>
+        </div>
+
+        <!-- CSED Timeline -->
+        <div class="card stagger-item d4" style="background: white; border: 1px solid #F3F4F6;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+            <i class="fa-solid fa-clock" style="color: #0D9488; font-size: 16px;"></i>
+            <span style="font-size: 13px; font-weight: 700; color: var(--color-foreground);">CSED Expiration Timeline</span>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--color-muted); margin-bottom: 6px;">
+            <span>Today (2026)</span>
+            <span>Debts Expire (2028-2031)</span>
+          </div>
+          <div class="timeline-bar">
+            <div class="timeline-fill" id="csedFill" style="width: 0%;">40% elapsed</div>
+          </div>
+          <div style="margin-top: 10px; padding: 10px; background: rgba(13, 148, 136, 0.06); border-radius: 10px;">
+            <div style="font-size: 12px; color: #065F46; font-weight: 600; line-height: 1.5;">
+              <i class="fa-solid fa-sparkles" style="font-size: 11px; margin-right: 4px;"></i>
+              If CNC is maintained: <strong>$0 paid</strong>, debt gone by 2031
+            </div>
+          </div>
+        </div>
+
+        <!-- CNC vs OIC Decision -->
+        <div class="stagger-item d5">
+          <div style="font-size: 12px; font-weight: 700; color: var(--color-placeholder); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;">
+            CNC vs OIC Decision
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <div class="vs-card" style="border-color: rgba(13, 148, 136, 0.2);">
+              <div style="text-align: center; margin-bottom: 8px;">
+                <div style="width: 36px; height: 36px; border-radius: 10px; background: #F0FDFA; display: inline-flex; align-items: center; justify-content: center;">
+                  <i class="fa-solid fa-pause" style="color: #0D9488; font-size: 14px;"></i>
+                </div>
+              </div>
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground); text-align: center; margin-bottom: 6px;">CNC</div>
+              <div style="font-size: 11px; color: var(--color-muted); line-height: 1.5;">
+                Pay nothing. Wait 2-5 years. Risk of annual review & revocation.
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; font-size: 12px; font-weight: 700; color: var(--color-placeholder);">vs</div>
+            <div class="vs-card" style="border-color: rgba(0, 166, 81, 0.2);">
+              <div style="text-align: center; margin-bottom: 8px;">
+                <div style="width: 36px; height: 36px; border-radius: 10px; background: #E6F9EE; display: inline-flex; align-items: center; justify-content: center;">
+                  <i class="fa-solid fa-handshake" style="color: #00A651; font-size: 14px;"></i>
+                </div>
+              </div>
+              <div style="font-size: 12px; font-weight: 700; color: var(--color-foreground); text-align: center; margin-bottom: 6px;">OIC</div>
+              <div style="font-size: 11px; color: var(--color-muted); line-height: 1.5;">
+                Pay $8,500 now. Resolved in 6-12 months. Certainty.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Required Forms -->
+        <div class="card stagger-item d6" style="background: var(--color-surface-alt); border-color: var(--color-border-light);">
+          <div style="font-size: 11px; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
+            <i class="fa-solid fa-file-lines" style="font-size: 10px; margin-right: 4px;"></i>
+            Required Documentation
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-foreground);">
+              <i class="fa-solid fa-file" style="color: var(--brand-blue); font-size: 12px;"></i>
+              <span style="font-weight: 500;">Form 433-F (Collection Info Statement)</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-foreground);">
+              <i class="fa-solid fa-building-columns" style="color: var(--brand-blue); font-size: 12px;"></i>
+              <span style="font-weight: 500;">Bank statements (3 months)</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-foreground);">
+              <i class="fa-solid fa-receipt" style="color: var(--brand-blue); font-size: 12px;"></i>
+              <span style="font-weight: 500;">Income proof (pay stubs, benefits letters)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="stagger-item d7" style="margin-top: 4px;">
+          <button class="btn btn-outline" style="opacity: 0.6; pointer-events: none; margin-bottom: 8px;">
+            <i class="fa-solid fa-ban" style="font-size: 12px; color: var(--color-muted);"></i>
+            Not Eligible &mdash; Your MDI is $869
+          </button>
+          <div style="text-align: center; margin-top: 6px;">
+            <a href="29c-resolution-detail-oic.html" style="font-size: 13px; font-weight: 600; color: var(--brand-blue);">
+              <i class="fa-solid fa-arrow-right" style="font-size: 11px; margin-right: 4px;"></i>
+              Consider OIC Instead
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='29-results.html'">
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+        <span>Analyze</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='35-expert-chat.html'">
+        <i class="fa-solid fa-message"></i>
+        <span>Messages</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+    </nav>
+  </div>
+
+  <script>
+    // Animate CSED timeline fill
+    setTimeout(() => {
+      document.getElementById('csedFill').style.width = '40%';
+    }, 800);
+  </script>
+</body>
+</html>

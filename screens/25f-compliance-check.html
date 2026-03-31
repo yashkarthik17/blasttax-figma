@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlastTax - Compliance Check</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/style.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          primary: '#0A1628', 'primary-dark': '#060D17', 'primary-light': '#EFF4FF',
+          'primary-vivid': '#2563EB',
+          accent: '#E63946', 'accent-light': '#FFF0F1',
+          'cta-green': '#00A651', 'cta-green-dark': '#008C44', 'cta-green-light': '#E6F9EE',
+          background: '#F8FAFC', foreground: '#0A1628', muted: '#64748B',
+          'muted-light': '#94A3B8', placeholder: '#CBD5E1',
+          surface: '#FFFFFF', 'surface-alt': '#F8FAFC',
+          border: '#F1F5F9', 'border-strong': '#E2E8F0', success: '#00A651', warning: '#F59E0B',
+          danger: '#E63946', info: '#2563EB', violet: '#7C3AED', teal: '#0D9488',
+        },
+        fontFamily: { sans: ['"DM Sans"', '"Geist"', 'system-ui', 'sans-serif'] },
+      }}
+    }
+  </script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="../css/design-system.css">
+
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #F1F5F9;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: staggerFadeUp 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    }
+    @keyframes staggerFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.18s; }
+    .d4 { animation-delay: 0.25s; }
+    .d5 { animation-delay: 0.32s; }
+    .d6 { animation-delay: 0.39s; }
+    .d7 { animation-delay: 0.46s; }
+    .d8 { animation-delay: 0.53s; }
+    .d9 { animation-delay: 0.60s; }
+    .d10 { animation-delay: 0.67s; }
+
+    .compliance-item {
+      padding: 16px;
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      border-radius: 14px;
+      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .compliance-item.answered-yes {
+      border-color: rgba(0, 166, 81, 0.25);
+      background: white;
+    }
+    .compliance-item.answered-no {
+      border-color: rgba(230, 57, 70, 0.2);
+      background: white;
+    }
+    .compliance-item.answered-unsure {
+      border-color: rgba(245, 166, 35, 0.25);
+      background: white;
+    }
+
+    .answer-btn {
+      padding: 6px 14px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: white;
+      color: var(--color-muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+    .answer-btn:hover {
+      border-color: #0A1628;
+      color: #0A1628;
+    }
+    .answer-btn.selected-yes {
+      border-color: #00A651;
+      background: #E6F9EE;
+      color: #00A651;
+    }
+    .answer-btn.selected-no {
+      border-color: #E63946;
+      background: #FFF0F1;
+      color: #E63946;
+    }
+    .answer-btn.selected-unsure {
+      border-color: #F59E0B;
+      background: #FFFBEB;
+      color: #D97706;
+    }
+
+    .eligibility-bar {
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 20px;
+      background: white;
+      
+      -webkit-
+      border-top: 1px solid var(--color-border-light);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="phone-status-bar">
+    <span>9:41</span>
+    <div class="phone-status-icons">
+      <i class="fa-solid fa-signal" style="font-size:12px"></i>
+      <i class="fa-solid fa-wifi" style="font-size:12px"></i>
+      <i class="fa-solid fa-battery-full" style="font-size:12px"></i>
+    </div>
+  </div>
+
+  <div class="screen">
+    <!-- Progress Bar -->
+    <div style="padding: 0 20px; flex-shrink: 0;">
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar-fill" style="width: 20%;"></div>
+      </div>
+      <p style="font-size: 0.6875rem; color: var(--color-muted-light); font-weight: 600; margin-top: 6px;">Step 3 of 15</p>
+    </div>
+
+    <div class="screen-content" style="padding-bottom: 140px;">
+      <!-- Title -->
+      <div class="stagger-item d1" style="margin-top: 16px; margin-bottom: 4px;">
+        <h1 style="font-size: 1.25rem; font-weight: 800; color: var(--color-foreground); line-height: 1.25;">Are You Current with the IRS?</h1>
+      </div>
+      <div class="stagger-item d2" style="margin-bottom: 20px;">
+        <p style="font-size: 0.8125rem; color: var(--color-muted);">The IRS requires compliance before most resolution options</p>
+      </div>
+
+      <!-- Compliance Questions -->
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+
+        <!-- Q1: Filed all returns -->
+        <div class="compliance-item stagger-item d3" id="q1">
+          <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 4px;">Have you filed ALL required tax returns?</p>
+          <p style="font-size: 0.6875rem; color: var(--color-muted); margin-bottom: 10px;">Check all years — unfiled returns block most resolutions</p>
+          <div style="display: flex; gap: 8px;">
+            <button class="answer-btn" onclick="selectAnswer(this, 'q1', 'yes')">Yes</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q1', 'no')">No</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q1', 'unsure')">Unsure</button>
+          </div>
+        </div>
+
+        <!-- Q2: Estimated payments -->
+        <div class="compliance-item stagger-item d4" id="q2">
+          <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 4px;">Are you current on estimated tax payments?</p>
+          <p style="font-size: 0.6875rem; color: var(--color-muted); margin-bottom: 10px;">Self-employed: quarterly 1040-ES payments</p>
+          <div style="display: flex; gap: 8px;">
+            <button class="answer-btn" onclick="selectAnswer(this, 'q2', 'yes')">Yes</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q2', 'no')">No</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q2', 'unsure')">Unsure</button>
+          </div>
+        </div>
+
+        <!-- Q3: Payroll tax deposits -->
+        <div class="compliance-item stagger-item d5" id="q3">
+          <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 4px;">Are you current on payroll tax deposits?</p>
+          <p style="font-size: 0.6875rem; color: var(--color-muted); margin-bottom: 10px;">941/940 deposits must be current for OIC</p>
+          <div style="display: flex; gap: 8px;">
+            <button class="answer-btn" onclick="selectAnswer(this, 'q3', 'yes')">Yes</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q3', 'no')">No</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q3', 'unsure')">Unsure</button>
+          </div>
+        </div>
+
+        <!-- Q4: Existing IA -->
+        <div class="compliance-item stagger-item d6" id="q4">
+          <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 4px;">Do you have an existing installment agreement?</p>
+          <p style="font-size: 0.6875rem; color: var(--color-muted); margin-bottom: 10px;">TC 971 AC 043 — must close before filing OIC</p>
+          <div style="display: flex; gap: 8px;">
+            <button class="answer-btn" onclick="selectAnswer(this, 'q4', 'yes')">Yes</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q4', 'no')">No</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q4', 'unsure')">Unsure</button>
+          </div>
+        </div>
+
+        <!-- Q5: Bankruptcy -->
+        <div class="compliance-item stagger-item d7" id="q5">
+          <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 4px;">Are you currently in bankruptcy?</p>
+          <p style="font-size: 0.6875rem; color: var(--color-muted); margin-bottom: 10px;">TC 520 — blocks most resolution types</p>
+          <div style="display: flex; gap: 8px;">
+            <button class="answer-btn" onclick="selectAnswer(this, 'q5', 'yes')">Yes</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q5', 'no')">No</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q5', 'unsure')">Unsure</button>
+          </div>
+        </div>
+
+        <!-- Q6: Prior OIC -->
+        <div class="compliance-item stagger-item d8" id="q6">
+          <p style="font-size: 0.875rem; font-weight: 700; color: var(--color-foreground); margin-bottom: 4px;">Have you had an OIC accepted in the past 5 years?</p>
+          <p style="font-size: 0.6875rem; color: var(--color-muted); margin-bottom: 10px;">TC 481 — 5-year compliance period blocks new OIC</p>
+          <div style="display: flex; gap: 8px;">
+            <button class="answer-btn" onclick="selectAnswer(this, 'q6', 'yes')">Yes</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q6', 'no')">No</button>
+            <button class="answer-btn" onclick="selectAnswer(this, 'q6', 'unsure')">Unsure</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Eligibility Bar -->
+    <div class="eligibility-bar" id="eligibilityBar">
+      <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;" id="eligibilityChips">
+        <span style="font-size: 0.6875rem; font-weight: 600; color: var(--color-muted-light);">Answer questions to see eligibility...</span>
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" id="continueBtn" onclick="window.location.href='25h-situation-screening.html'">
+        Continue
+        <i class="fa-solid fa-arrow-right" style="font-size: 12px;"></i>
+      </button>
+    </div>
+  </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="bottom-nav-item" onclick="window.location.href='10-dashboard.html'">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='expert-bridge.html'">
+        <i class="fas fa-headset"></i>
+        <span>Expert</span>
+      </button>
+      <button class="bottom-nav-item active" onclick="window.location.href='11-resolution-center.html'">
+        <i class="fas fa-scale-balanced"></i>
+        <span>Resolve</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='20-cases-list.html'">
+        <i class="fas fa-folder"></i>
+        <span>Cases</span>
+      </button>
+      <button class="bottom-nav-item" onclick="window.location.href='15-account.html'">
+        <i class="fas fa-user"></i>
+        <span>Account</span>
+      </button>
+    </nav>
+</div>
+
+<script>
+  const answers = {};
+  const resolutions = {
+    OIC: { eligible: true, blockedBy: null },
+    IA: { eligible: true, blockedBy: null },
+    CNC: { eligible: true, blockedBy: null },
+    FTA: { eligible: true, blockedBy: null }
+  };
+
+  function selectAnswer(btn, qId, value) {
+    const item = document.getElementById(qId);
+    // Remove previous selection
+    item.querySelectorAll('.answer-btn').forEach(b => {
+      b.classList.remove('selected-yes', 'selected-no', 'selected-unsure');
+    });
+    item.classList.remove('answered-yes', 'answered-no', 'answered-unsure');
+
+    // Apply selection
+    btn.classList.add('selected-' + value);
+    item.classList.add('answered-' + value);
+    answers[qId] = value;
+
+    updateEligibility();
+  }
+
+  function updateEligibility() {
+    const res = {
+      OIC: { eligible: true, reason: '' },
+      IA: { eligible: true, reason: '' },
+      CNC: { eligible: true, reason: '' },
+      FTA: { eligible: true, reason: '' }
+    };
+
+    // Q1: Unfiled returns block everything
+    if (answers.q1 === 'no') {
+      res.OIC.eligible = false; res.OIC.reason = 'Unfiled returns';
+      res.IA.eligible = false; res.IA.reason = 'Unfiled returns';
+    }
+
+    // Q4: Existing IA blocks OIC
+    if (answers.q4 === 'yes') {
+      res.OIC.eligible = false; res.OIC.reason = 'Existing IA must close first';
+    }
+
+    // Q5: Bankruptcy blocks most
+    if (answers.q5 === 'yes') {
+      res.OIC.eligible = false; res.OIC.reason = 'TC 520 blocks';
+      res.IA.eligible = false; res.IA.reason = 'TC 520 blocks';
+      res.CNC.eligible = false; res.CNC.reason = 'TC 520 blocks';
+    }
+
+    // Q6: Prior OIC blocks new OIC
+    if (answers.q6 === 'yes') {
+      res.OIC.eligible = false; res.OIC.reason = '5-year compliance period';
+    }
+
+    const chipsEl = document.getElementById('eligibilityChips');
+    const answered = Object.keys(answers).length;
+
+    if (answered === 0) {
+      chipsEl.innerHTML = '<span style="font-size: 0.6875rem; font-weight: 600; color: var(--color-muted-light);">Answer questions to see eligibility...</span>';
+      return;
+    }
+
+    let html = '<span style="font-size: 0.6875rem; font-weight: 600; color: var(--color-muted); margin-right: 4px;">Eligible:</span>';
+    const blocked = [];
+
+    for (const [name, data] of Object.entries(res)) {
+      if (data.eligible) {
+        html += `<span style="font-size: 0.625rem; font-weight: 600; color: #00A651; background: #E6F9EE; padding: 2px 8px; border-radius: 10px;">${name} <i class="fa-solid fa-check" style="font-size: 8px;"></i></span>`;
+      } else {
+        blocked.push({ name, reason: data.reason });
+      }
+    }
+
+    if (blocked.length > 0) {
+      html += '<br style="margin-top: 4px;"><span style="font-size: 0.6875rem; font-weight: 600; color: var(--color-muted); margin-right: 4px;">Blocked:</span>';
+      blocked.forEach(b => {
+        html += `<span style="font-size: 0.625rem; font-weight: 600; color: #E63946; background: #FFF0F1; padding: 2px 8px; border-radius: 10px;">${b.name} <i class="fa-solid fa-xmark" style="font-size: 8px;"></i></span>`;
+      });
+    } else {
+      html += '<br><span style="font-size: 0.6875rem; font-weight: 600; color: var(--color-muted); margin-right: 4px;">Blocked:</span><span style="font-size: 0.625rem; font-weight: 500; color: #00A651;">None</span>';
+    }
+
+    chipsEl.innerHTML = html;
+
+    // Enable continue if all answered
+    document.getElementById('continueBtn').disabled = answered < 6;
+  }
+</script>
+
+</body>
+</html>
